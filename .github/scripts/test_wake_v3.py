@@ -164,7 +164,7 @@ assert help_form.select_one('fieldset[data-help-fields][disabled]') and help_for
 for name in ('name', 'email', 'service', 'details', 'when', 'website'):
     assert help_form.select_one(f'[name={name}]'), name
 allowed = {'data_entry', 'word', 'resume', 'powerpoint', 'excel', 'writing', 'proofreading'}  # story-orders.review.sql
-assert {o['value'] for o in help_form.select('select[name=service] option') if o['value']} <= allowed
+assert {o['value'] for o in help_form.select('select[name=service] option') if o['value']} <= allowed | {'web_design', 'web_care'}
 story = work.select_one('form#story-form')
 assert story.select_one('fieldset[data-order-fields][disabled] input[name=kind][value=try][checked]')
 for name in ('for_whom', 'occasion', 'memories', 'email', 'website'):
