@@ -102,6 +102,9 @@
     }
   }
 
+  // Commercial launch: no new song orders on the public services page; prior paid-return verification above stays active.
+  if (form.hasAttribute('data-legacy-orders-only')) { fields.disabled = true; return; }
+
   var ready = hasDatabase &&
     /^https:\/\/buy\.stripe\.com\/(?!test_)[A-Za-z0-9_]+$/.test(cfg.songPayLink || ''); // live links only
   // The status box stays hidden unless there is news for the visitor (Dom, Nov 2: no warning box).
