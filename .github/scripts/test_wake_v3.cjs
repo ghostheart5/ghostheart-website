@@ -111,7 +111,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
       assert.match(deck, /Monday, 4 PM CT on YouTube/i, when);
       assert.doesNotMatch(await page.locator('body').innerText(), /Get the Chance/i, when); // cancelled (Dom, Nov 19)
       assert.doesNotMatch(await page.locator('body').innerText(), /I Can.t/i, when);
-      assert.match(await page.title(), /Why Didn.t You Call/, when);
+      assert.match(await page.title(), /GhostHeart Studios.*Apparel.*Apps.*Website Design/, when);
     }
     await page.close();
   }
@@ -171,6 +171,30 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.ok(mailchimp.some(body => body.includes('EMAIL=fan%40example.com')), 'Mailchimp got the email');
   await page.close();
 
+  // Commercial quality: stable metadata, featured shopping links, app showcase and honest quote flow.
+  page = await open('/', '2026-12-02T23:00:00Z', 390);
+  assert.match(await page.title(), /GhostHeart Studios.*Apparel.*Apps.*Website Design/);
+  assert.equal(await page.locator('.gh-commercial-links a').count(), 3);
+  assert.equal(await page.locator('.nh-wear a[href*="/products/"]').count(), 4);
+  await page.click('.gh-commercial-links a[href="#merch"]');
+  assert.equal(await page.locator('#v-merch .m-card').count(), 6);
+  assert.equal(await page.locator('#v-merch .m-list b').count(), 19);
+  assert.ok((await page.locator('#v-merch .m-list b').allTextContents()).every(x=>x==='View price'));
+  await page.close();
+  page = await open('/here-to-help/', null, 390);
+  assert.equal(await page.locator('#gh-web-packages').count(), 1);
+  assert.equal(await page.locator('#h-kind option[value="web_design"]').count(), 1);
+  assert.equal(await page.locator('#story-form').isVisible(), false);
+  await page.close();
+  page = await open('/GhostHeart_Projects.html', null, 390);
+  assert.equal(await page.locator('a[href="/apps/axiomara/"]').count(), 1);
+  assert.equal(await page.locator('a[href="/apps/deal-vector/"]').count(), 1);
+  await page.close();
+  page = await open('/apps/axiomara/', null, 390);
+  assert.equal(await page.locator('h1').count(), 1);
+  assert.ok(await page.locator('a[href*="com.ghostheart5.chronospark"]').count() >= 2);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
+  await page.close();
   assert.deepEqual(errors, []);
   await browser.close();
   console.log('PASS site browser: 12 pages, Menu button on every phone page, campaign page on, at phone and laptop width, weeks, no Lives, Blog, Heart Dial, old links, Films with every video, Mailchimp signup.');

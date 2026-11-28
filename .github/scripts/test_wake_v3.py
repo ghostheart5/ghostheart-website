@@ -18,6 +18,12 @@ PAGES = {
     'GhostHeart_Projects.html': '/GhostHeart_Projects.html', 'follow/index.html': '/follow/',
     'GhostHeart_Resources.html': '/GhostHeart_Resources.html', 'GhostHeart_Privacy.html': '/GhostHeart_Privacy.html',
 }
+# Product landing pages are separate from the campaign shell. Allow only these
+# exact local destinations and verify both real pages and their canonicals.
+PRODUCT_PAGES = {
+    '/apps/axiomara/': 'apps/axiomara/index.html',
+    '/apps/deal-vector/': 'apps/deal-vector/index.html',
+}
 # Dom, Nov 26 2026 (site grade fixes, apply_grade_fixes.py): Lives are off the site.
 NAV = ['Home', 'Wake the Heart', 'Music', 'Enter My World', 'Work with GhostHeart', 'Projects',
        'Merch ↗', 'Stay Connected', 'Find Support']
@@ -68,7 +74,11 @@ for relative, path in PAGES.items():
         if url.startswith(('https://', 'mailto:', 'tel:', 'sms:', '#')):
             continue
         target = urlsplit(url).path
-        assert target in PAGES.values() or target.startswith('/assets/') or target in ('/favicon.ico', '/site.webmanifest'), (relative, url)
+        assert target in PAGES.values() or target in PRODUCT_PAGES or target.startswith('/assets/') or target in ('/favicon.ico', '/site.webmanifest'), (relative, url)
+        if target in PRODUCT_PAGES:
+            product = page(PRODUCT_PAGES[target])
+            assert product.select_one('link[rel=canonical]')['href'] == 'https://www.myghostheart.com' + target, (relative, url)
+            assert len(product.select('h1')) == 1 and not product.select_one('meta[http-equiv=refresh]'), (relative, url)
         if target.startswith('/assets/'):
             assert (ROOT / target.lstrip('/')).is_file(), (relative, url)
     text = doc.get_text(' ', strip=True)
@@ -164,7 +174,7 @@ assert help_form.select_one('fieldset[data-help-fields][disabled]') and help_for
 for name in ('name', 'email', 'service', 'details', 'when', 'website'):
     assert help_form.select_one(f'[name={name}]'), name
 allowed = {'data_entry', 'word', 'resume', 'powerpoint', 'excel', 'writing', 'proofreading'}  # story-orders.review.sql
-assert {o['value'] for o in help_form.select('select[name=service] option') if o['value']} <= allowed
+assert {o['value'] for o in help_form.select('select[name=service] option') if o['value']} <= allowed | {'web_design', 'web_care'}
 story = work.select_one('form#story-form')
 assert story.select_one('fieldset[data-order-fields][disabled] input[name=kind][value=try][checked]')
 for name in ('for_whom', 'occasion', 'memories', 'email', 'website'):

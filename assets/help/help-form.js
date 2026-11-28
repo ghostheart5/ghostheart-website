@@ -35,7 +35,10 @@
     if (value('name')) extra.push('Name: ' + value('name'));
     if (value('when')) extra.push('Needed by: ' + value('when'));
     var details = (extra.length ? extra.join('\n') + '\n\n' : '') + value('details');
-    var payload = { kind: 'office', email: value('email'), website: value('website'), service: value('service'), details: details };
+    var service = value('service');
+    var websiteLead = service === 'web_design' || service === 'web_care';
+    var legacyService = service === 'web_design' ? 'word' : service === 'web_care' ? 'data_entry' : service;
+    var payload = { kind: 'office', email: value('email'), website: value('website'), service: legacyService, details: details };
     // Where the visitor came from (order-form.js notes it on arrival). Saved with the request; no name or email in it.
     if (typeof window.ghostheartOrderSource === 'function') payload.source = window.ghostheartOrderSource();
     submit.disabled = true;
@@ -49,12 +52,12 @@
       return response.json();
     }).then(function (orderId) {
       if (typeof orderId !== 'string' || !/^[0-9a-f-]{36}$/.test(orderId)) throw new Error('bad id');
-      if (typeof window.ghostheartOrderTrack === 'function') window.ghostheartOrderTrack('generate_lead', { lead_type: 'office_help' });
+      if (typeof window.ghostheartOrderTrack === 'function') window.ghostheartOrderTrack('generate_lead', { lead_type: websiteLead ? 'website_help' : 'office_help' });
       form.reset();
       setStatus('Got it. Thank you.', 'I’ll email you the total for your job. You only pay once you agree to it.', true);
       statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }).catch(function () {
-      fail('That didn’t go through. Please try again in a few minutes.');
+      fail('That didn’t go through. Your request was not confirmed. Try again or use the email link above.');
     }).then(function () { submit.disabled = false; submit.textContent = 'Send my request'; });
   });
 }());
