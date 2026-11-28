@@ -8,7 +8,7 @@ const honest=/Stripe emails your receipt/;
 let p=await b.newPage(); let sent=0; p.on('request',r=>{if(/supabase|stripe/.test(r.url()))sent++;});
 await p.route('**/assets/help/orders-config.js',r=>r.fulfill({contentType:'text/javascript',body:"window.GHOSTHEART_ORDERS={supabaseUrl:'https://pgqaqqliefpofsktjhjq.supabase.co',supabaseKey:'sb_publishable_test_key_123456',songPayLink:''}"}));
 await p.goto(base); assert.equal(await p.locator('[data-order-fields]').evaluate(e=>e.disabled),true);
-assert.match(await p.locator('[data-order-status-title]').innerText(),/Orders open soon/i); assert.equal(sent,0); console.log('closed ok');
+assert.equal(await p.locator('#story-form').isVisible(),false); assert.equal(await p.locator('[data-order-status]').isVisible(),false); assert.equal(sent,0); console.log('closed ok');
 const CFG="window.GHOSTHEART_ORDERS={supabaseUrl:'https://pgqaqqliefpofsktjhjq.supabase.co',supabaseKey:'sb_publishable_test_key_123456',songPayLink:'https://buy.stripe.com/live_abc123'}";
 // 2a. Back from Stripe in the same tab: the remembered order id is checked, and the database says paid.
 p=await b.newPage(); await p.route('**/assets/help/orders-config.js',r=>r.fulfill({contentType:'text/javascript',body:CFG})); const checks=[];
@@ -22,25 +22,13 @@ assert.ok(checks[0].url.endsWith('/rest/v1/rpc/ghostheart_order_paid')); assert.
 assert.equal(await p.evaluate(()=>sessionStorage.getItem('ghostheart.order.pending.v1')),null,'forgotten once confirmed');
 const bought=(await p.evaluate(()=>window.__ga)).filter(e=>e[0]==='event'&&e[1]==='purchase'); assert.equal(bought.length,1,'one purchase event, only after the database says paid');
 assert.equal(bought[0][2].transaction_id,'cfcf361c'); assert.equal(bought[0][2].value,50); assert.equal(bought[0][2].currency,'USD'); assert.ok(!JSON.stringify(bought).includes('@'),'no email to analytics'); console.log('paid confirmed ok');
-// 2b. Free preview: saved as a song story marked FREE TRY, never goes to Stripe.
-p=await b.newPage(); await p.route('**/assets/help/orders-config.js',r=>r.fulfill({contentType:'text/javascript',body:CFG}));
-const postsT=[]; let stripeHit=false; await p.route('https://buy.stripe.com/**',r=>{stripeHit=true;r.fulfill({body:'stripe'})});
-await p.route('https://pgqaqqliefpofsktjhjq.supabase.co/**',r=>{postsT.push(JSON.parse(r.request().postData()));r.fulfill({contentType:'application/json',body:'"0d6c7422-b571-4c6c-9923-bbb35058b7b1"',headers:{'access-control-allow-origin':'*'}})});
-await p.addInitScript(()=>{window.__ga=[];window.gtag=function(){window.__ga.push(Array.from(arguments));};});
-await p.goto(base+'?utm_source=mailchimp&utm_medium=email&utm_campaign=wake-week-2&utm_content=<b>x</b>'); assert.equal(await p.locator('#story-form input[name=kind][value=try]').isChecked(),true);
-assert.equal(await p.locator('#story-form input[name=kind]').count(),1,'free preview only');
-await p.click('.song-opt summary');
-assert.match(await p.locator('[data-order-submit]').innerText(),/free preview/i);
-await p.click('[data-order-submit]'); assert.match(await p.locator('[data-order-error]').innerText(),/email/i);
-await p.fill('#o-email','fan@example.com'); await p.click('[data-order-submit]'); assert.match(await p.locator('[data-order-error]').innerText(),/who the song is for/i);
-await p.fill('#o-who','My dad'); await p.fill('#o-occ','Birthday'); await p.fill('#o-story','Fishing at dawn'); await p.click('[data-order-submit]');
-await p.waitForFunction(()=>/title and first 2 lines/i.test(document.querySelector('[data-order-status-text]').textContent));
-assert.equal(postsT[0].payload.kind,'song'); assert.match(postsT[0].payload.details,/FREE TRY/); assert.equal(postsT[0].payload.for_whom,'My dad');
-assert.equal(postsT[0].payload.occasion,'Birthday'); assert.equal(postsT[0].payload.memories,'Fishing at dawn'); assert.equal(stripeHit,false);
-// Where the visitor came from rides along with the order: campaign tags cleaned, no email or story in it.
-assert.deepEqual(postsT[0].payload.source,{source:'mailchimp',medium:'email',campaign:'wake-week-2',content:'bx/b',referrer:'',landing:'/here-to-help/'});
-const leads=(await p.evaluate(()=>window.__ga)).filter(e=>e[0]==='event'); assert.deepEqual(leads.map(e=>[e[1],e[2].lead_type]),[['generate_lead','free_song_preview']]);
-assert.ok(!JSON.stringify(leads).includes('fan@example.com')&&!JSON.stringify(leads).includes('Fishing'),'analytics never gets the email or the story'); console.log('free preview ok');
+// 2b. Commercial launch: new song orders are closed even with a live config; no checkout or database submission.
+p=await b.newPage(); let newSongRequests=0;
+p.on('request',r=>{if(/supabase|stripe/.test(r.url()))newSongRequests++;});
+await p.route('**/assets/help/orders-config.js',r=>r.fulfill({contentType:'text/javascript',body:CFG}));
+await p.goto(base+'?pick=song#order'); assert.equal(await p.locator('#story-form').isVisible(),false);
+assert.equal(await p.locator('[data-order-fields]').evaluate(e=>e.disabled),true);
+assert.equal(newSongRequests,0); console.log('new song orders closed ok');
 // 3. "Tell me what you need": office request with the visitor's choice, name and date in the request text.
 p=await b.newPage(); await p.route('**/assets/help/orders-config.js',r=>r.fulfill({contentType:'text/javascript',body:CFG}));
 const posts2=[]; await p.route('https://pgqaqqliefpofsktjhjq.supabase.co/**',r=>{posts2.push(JSON.parse(r.request().postData()));r.fulfill({contentType:'application/json',body:'"6b6c7422-b571-4c6c-9923-bbb35058b7b0"',headers:{'access-control-allow-origin':'*'}})});
@@ -72,6 +60,6 @@ assert.match(await p.locator('[data-order-status-text]').innerText(),honest); as
 assert.ok(!(await p.evaluate(()=>window.__seen)).some(s=>/confirmed/i.test(s)),'never showed confirmed'); console.log('paid, not confirmed: honest note ok after',falseChecks,'checks');
 // 4c. Ready form shows no status/warning box until there is news.
 p=await b.newPage(); await p.goto(base); assert.equal(await p.locator('[data-order-status]').isVisible(),false,'no warning box on a ready form'); console.log('no warning box ok');
-// 5. The real config shipped with the site opens the form with a live link.
-p=await b.newPage(); await p.goto(base); assert.equal(await p.locator('[data-order-fields]').evaluate(e=>e.disabled),false); console.log('live config opens ok'); console.log('PASS help orders: closed by default, free preview with no payment, office request with name and date, paid confirmed only when the database says so');
+// 5. The live config opens business inquiries, not new song orders.
+p=await b.newPage(); await p.goto(base); assert.equal(await p.locator('[data-order-fields]').evaluate(e=>e.disabled),true); assert.equal(await p.locator('#help-form [data-help-fields]').evaluate(e=>e.disabled),false); console.log('business inquiries open ok'); console.log('PASS help orders: closed by default, new song orders closed, office request with name and date, paid confirmed only when the database says so');
 await b.close();})().catch(e=>{console.error(e);process.exit(1)});
