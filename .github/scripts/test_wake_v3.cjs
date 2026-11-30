@@ -193,7 +193,18 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   page = await open('/apps/axiomara/', null, 390);
   assert.equal(await page.locator('h1').count(), 1);
   assert.ok(await page.locator('a[href*="com.ghostheart5.chronospark"]').count() >= 2);
+  assert.match(await page.title(), /Axiomara Daily Planner/);
+  assert.equal(await page.locator('#app-screens img').count(), 2);
+  await page.locator('#app-screens img').last().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll('#app-screens img')].every(i=>i.complete && i.naturalWidth>0));
+  assert.match(await page.locator('#app-screens .note').first().innerText(), /October 2026/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
+  await page.close();
+  page = await open('/apps/deal-vector/', null, 390);
+  assert.match(await page.title(), /Deal Vector Profit Calculator/);
+  assert.equal(await page.locator('.calculation .number').innerText(), '$41.45');
+  assert.match(await page.locator('#walkthroughs').innerText(), /predate the manually entered selling-fee controls/);
+  assert.equal(await page.locator('a[href*="play.google.com/store/apps/details"]').count(), 0);
   await page.close();
   assert.deepEqual(errors, []);
   await browser.close();
