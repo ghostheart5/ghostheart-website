@@ -25,10 +25,11 @@ PRODUCT_PAGES = {
     '/apps/deal-vector/': 'apps/deal-vector/index.html',
 }
 # Dom, Nov 26 2026 (site grade fixes, apply_grade_fixes.py): Lives are off the site.
-NAV = ['Home', 'Wake the Heart', 'Music', 'Enter My World', 'Work with GhostHeart', 'Projects',
+# Dom, Dec 2 2026: "PORTOFILIO INSTEAD OF PROJECTS" (apply_portfolio_dec2.py); the address stays GhostHeart_Projects.html.
+NAV = ['Home', 'Wake the Heart', 'Music', 'Enter My World', 'Work with GhostHeart', 'Portfolio',
        'Merch ↗', 'Stay Connected', 'Find Support']
 # Dom, Nov 22 2026: "fix the tabs so about is next to home, name about something else" ... "just GhostHeart" (apply_new_home.py).
-PROTECTOR_NAV = ['Home', 'GhostHeart', 'The Vault', 'Work with GhostHeart', 'Projects', 'Merch', 'Find Support']
+PROTECTOR_NAV = ['Home', 'GhostHeart', 'The Vault', 'Work with GhostHeart', 'Portfolio', 'Merch', 'Find Support']
 NEW_LOOK = {'here-to-help/index.html', 'GhostHeart_Projects.html', 'GhostHeart_Resources.html', 'GhostHeart_Privacy.html',
             'vault/index.html'}
 
