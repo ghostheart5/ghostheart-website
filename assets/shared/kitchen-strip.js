@@ -1,5 +1,7 @@
-/* When It Isn't Your Kitchen: site-wide headline strip (Dom, Nov 19, 2026: "be the feature and main attraction across all my platforms").
-   Settings come from the script tag's data- attributes, set in .github/scripts/apply_kitchen_headline.py.
+/* New single: site-wide headline strip. It first headlined When It Isn't Your Kitchen (Dom, Nov 19, 2026); since Dec 2 it
+   shows whichever single is newest (Dom, Dec 2, 2026: "new single is wrong").
+   Settings come from the script tag's data- attributes, set in .github/scripts/apply_kitchen_headline.py:
+   data-steps is "start|title|YouTube video id" entries separated by ";", oldest first. The newest entry whose start has passed shows.
    Times are compared in Central time. No outside requests. */
 (function () {
   var tag = document.getElementById('kitchen-strip-js');
@@ -15,8 +17,12 @@
   }
   var now = centralNow();
   if (!now || now >= d.until) return;
-  var out = now >= d.outAt;
-  var href = out ? (d.listen || d.video || d.channel) : (d.presave || d.channel);
+  var on = null;
+  (d.steps || '').split(';').forEach(function (s) {
+    var f = s.split('|');
+    if (f.length === 3 && now >= f[0]) on = { title: f[1], href: /^[\w-]{11}$/.test(f[2]) ? 'https://www.youtube.com/watch?v=' + f[2] : 'https://www.youtube.com/@GhostHeart-M95RTK' };
+  });
+  if (!on) return;
   var css = document.createElement('style');
   css.textContent = '#kitchen-strip{background:#0b0b0d;border-bottom:1px solid #F4483C;color:#f0f0f2;font:600 14px/1.35 Inter,system-ui,sans-serif;' +
     'text-align:center;padding:9px 16px;position:relative;z-index:60}#kitchen-strip a{color:inherit;text-decoration:none;display:inline-flex;' +
@@ -28,13 +34,13 @@
   bar.setAttribute('role', 'region');
   bar.setAttribute('aria-label', 'New single');
   var a = document.createElement('a');
-  a.href = href;
-  if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+  a.href = on.href;
+  if (/^https?:/.test(on.href)) { a.target = '_blank'; a.rel = 'noopener'; }
   function span(cls, text) { var s = document.createElement('span'); s.className = cls; s.textContent = text; a.appendChild(s); }
   span('k-new', 'NEW SINGLE');
-  span('k-title', 'When It Isn’t Your Kitchen');
-  span('k-when', out ? 'Out now' : d.when);
-  span('k-go', out ? (d.listen ? 'Listen ↗' : 'Watch the music video ↗') : (d.presave ? 'Pre-save ↗' : 'GhostHeart on YouTube ↗'));
+  span('k-title', on.title);
+  span('k-when', 'Out now');
+  span('k-go', 'Watch the music video ↗');
   bar.appendChild(a);
   document.body.insertBefore(bar, document.body.firstChild);
 })();
