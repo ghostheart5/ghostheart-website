@@ -204,7 +204,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.match(await page.title(), /Deal Vector Profit Calculator/);
   assert.equal(await page.locator('.calculation .number').innerText(), '$41.45');
   assert.match(await page.locator('#walkthroughs').innerText(), /predate the manually entered selling-fee controls/);
-  assert.equal(await page.locator('a[href*="play.google.com/store/apps/details"]').count(), 0);
+  assert.equal(await page.locator('a[href*="play.google.com/store/apps/details?id=com.ghostheart.flipmath"]').count(), 2);   // Deal Vector is on Google Play (PR 203, Dec 2 2026)
   await page.close();
   assert.deepEqual(errors, []);
   await browser.close();
