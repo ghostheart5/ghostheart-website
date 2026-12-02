@@ -64,7 +64,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.equal(await page.locator('header.top a[href="#live"]').count(), 0);
   assert.equal(await page.locator('#fire-in').count(), 0);
   await page.click('header.top a[href="#merch"]');
-  assert.equal(await page.locator('#v-merch .m-card').count(), 6);   // Dom, Nov 22 2026: Trans Heart and You Can't Change Us added; Nov 26: the veterans song off (grade fix 1); Dec 2: Call Me and Freedom in, Still Here and Take Up Space out
+  assert.equal(await page.locator('#v-merch .m-card').count(), 4);   // Dom, Nov 22 2026: Trans Heart and You Can't Change Us added; Nov 26: the veterans song off (grade fix 1); Dec 2: Call Me and Freedom in, Still Here and Take Up Space out, then You Can't Change Us and Human Too out
   assert.equal(await page.locator('header.top a[href="/here-to-help/"]').count(), 1);
   await page.close();
   // Week 2 (Dom, Nov 14 2026, apply_week2_home.py): The Parts You Hide takes over at 7 PM Central on Sunday, Nov 15.
@@ -177,8 +177,8 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.equal(await page.locator('.gh-commercial-links a').count(), 3);
   assert.equal(await page.locator('.nh-wear a[href*="/products/"]').count(), 4);
   await page.click('.gh-commercial-links a[href="#merch"]');
-  assert.equal(await page.locator('#v-merch .m-card').count(), 6);
-  assert.equal(await page.locator('#v-merch .m-list b').count(), 18);
+  assert.equal(await page.locator('#v-merch .m-card').count(), 4);
+  assert.equal(await page.locator('#v-merch .m-list b').count(), 15);
   assert.ok((await page.locator('#v-merch .m-list b').allTextContents()).every(x=>x==='View price'));
   await page.close();
   page = await open('/here-to-help/', null, 390);
@@ -204,7 +204,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.match(await page.title(), /Deal Vector Profit Calculator/);
   assert.equal(await page.locator('.calculation .number').innerText(), '$41.45');
   assert.match(await page.locator('#walkthroughs').innerText(), /predate the manually entered selling-fee controls/);
-  assert.equal(await page.locator('a[href*="play.google.com/store/apps/details"]').count(), 0);
+  assert.equal(await page.locator('a[href*="play.google.com/store/apps/details?id=com.ghostheart.flipmath"]').count(), 2);   // Deal Vector is on Google Play (PR 203, Dec 2 2026)
   await page.close();
   assert.deepEqual(errors, []);
   await browser.close();
