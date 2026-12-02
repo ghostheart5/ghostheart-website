@@ -142,7 +142,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   }
   // Out as videos: Freedom joins the Vault list at its premiere.
   for (const [when, n] of [['2026-12-06T15:59:00Z', 5], ['2026-12-06T16:00:00Z', 6]]) {
-    page = await open('/', when);
+    page = await open('/', when, 1280);  // laptop width: the tabs are in the bar
     await page.click('header.top a[href="#vault"]');
     await page.locator('#v-vault').waitFor();
     assert.equal(await page.locator('#nv-vidlist li:visible').count(), n, when);
