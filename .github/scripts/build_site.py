@@ -65,6 +65,7 @@ runpy.run_path(str(ROOT/'.github/scripts/apply_size_caps.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_google_analytics.py'),run_name='__main__')
 # Commercial quality updates the analytics disclosure, so it must follow the analytics generator.
 runpy.run_path(str(ROOT/'.github/scripts/apply_commercial_quality.py'))
+runpy.run_path(str(ROOT/'.github/scripts/apply_merch_dec2.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_app_discovery.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_void_meta.py'))
 runpy.run_path(str(ROOT/'.github/scripts/build_sitemap.py'))
