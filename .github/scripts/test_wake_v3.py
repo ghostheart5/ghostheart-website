@@ -125,8 +125,10 @@ assert SONG not in BeautifulSoup(_TRIBUTE.sub('', _home), 'html.parser').get_tex
 assert 'Sunday Live' not in home.get_text()  # grade fixes 1 and 4
 #  # Dom, Nov 22 2026: 14 weeks, Nov 9 to Feb 8 (13 weeks + bonus week)
 home_raw = (ROOT / 'index.html').read_text(encoding='utf-8')
-# Dom, Nov 8 2026: older songs off everywhere; the Vault lists The Heart Wakes songs only.
-assert 'awakening-0' not in home_raw and 'youre-not-god' not in home_raw
+# Dom, Dec 2 2026: the Vault adds Awakening and You're Not God audio (public on YouTube), apart from the campaign.
+assert '/* OLDER ALBUMS IN THE VAULT (Dom, Dec 2, 2026) */' in home_raw
+assert home_raw.count('f:"awakening-0') == 7 and home_raw.count('f:"youre-not-god-0') == 3
+assert 'papa-didnt' not in home_raw
 for asset in re.findall(r'/assets/protector/[a-z0-9-]+\.jpg', home_raw):
     assert (ROOT / asset.lstrip('/')).is_file(), asset
 
@@ -144,7 +146,7 @@ music_raw = (ROOT / 'music/index.html').read_text(encoding='utf-8')
 assert 'Where it started' not in music_raw and 'class="tplay"' not in music_raw and 'id="album-songs"' in music_raw
 for relative in PAGES:
     raw = (ROOT / relative).read_text(encoding='utf-8')
-    assert 'Awakening' not in raw, relative
+    assert relative == 'index.html' or 'Awakening' not in raw, relative  # Dec 2: the Vault (home) lists the album
 weeks = re.findall(r'\{nm:"([^"]+)",up:"(\d{4}-\d\d-\d\d)"', site_js)
 # Dom, Nov 26 2026: the final plan, 24 weeks, Week 1 is The Heart Wakes and the finale is Carry the Light on Apr 19.
 assert len(weeks) == 24 and weeks[0] == ('The Heart Wakes', '2026-11-08') and weeks[-1] == ('Carry the Light', '2027-04-18'), weeks

@@ -57,7 +57,12 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.equal(await page.locator('#v-vault').isVisible(), false);
   await page.click('header.top a[href="#vault"]');
   await page.locator('#v-vault').waitFor();
-  assert.equal(await page.locator('#albums .trk').count(), 1, 'only The Heart Wakes songs (grade fix 1: the veterans song is off)');
+  // Dec 2 2026: Awakening (7) and You're Not God (3) join the Vault, audio only, apart from the campaign.
+  assert.equal(await page.locator('#albums [data-album="heart-wakes"] .trk').count(), 1, 'The Heart Wakes songs (grade fix 1: the veterans song is off)');
+  assert.equal(await page.locator('#albums [data-album="awakening"] .trk').count(), 7);
+  assert.equal(await page.locator('#albums [data-album="youre-not-god"] .trk').count(), 3);
+  assert.equal(await page.locator('#albums .trk').count(), 11);
+  assert.match(await page.locator('#vcount').innerText(), /^11 songs in the Vault\.$/);
   assert.ok(!(await page.locator('#v-vault').innerText()).toLowerCase().includes(Buffer.from('VG8gVGhvc2UgV2hvIFNlcnZlZA==', 'base64').toString().toLowerCase()));
   assert.equal(await page.locator('#v-vault a[href="https://www.youtube.com/watch?v=-ZtyZCxKBM8"]').count(), 1, 'Too Small, public video');
   // Dom, Nov 26 2026 (grade fix 4): Lives are off the site, no Live tab.

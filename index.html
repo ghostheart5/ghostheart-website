@@ -1539,7 +1539,20 @@ html body #v-merch .m-list a i{font-style:normal;color:var(--nh-hot)}
 var LYRICS={"The Heart Wakes": "[Verse 1 — Male]\nI left my doubts on the kitchen chair,\nTurned up the song, let down my guard.\nThere’s a little more light in the morning air,\nAnd I’m done making joy so hard.\n\n[Verse 2 — Female]\nI’ve got two left feet and a brand-new plan,\nA laugh too loud for a room this small.\nTake a chance and take my hand—\nWe don’t have to know it all.\n\n[Chorus — Both]\nThe heart wakes—oh, here we go!\nA little more yes, a little less no.\nYou bring the spark, I’ll bring the beat,\nWe’ll find our way on these two left feet.\nHands up, let the daylight in—\nThe heart wakes, and we begin!\n\n[Verse 3 — Male]\nI used to save every little good thing\nFor a day when the hard part was through.\nNow I’m burning the toast while you laugh and sing,\nAnd I’m dancing round the kitchen with you.\n\n[Verse 4 — Female]\nWe can miss that turn, take the long way home,\nLet the radio lead us along.\nThere’s a whole wide world past the fear we’ve known,\nAnd I wanna hear you sing our song.\n\n[Bridge — Call and Response]\n[Male]\nI can’t promise easy.\n[Female]\nI don’t need you to.\n[Male]\nI can bring my whole heart.\n[Female]\nI can bring mine too.\n\n[Male]\nIf the next step feels unsteady,\n[Female]\nWe can take it side by side.\n[Male]\nI think I’m finally ready.\n[Female]\nThen let’s see what’s outside!\n\n[Final Chorus — Both]\nThe heart wakes—oh, here we go!\nA little more yes, a little less no.\nYou bring the spark, I’ll bring the beat,\nWe’ll find our way on these two left feet.\nHands up, let the daylight in—\nThe heart wakes, and we begin!\n\n[Short Outro — Both]\nYou bring the spark, I’ll bring the beat—\nThe heart wakes—\nCome dance with me!"};
 var ALBUMS=[
  {id:"heart-wakes",title:"The Heart Wakes",cls:"c1",img:"/assets/wake-v3/img/heart-wakes.jpg",desc:"The new album. It opens one week at a time, and each song lands here the Sunday its week goes up.",tracks:[
-  {f:"the-heart-wakes",t:"The Heart Wakes",why:"A playful duet about taking a chance on joy.",m:["love"]}]}];
+  {f:"the-heart-wakes",t:"The Heart Wakes",why:"A playful duet about taking a chance on joy.",m:["love"]}]},
+ /* OLDER ALBUMS IN THE VAULT (Dom, Dec 2, 2026) */
+ {id:"awakening",title:"Awakening",cls:"c2",img:"/assets/images/web-v2/awakening-640-v1.webp",desc:"GhostHeart’s first album, from before Wake the Heart.",tracks:[
+  {f:"awakening-01-cruel",t:"Cruel",why:"Why the world is getting so cruel.",m:[]},
+  {f:"awakening-02-im-not-staying-silent",t:"I’m Not",why:"When the labels they give you aren’t true.",m:[]},
+  {f:"awakening-04-she-got-to-me",t:"She Got to Me",why:"",m:["love"]},
+  {f:"awakening-05-this-is-ghostheart",t:"This Is GhostHeart",why:"The story behind the songs.",m:[]},
+  {f:"awakening-06-ghosthearts-oath",t:"GhostHeart’s Oath",why:"The promise to protect the light in others.",m:[]},
+  {f:"awakening-07-you-can-be-ghostheart-too",t:"You Can Be GhostHeart Too",why:"There is a place for you here.",m:[]},
+  {f:"awakening-08-one-heart-many-voices",t:"One Heart, Many Voices",why:"Why we need to stop walking alone.",m:[]}]},
+ {id:"youre-not-god",title:"You’re Not God",cls:"c3",img:"/assets/releases/i-wont-pretend-cover.jpg",desc:"Three songs from before Wake the Heart.",tracks:[
+  {f:"youre-not-god-01-i-wont-pretend",t:"I Won’t Pretend to Speak for You",why:"What fifty years of love can tell us that appearances cannot.",m:["love"]},
+  {f:"youre-not-god-02-hey-preacher-man",t:"Hey Preacher Man",why:"An answer to the judgment that tried to define a life from the outside.",m:[]},
+  {f:"youre-not-god-03-that-aint-holy",t:"That Ain’t Holy",why:"Mercy should not check your pockets at the door.",m:[]}]}];
 var MOODS=[["","Everything"],["love","I’m thinking about love"]];
 var ALL=[];ALBUMS.forEach(function(a){a.tracks.forEach(function(t){t.album=a.title;t.i=ALL.length;ALL.push(t)})});
 function $(s){return document.querySelector(s)}
@@ -1559,7 +1572,7 @@ function filter(){var q=$("#vq").value.trim().toLowerCase().replace(/’/g,"'"),
     a.tracks.forEach(function(t){var ok=(!mood||t.m.indexOf(mood)>=0)&&(!q||(t.t+" "+a.title+" "+t.why).toLowerCase().replace(/’/g,"'").indexOf(q)>=0);
       el.querySelector('li[data-i="'+t.i+'"]').hidden=!ok;if(ok)shown++});
     el.hidden=!shown;el.querySelector(".cnt").textContent=a.tracks.length+" songs";n+=shown});
-  $("#vempty").hidden=n>0;$("#vcount").textContent=n+(n===1?" song":" songs")+" on The Heart Wakes so far"+((mood||q)?" match.":".")}
+  $("#vempty").hidden=n>0;$("#vcount").textContent=n+(n===1?" song":" songs")+" in the Vault"+((mood||q)?" match.":".")}
 $("#vq").addEventListener("input",filter);
 $("#moods").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;mood=b.dataset.m;
   this.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});filter()});
