@@ -25,10 +25,11 @@ PRODUCT_PAGES = {
     '/apps/deal-vector/': 'apps/deal-vector/index.html',
 }
 # Dom, Nov 26 2026 (site grade fixes, apply_grade_fixes.py): Lives are off the site.
-NAV = ['Home', 'Wake the Heart', 'Music', 'Enter My World', 'Work with GhostHeart', 'Projects',
+# Dom, Dec 2 2026: "PORTOFILIO INSTEAD OF PROJECTS" (apply_portfolio_dec2.py); the address stays GhostHeart_Projects.html.
+NAV = ['Home', 'Wake the Heart', 'Music', 'Enter My World', 'Work with GhostHeart', 'Portfolio',
        'Merch ↗', 'Stay Connected', 'Find Support']
 # Dom, Nov 22 2026: "fix the tabs so about is next to home, name about something else" ... "just GhostHeart" (apply_new_home.py).
-PROTECTOR_NAV = ['Home', 'GhostHeart', 'The Vault', 'Work with GhostHeart', 'Projects', 'Merch', 'Find Support']
+PROTECTOR_NAV = ['Home', 'GhostHeart', 'The Vault', 'Work with GhostHeart', 'Portfolio', 'Merch', 'Find Support']
 NEW_LOOK = {'here-to-help/index.html', 'GhostHeart_Projects.html', 'GhostHeart_Resources.html', 'GhostHeart_Privacy.html',
             'vault/index.html'}
 
@@ -36,9 +37,14 @@ NEW_LOOK = {'here-to-help/index.html', 'GhostHeart_Projects.html', 'GhostHeart_R
 # Dom, Nov 26 2026: the veterans song is off the site, and its name is not written in the repo either (grade fix 1).
 SONG = base64.b64decode('VG8gVGhvc2UgV2hvIFNlcnZlZA==').decode().lower()
 # The whole published tree, sources included, must not carry it (GitHub Pages serves .github too).
+# Dom, Dec 2 2026: "A VETERANS TRIBUTE SHOULD A WEAR THE HEART TAB TOO". The tribute design's Merch card is the one
+# exception: it sits between the VETERANS TRIBUTE MERCH comments (home Merch view and .github/new-home/merch-tribute.part).
+_TRIBUTE = re.compile(r'<!-- VETERANS TRIBUTE MERCH \(Dom, Dec 2, 2026\) -->.*?<!-- /VETERANS TRIBUTE MERCH -->', re.S)
+_home = (ROOT / 'index.html').read_text(encoding='utf-8')
+assert len(_TRIBUTE.findall(_home)) == 1 and _home.index('id="v-merch"') < _home.index('<!-- VETERANS TRIBUTE MERCH')
 for _f in ROOT.rglob('*'):
     if _f.is_file() and '.git' not in _f.relative_to(ROOT).parts[:1] and _f.suffix not in ('.png', '.jpg', '.webp', '.mp3', '.mp4', '.pdf', '.ico', '.woff2'):
-        _low = _f.read_bytes().decode('utf-8', 'ignore').lower()
+        _low = _TRIBUTE.sub('', _f.read_bytes().decode('utf-8', 'ignore')).lower()
         assert SONG not in _low and SONG.replace(' ', '-') not in _low, _f
 
 
@@ -113,11 +119,17 @@ for view in ('v-home', 'v-vault', 'v-story', 'v-live', 'v-merch'):
 # Dom, Nov 21 2026: nothing should say veterans anymore; the Week 01 block and the merch tag are gone (apply_no_veterans_home.py).
 assert not home.select('section.feat2[data-week="1"]') and 'Veterans Day' not in home.get_text()
 assert '24 weeks · Nov 9 to Apr 19' in home.get_text() and '14 weeks' not in home.get_text() and 'Feb 8' not in home.get_text()  # Dom, Nov 26 2026: the final plan runs to Apr 19
-assert SONG not in home.get_text().lower() and 'Sunday Live' not in home.get_text()  # grade fixes 1 and 4
+# Dec 2 2026: the veterans tribute design's Merch card is the one place the name is written (see _TRIBUTE above).
+_merch_tribute = home.select('#v-merch article.m-card h2')
+assert sum(SONG == h.get_text().lower() for h in _merch_tribute) == 1
+assert SONG not in BeautifulSoup(_TRIBUTE.sub('', _home), 'html.parser').get_text().lower()
+assert 'Sunday Live' not in home.get_text()  # grade fixes 1 and 4
 #  # Dom, Nov 22 2026: 14 weeks, Nov 9 to Feb 8 (13 weeks + bonus week)
 home_raw = (ROOT / 'index.html').read_text(encoding='utf-8')
-# Dom, Nov 8 2026: older songs off everywhere; the Vault lists The Heart Wakes songs only.
-assert 'awakening-0' not in home_raw and 'youre-not-god' not in home_raw
+# Dom, Dec 2 2026: the Vault adds Awakening and You're Not God audio (public on YouTube), apart from the campaign.
+assert '/* OLDER ALBUMS IN THE VAULT (Dom, Dec 2, 2026) */' in home_raw
+assert home_raw.count('f:"awakening-0') == 7 and home_raw.count('f:"youre-not-god-0') == 3
+assert 'papa-didnt' not in home_raw
 for asset in re.findall(r'/assets/protector/[a-z0-9-]+\.jpg', home_raw):
     assert (ROOT / asset.lstrip('/')).is_file(), asset
 
@@ -135,7 +147,7 @@ music_raw = (ROOT / 'music/index.html').read_text(encoding='utf-8')
 assert 'Where it started' not in music_raw and 'class="tplay"' not in music_raw and 'id="album-songs"' in music_raw
 for relative in PAGES:
     raw = (ROOT / relative).read_text(encoding='utf-8')
-    assert 'Awakening' not in raw, relative
+    assert relative == 'index.html' or 'Awakening' not in raw, relative  # Dec 2: the Vault (home) lists the album
 weeks = re.findall(r'\{nm:"([^"]+)",up:"(\d{4}-\d\d-\d\d)"', site_js)
 # Dom, Nov 26 2026: the final plan, 24 weeks, Week 1 is The Heart Wakes and the finale is Carry the Light on Apr 19.
 assert len(weeks) == 24 and weeks[0] == ('The Heart Wakes', '2026-11-08') and weeks[-1] == ('Carry the Light', '2027-04-18'), weeks
@@ -149,7 +161,7 @@ assert not music.select('.tracks li[id^="song-"]') and music.select_one('ul#albu
 
 # Dom, Nov 8 2026: older songs off everywhere; Films points to The Heart Wakes premiere only.
 films = page('GhostHeart_Videos.html')
-assert [a['id'] for a in films.select('article.film[id^="film-"]')] == ['film-kitchen', 'film-too-small', 'film-the-parts-you-hide', 'film-the-man-beneath-the-moon', 'film-the-heart-wakes']
+assert [a['id'] for a in films.select('article.film[id^="film-"]')] == ['film-the-parts-you-hide', 'film-the-man-beneath-the-moon', 'film-kitchen', 'film-too-small', 'film-why-didnt-you-call', 'film-freedom-belongs-to-everyone', 'film-the-heart-wakes']
 
 # Dom, Nov 26 2026: Lives are off the site; the old Lives address forwards to Home.
 live = page('live/index.html')

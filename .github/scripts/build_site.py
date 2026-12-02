@@ -66,7 +66,12 @@ runpy.run_path(str(ROOT/'.github/scripts/apply_google_analytics.py'),run_name='_
 # Commercial quality updates the analytics disclosure, so it must follow the analytics generator.
 runpy.run_path(str(ROOT/'.github/scripts/apply_commercial_quality.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_merch_dec2.py'))
+runpy.run_path(str(ROOT/'.github/scripts/apply_week5_home.py'))
+runpy.run_path(str(ROOT/'.github/scripts/apply_home_vault_dec2.py'))
+runpy.run_path(str(ROOT/'.github/scripts/apply_older_albums_dec2.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_app_discovery.py'))
+# Dom, Dec 2 2026: Work with GhostHeart is hiring only, Projects is the Portfolio, app pages wear the site look.
+runpy.run_path(str(ROOT/'.github/scripts/apply_portfolio_dec2.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_void_meta.py'))
 runpy.run_path(str(ROOT/'.github/scripts/build_sitemap.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_sitemap_dates.py'))

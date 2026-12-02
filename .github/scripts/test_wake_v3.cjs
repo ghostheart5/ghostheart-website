@@ -57,14 +57,19 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.equal(await page.locator('#v-vault').isVisible(), false);
   await page.click('header.top a[href="#vault"]');
   await page.locator('#v-vault').waitFor();
-  assert.equal(await page.locator('#albums .trk').count(), 1, 'only The Heart Wakes songs (grade fix 1: the veterans song is off)');
+  // Dec 2 2026: Awakening (7) and You're Not God (3) join the Vault, audio only, apart from the campaign.
+  assert.equal(await page.locator('#albums [data-album="heart-wakes"] .trk').count(), 1, 'The Heart Wakes songs (grade fix 1: the veterans song is off)');
+  assert.equal(await page.locator('#albums [data-album="awakening"] .trk').count(), 7);
+  assert.equal(await page.locator('#albums [data-album="youre-not-god"] .trk').count(), 3);
+  assert.equal(await page.locator('#albums .trk').count(), 11);
+  assert.match(await page.locator('#vcount').innerText(), /^11 songs in the Vault\.$/);
   assert.ok(!(await page.locator('#v-vault').innerText()).toLowerCase().includes(Buffer.from('VG8gVGhvc2UgV2hvIFNlcnZlZA==', 'base64').toString().toLowerCase()));
   assert.equal(await page.locator('#v-vault a[href="https://www.youtube.com/watch?v=-ZtyZCxKBM8"]').count(), 1, 'Too Small, public video');
   // Dom, Nov 26 2026 (grade fix 4): Lives are off the site, no Live tab.
   assert.equal(await page.locator('header.top a[href="#live"]').count(), 0);
   assert.equal(await page.locator('#fire-in').count(), 0);
   await page.click('header.top a[href="#merch"]');
-  assert.equal(await page.locator('#v-merch .m-card').count(), 4);   // Dom, Nov 22 2026: Trans Heart and You Can't Change Us added; Nov 26: the veterans song off (grade fix 1); Dec 2: Call Me and Freedom in, Still Here and Take Up Space out, then You Can't Change Us and Human Too out
+  assert.equal(await page.locator('#v-merch .m-card').count(), 5);   // Dec 2 (later): the veterans tribute design back (Dom: "A VETERANS TRIBUTE SHOULD A WEAR THE HEART TAB TOO"). Dom, Nov 22 2026: Trans Heart and You Can't Change Us added; Nov 26: the veterans song off (grade fix 1); Dec 2: Call Me and Freedom in, Still Here and Take Up Space out, then You Can't Change Us and Human Too out
   assert.equal(await page.locator('header.top a[href="/here-to-help/"]').count(), 1);
   await page.close();
   // Week 2 (Dom, Nov 14 2026, apply_week2_home.py): The Parts You Hide takes over at 7 PM Central on Sunday, Nov 15.
@@ -100,7 +105,8 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   }
   // Week 4 (Dom, Nov 18 2026, apply_week4_home.py): Grief Awareness Week, Why Didn't You Call, from 7 PM Central Sun Nov 29.
   for (const [when, title] of [['2026-11-30T00:59:00Z', /When It Isn.t Your Kitchen/i], ['2026-11-30T01:00:00Z', /Why Didn.t You Call/i],
-                               ['2026-12-02T23:00:00Z', /Why Didn.t You Call/i]]) {
+                               ['2026-11-30T21:59:00Z', /Why Didn.t You Call/i], ['2026-11-30T22:00:00Z', /Why Didn.t You Call/i],
+                               ['2026-12-02T23:00:00Z', /Why Didn.t You Call/i], ['2026-12-06T15:59:00Z', /Why Didn.t You Call/i]]) {
     page = await open('/', when);
     assert.equal(await page.locator('.feat2:visible').count(), 1, when);
     assert.match(await page.locator('.feat2:visible .deck h3').innerText(), title, when);
@@ -108,11 +114,44 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
       assert.equal(await page.locator('.feat2:visible a[href="tel:988"]').count(), 1, when);
       assert.equal(await page.locator('.feat2:visible a[href="sms:988"]').count(), 1, when);
       const deck = await page.locator('.feat2:visible .deck').innerText();
-      assert.match(deck, /Monday, 4 PM CT on YouTube/i, when);
+      // Dom, Dec 2 2026 ("Update the whole site", apply_week5_home.py): the video is out since Mon Nov 30, 4 PM Central.
+      const out = when >= '2026-11-30T22:00:00Z';
+      assert.match(deck, out ? /Music video out now/i : /Monday, 4 PM CT on YouTube/i, when);
+      assert.equal(await page.locator('[data-week4-video]').getAttribute('href'),
+        out ? 'https://www.youtube.com/watch?v=drIAlxNMWTo' : 'https://www.youtube.com/@GhostHeart-M95RTK', when);
+      assert.doesNotMatch(deck, /Freedom/i, when);  // grief week keeps only this song (Dom, Nov 19)
       assert.doesNotMatch(await page.locator('body').innerText(), /Get the Chance/i, when); // cancelled (Dom, Nov 19)
       assert.doesNotMatch(await page.locator('body').innerText(), /I Can.t/i, when);
       assert.match(await page.title(), /GhostHeart Studios.*Apparel.*Apps.*Website Design/, when);
     }
+    await page.close();
+  }
+  // Week 5 (Dom, Dec 2 2026, apply_week5_home.py): Freedom Belongs to Everyone from 10 AM Central Sun Dec 6 (the video premiere).
+  for (const when of ['2026-12-06T16:00:00Z', '2026-12-09T18:00:00Z']) {
+    page = await open('/', when);
+    assert.equal(await page.locator('.feat2:visible').count(), 1, when);
+    assert.match(await page.locator('.feat2:visible .deck h3').innerText(), /Freedom Belongs to Everyone/i, when);
+    assert.equal(await page.locator('.feat2:visible [data-week5-video]').getAttribute('href'), 'https://www.youtube.com/watch?v=8PYTYS6cwPA', when);
+    assert.match(await page.locator('.feat2:visible').innerText(), /Human Rights Day is Thursday, Dec 10/i, when);
+    await page.close();
+  }
+  // No JavaScript: Week 4 is the page's own default now.
+  {
+    const nojs = await browser.newContext({javaScriptEnabled: false});
+    await nojs.route(/^https:\/\//, route => route.fulfill({status: 200, contentType: 'text/html', body: ''}));
+    const p = await nojs.newPage();
+    await p.goto(base + '/');
+    assert.equal(await p.locator('.feat2:visible').count(), 1, 'no-JS featured week');
+    assert.match(await p.locator('.feat2:visible .deck h3').innerText(), /Why Didn.t You Call/i);
+    await nojs.close();
+  }
+  // Out as videos: Freedom joins the Vault list at its premiere.
+  for (const [when, n] of [['2026-12-06T15:59:00Z', 5], ['2026-12-06T16:00:00Z', 6]]) {
+    page = await open('/', when, 1280);  // laptop width: the tabs are in the bar
+    await page.click('header.top a[href="#vault"]');
+    await page.locator('#v-vault').waitFor();
+    assert.equal(await page.locator('#nv-vidlist li:visible').count(), n, when);
+    assert.equal(await page.locator('#nv-lines blockquote').count(), 17, when);   // Dom, Dec 2 2026: the lines are in the Vault
     await page.close();
   }
   page = await open('/#thread');
@@ -124,7 +163,8 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   await page.close();
   page = await open('/music/', '2026-11-09T18:00:00Z');
   assert.equal(await page.locator('#album-songs audio').count(), 1);
-  assert.equal(await page.locator('#music-videos a[href^="https://www.youtube.com/watch?v="]').count(), 4, 'Music lists the songs out as videos');
+  assert.equal(await page.locator('#music-videos a[href^="https://www.youtube.com/watch?v="]').count(), 6, 'Music lists the songs out as videos');
+  assert.equal(await page.locator('#music-videos a[href="https://www.youtube.com/watch?v=8PYTYS6cwPA"]').isVisible(), false, 'Freedom waits for its premiere');
   await page.close();
   // Dom, Nov 8 2026: the campaign page is on again (confirmed prototype).
   page = await open('/wake-the-heart/');
@@ -175,10 +215,11 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   page = await open('/', '2026-12-02T23:00:00Z', 390);
   assert.match(await page.title(), /GhostHeart Studios.*Apparel.*Apps.*Website Design/);
   assert.equal(await page.locator('.gh-commercial-links a').count(), 3);
-  assert.equal(await page.locator('.nh-wear a[href*="/products/"]').count(), 4);
+  assert.equal(await page.locator('.nh-wear').count(), 0);   // Dom, Dec 2 2026: the Merch tab has the designs, not the home page too
+  assert.equal(await page.locator('.nh-wake').count(), 0);   // Dom, Dec 2 2026: the big Scars banner is off the home page
   await page.click('.gh-commercial-links a[href="#merch"]');
-  assert.equal(await page.locator('#v-merch .m-card').count(), 4);
-  assert.equal(await page.locator('#v-merch .m-list b').count(), 15);
+  assert.equal(await page.locator('#v-merch .m-card').count(), 5);
+  assert.equal(await page.locator('#v-merch .m-list b').count(), 23);   // Dec 2: Freedom mugs and the veterans tribute design
   assert.ok((await page.locator('#v-merch .m-list b').allTextContents()).every(x=>x==='View price'));
   await page.close();
   page = await open('/here-to-help/', null, 390);
