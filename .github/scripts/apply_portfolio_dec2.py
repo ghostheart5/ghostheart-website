@@ -151,6 +151,16 @@ VIDEOS = [  # in the order they came out, as on the home page's Vault (apply_hom
     ('Freedom Belongs to Everyone', 'https://www.youtube.com/watch?v=8PYTYS6cwPA',
      'For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.', FREEDOM_FROM),
 ]
+# Dom, Dec 2 2026: "merch designs by ghostheart but then show the designs not the merch". Current designs on the Merch tab;
+# the Trans Heart art is cut from its tee picture so only the design shows.
+DESIGNS = [
+    ('The Cracked Heart', '/assets/protector/merch-cracked-heart.jpg', 'A cracked crimson heart glowing on black', 640),
+    ('Trans Heart', '/assets/portfolio/trans-heart-design.jpg', 'A cracked heart in light blue, pink and white with paint drips', 280),
+    ('Call Me, I Will Answer', '/assets/protector/merch-call-me.jpg', 'Call Me, I Will Answer in purple neon and street lettering', 640),
+    ('Freedom Belongs to Everyone', '/assets/protector/merch-freedom.jpg', 'Freedom Belongs to Everyone in red, white and blue lettering', 640),
+]
+for _n, _src, _a, _w in DESIGNS:
+    assert (ROOT / _src.lstrip('/')).is_file(), _src
 proj = read('GhostHeart_Projects.html')
 if MARK not in proj:
     ap_a, ap_b = between(proj, '<section class="np-builds nw-wrap" aria-label="The apps">', '</section>')
@@ -167,7 +177,7 @@ if MARK not in proj:
       <h1 id="np-title"><span>Made by</span> <span class="nw-spray">GhostHeart.</span></h1>
     </div>
     <div>
-      <p class="nw-say">Apps, music videos and the books coming next. Everything here was made by GhostHeart Studios.</p>
+      <p class="nw-say">Apps, music videos, designs and the books coming next. Everything here was made by GhostHeart Studios.</p>
     </div>
   </section>
 
@@ -183,6 +193,15 @@ if MARK not in proj:
     <ul class="pf-list">
       <li class="now"><span class="np-state">Happening now</span><h3>Wake the Heart</h3><p>24 weeks · Nov 9 to Apr 19. A new song for each week.</p><a class="np-go" href="/wake-the-heart/">The 24 weeks</a></li>''' + vids + '''
       <li><span class="np-state">Albums</span><h3>The Vault</h3><p>Every album and every line, in one place.</p><a class="np-go" href="/#vault">Open the Vault</a></li>
+    </ul>
+  </section>
+
+  ''' + RULE + '''
+
+  <section class="pf-sec nw-wrap" aria-labelledby="pf-design-title">
+    <h2 class="pf-h" id="pf-design-title">Designs by GhostHeart</h2>
+    <p class="nw-say">GhostHeart Studios designed and built this website, and made every design below.</p>
+    <ul class="pf-art">''' + ''.join(f'\n      <li><img src="{src}" alt="{alt}" width="{w}" height="{w}" loading="lazy" decoding="async"><b>{name}</b></li>' for name, src, alt, w in DESIGNS) + '''
     </ul>
   </section>
 
@@ -214,6 +233,10 @@ html body.newlook .pf-list li.now{border-top-color:var(--nh-red)}
 html body.newlook .pf-list li .np-state{margin-bottom:2px}
 html body.newlook .pf-list h3{font-size:22px;margin:0}
 html body.newlook .pf-list p{margin:0}
+html body.newlook .pf-art{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+html body.newlook .pf-art li{margin:0;background:var(--nh-panel);border:1px solid var(--nh-line);padding:10px 10px 14px;display:grid;gap:10px}
+html body.newlook .pf-art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#000}
+html body.newlook .pf-art b{font:400 19px/1.1 var(--nh-title);letter-spacing:.02em;text-transform:uppercase;color:var(--nh-white)}
 </style>
 <script>(function(){var t=Date.parse("''' + FREEDOM_FROM + '''");function f(){var on=Date.now()>=t;[].forEach.call(document.querySelectorAll("[data-from=\\"''' + FREEDOM_FROM + '''\\"]"),function(e){e.hidden=!on})}f();var w=t-Date.now();if(w>0&&w<2147483647)setTimeout(f,w+1000)})();</script>
 '''
@@ -222,7 +245,7 @@ html body.newlook .pf-list p{margin:0}
     proj = proj[:a] + '\n' + main + proj[b:]
     title = 'Portfolio: Apps, Music Videos &amp; Websites | GhostHeart Studios'
     desc = ('The GhostHeart Studios portfolio: the Axiomara and Deal Vector apps on Google Play, '
-            'music videos and the books coming next.')
+            'music videos, designs and the books coming next.')
     proj = re.sub(r'<title>[^<]*</title>', '<title>' + title + '</title>', proj, count=1)
     proj = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"', lambda m: m[1] + title + '"', proj)
     proj = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"',
@@ -231,7 +254,7 @@ html body.newlook .pf-list p{margin:0}
 p = read('GhostHeart_Projects.html')
 assert p.count('<h1') == 1 and p.count('href="/apps/axiomara/"') == 1 and p.count('href="/apps/deal-vector/"') == 1
 assert 'com.ghostheart5.chronospark' in p and 'com.ghostheart.flipmath' in p and 'Under construction' not in p
-assert p.count('class="np-state">Music video<') == 6 and p.count(f'data-from="{FREEDOM_FROM}" hidden') == 1
+assert p.count('class="np-state">Music video<') == 6 and p.count('<ul class="pf-art">') == 1 and 'fourthwall' not in p.split('<ul class="pf-art">')[1].split('</section>')[0] and p.count(f'data-from="{FREEDOM_FROM}" hidden') == 1
 
 # ---------------------------------------------------------------- 4. App pages in the site's look, with its menu
 site_header = p[p.index('<header class="top">'):p.index('</header>', p.index('<header class="top">')) + len('</header>')]
@@ -356,4 +379,4 @@ for rel in ('apps/axiomara/index.html', 'apps/deal-vector/index.html'):
 assert read('apps/deal-vector/index.html').count('com.ghostheart.flipmath') == 2
 assert read('apps/axiomara/index.html').count('com.ghostheart5.chronospark') >= 2
 print(f'Portfolio and Work (Dom, Dec 2 2026): {renamed} Projects links now say Portfolio; Work with GhostHeart is hiring only; '
-      'the portfolio shows apps, music videos and books next; both app pages wear the site look and menu.')
+      'the portfolio shows apps, music videos, designs (art only) and books next; both app pages wear the site look and menu.')
