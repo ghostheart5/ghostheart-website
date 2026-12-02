@@ -86,6 +86,8 @@ assert (ROOT / ".github/content/my-promise.txt").exists()
 projects = page("GhostHeart_Projects.html")
 assert projects.select_one("#axiomara")
 assert projects.select_one('a[href*="play.google.com/store/apps/details?id=com.ghostheart5.chronospark"]')
+assert projects.select_one('a[href*="play.google.com/store/apps/details?id=com.ghostheart.flipmath"]')
+assert page("apps/deal-vector/index.html").select_one('a[href*="play.google.com/store/apps/details?id=com.ghostheart.flipmath"]')
 
 resources = page("GhostHeart_Resources.html")
 baseline = json.loads((ROOT / ".github/reviewed-inputs/resources-baseline.json").read_text(encoding="utf-8"))
