@@ -35,7 +35,7 @@ def tag() -> str:
     assert all('|' not in v and ';' not in v for x in STEPS for v in x)
     attrs = {'steps': steps, 'until': UNTIL}
     data = ' '.join(f'data-{k}="{escape(v, quote=True)}"' for k, v in attrs.items())
-    return f'<script defer id="{TAG_ID}" src="/assets/shared/kitchen-strip.js" {data}></script>'
+    return f'<script defer id="{TAG_ID}" src="/assets/shared/kitchen-strip.js?v=2" {data}></script>'
 
 
 def main() -> None:

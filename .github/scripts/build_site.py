@@ -72,6 +72,8 @@ runpy.run_path(str(ROOT/'.github/scripts/apply_older_albums_dec2.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_app_discovery.py'))
 # Dom, Dec 2 2026: Work with GhostHeart is hiring only, Projects is the Portfolio, app pages wear the site look.
 runpy.run_path(str(ROOT/'.github/scripts/apply_portfolio_dec2.py'))
+# Home: today's line on top, Why Didn't You Call cover, New section (Dom, Dec 2, 5:20 PM).
+runpy.run_path(str(ROOT/'.github/scripts/apply_home_new_dec2.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_void_meta.py'))
 runpy.run_path(str(ROOT/'.github/scripts/build_sitemap.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_sitemap_dates.py'))
