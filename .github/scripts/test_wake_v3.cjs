@@ -64,7 +64,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.equal(await page.locator('header.top a[href="#live"]').count(), 0);
   assert.equal(await page.locator('#fire-in').count(), 0);
   await page.click('header.top a[href="#merch"]');
-  assert.equal(await page.locator('#v-merch .m-card').count(), 6);   // Dom, Nov 22 2026: Trans Heart and You Can't Change Us added; Nov 26: the veterans song off (grade fix 1)
+  assert.equal(await page.locator('#v-merch .m-card').count(), 6);   // Dom, Nov 22 2026: Trans Heart and You Can't Change Us added; Nov 26: the veterans song off (grade fix 1); Dec 2: Call Me and Freedom in, Still Here and Take Up Space out
   assert.equal(await page.locator('header.top a[href="/here-to-help/"]').count(), 1);
   await page.close();
   // Week 2 (Dom, Nov 14 2026, apply_week2_home.py): The Parts You Hide takes over at 7 PM Central on Sunday, Nov 15.
@@ -178,7 +178,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.equal(await page.locator('.nh-wear a[href*="/products/"]').count(), 4);
   await page.click('.gh-commercial-links a[href="#merch"]');
   assert.equal(await page.locator('#v-merch .m-card').count(), 6);
-  assert.equal(await page.locator('#v-merch .m-list b').count(), 19);
+  assert.equal(await page.locator('#v-merch .m-list b').count(), 18);
   assert.ok((await page.locator('#v-merch .m-list b').allTextContents()).every(x=>x==='View price'));
   await page.close();
   page = await open('/here-to-help/', null, 390);
