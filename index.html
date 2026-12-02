@@ -843,7 +843,7 @@ section.feat2[hidden]{display:none!important}
 .feat2.w02 .steps2{margin:0;padding-left:1.3em;color:var(--white);display:grid;gap:6px;font-size:1.02rem;line-height:1.4}
 @media (max-width:520px){.feat2.w02 .cover2{flex-basis:100px;width:100px;height:100px}}
 </style>
-  <section class="wall2 feat2 w02 lit" data-seed="23" data-week="2"><canvas class="paint" aria-hidden="true"></canvas>
+  <section class="wall2 feat2 w02 lit" data-seed="23" data-week="2" hidden><canvas class="paint" aria-hidden="true"></canvas>
     <span class="bgword r" aria-hidden="true">Your timing</span>
     <div class="wrap">
       <div class="feat-head rv"><h2 class="bigtitle"><span class="steel">Featured</span> <span class="stn">week.</span></h2><span class="stamp s">Week 02 · Trans Awareness Week</span></div>
@@ -928,15 +928,15 @@ section.feat2[hidden]{display:none!important}
 .feat2.w04 .also2 a{color:var(--silverw,#fff)}
 @media (max-width:520px){.feat2.w04 .cover2{flex-basis:100px;width:100px;height:100px}}
 </style>
-  <section class="wall2 feat2 w04 lit" data-seed="23" data-week="4" hidden><canvas class="paint" aria-hidden="true"></canvas>
+  <section class="wall2 feat2 w04 lit" data-seed="23" data-week="4"><canvas class="paint" aria-hidden="true"></canvas>
     <span class="bgword r" aria-hidden="true">Call them</span>
     <div class="wrap">
       <div class="feat-head rv"><h2 class="bigtitle"><span class="steel">Featured</span> <span class="stn">week.</span></h2><span class="stamp s">Week 04 · Grief Awareness Week</span></div>
       <div class="feat-grid">
         <div class="rv"><div class="poster deck">
-          <div class="head"><img class="cover2" src="/assets/wake-v3/img/heart-wakes.jpg" alt="The Heart Wakes album cover: tattooed hands tearing open a shirt to show a cracked, glowing red heart" width="1000" height="1000" loading="lazy"><div><h3>Next song: Why Didn't You Call</h3><p class="mono" style="margin-top:4px" data-week4-when>Monday, 4 PM CT on YouTube</p></div></div>
+          <div class="head"><img class="cover2" src="/assets/wake-v3/img/heart-wakes.jpg" alt="The Heart Wakes album cover: tattooed hands tearing open a shirt to show a cracked, glowing red heart" width="1000" height="1000" loading="lazy"><div><h3>Why Didn’t You Call</h3><p class="mono" style="margin-top:4px" data-week4-when>Grief Awareness Week · Music video out now</p></div></div>
           <p class="why">For the friend who was hurting, and for everyone still carrying the question.</p>
-          <div class="row"><a class="btn" href="https://www.youtube.com/@GhostHeart-M95RTK" target="_blank" rel="noopener" data-week4-video>GhostHeart on YouTube</a></div>
+          <div class="row"><a class="btn" href="https://www.youtube.com/watch?v=drIAlxNMWTo" target="_blank" rel="noopener" data-week4-video>Watch the music video ↗</a></div>
         </div></div>
         <div class="watch rv">
           <p class="sprayline"><span class="steel">If someone’s on your mind,</span><br><span class="stn">call them.</span></p>
@@ -954,6 +954,45 @@ section.feat2[hidden]{display:none!important}
   if(now<at)return;
   [].forEach.call(document.querySelectorAll('section.feat2[data-week]'),function(s){s.hidden=s.getAttribute("data-week")!=="4"});
   /* Campaign changes the featured content, not the studio SEO title. */
+})();
+</script>
+
+<!-- WEEK 5: Freedom Belongs to Everyone (Dom, Dec 2, 2026) -->
+<style>
+.feat2.w05 .cover2{flex:0 0 130px;width:130px;height:130px;align-self:flex-start;object-fit:cover;border:1px solid rgba(192,197,204,.45);box-shadow:0 0 26px rgba(215,25,32,.35)}
+.feat2.w05 .deck .head{align-items:flex-start}
+.feat2.w05 .watch-line{color:var(--white)}
+.feat2.w05 .watch-line a{color:var(--silverw,#fff)}
+@media (max-width:520px){.feat2.w05 .cover2{flex-basis:100px;width:100px;height:100px}}
+</style>
+  <section class="wall2 feat2 w05 lit" data-seed="23" data-week="5" hidden><canvas class="paint" aria-hidden="true"></canvas>
+    <span class="bgword r" aria-hidden="true">Everyone</span>
+    <div class="wrap">
+      <div class="feat-head rv"><h2 class="bigtitle"><span class="steel">Featured</span> <span class="stn">week.</span></h2><span class="stamp s">Week 05 · Freedom Belongs to Everyone</span></div>
+      <div class="feat-grid">
+        <div class="rv"><div class="poster deck">
+          <div class="head"><img class="cover2" src="/assets/protector/merch-freedom.jpg" alt="Freedom Belongs to Everyone lettering in red, white and blue on black" width="640" height="640" loading="lazy" decoding="async"><div><h3>Freedom Belongs to Everyone</h3><p class="mono" style="margin-top:4px" data-week5-when>Music video out now</p></div></div>
+          <p class="why">For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.</p>
+          <div class="row"><a class="btn" href="https://www.youtube.com/watch?v=8PYTYS6cwPA" target="_blank" rel="noopener" data-week5-video>Watch the music video ↗</a></div>
+        </div></div>
+        <div class="watch rv">
+          <p class="sprayline"><span class="steel">One flag defends the freedom to fly the other.</span><br><span class="stn">Freedom belongs to everyone.</span></p>
+          <svg class="hb-line" viewBox="0 0 360 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 H150 L158 5 L166 13 L176 13 L184 1 L194 25 L202 13 H360"/></svg>
+          <p class="watch-line">Human Rights Day is Thursday, Dec 10. The Freedom beanies and mugs are on the <a href="#merch">Merch</a> page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<script>
+/* Which featured week shows (Central time). It runs after every week section, so it has the last word. */
+(function(){
+  var now;
+  try{var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});now=p.year+"-"+p.month+"-"+p.day+" "+p.hour+":"+p.minute}catch(e){now=new Date(Date.now()-6*36e5).toISOString().slice(0,16).replace("T"," ")}
+  var on="2",steps=[["2026-11-15 19:00","2"],["2026-11-22 19:00","3"],["2026-11-29 19:00","4"],["2026-12-06 10:00","5"]];
+  steps.forEach(function(s){if(now>=s[0])on=s[1]});
+  [].forEach.call(document.querySelectorAll('section.feat2[data-week]'),function(s){s.hidden=s.getAttribute("data-week")!==on});
+  if(now<"2026-11-30 16:00"){var v=document.querySelector("[data-week4-video]");if(v){v.href="https://www.youtube.com/@GhostHeart-M95RTK";v.textContent="GhostHeart on YouTube"}
+    var w=document.querySelector("[data-week4-when]");if(w)w.textContent="Monday, 4 PM CT on YouTube"}
 })();
 </script>
 
@@ -1091,6 +1130,8 @@ html body #v-vault [hidden]{display:none!important}
     <h2 class="vh2" id="nv-vids-title">Out as videos</h2>
     <p class="nv-say">These play on YouTube.</p>
     <ol class="nv-list" id="nv-vidlist">
+      <li data-from="2026-12-06T16:00:00Z"><a class="nv-vid" href="https://www.youtube.com/watch?v=8PYTYS6cwPA" target="_blank" rel="noopener"><span class="no">1</span><span><span class="ti">Freedom Belongs to Everyone</span><span class="why">For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.</span></span><span class="go">Watch ↗</span></a></li>
+      <li><a class="nv-vid" href="https://www.youtube.com/watch?v=drIAlxNMWTo" target="_blank" rel="noopener"><span class="no">1</span><span><span class="ti">Why Didn’t You Call</span><span class="why">Released for Grief Awareness Week. For the friend who was hurting, and for everyone still carrying the question.</span></span><span class="go">Watch ↗</span></a></li>
       <li><a class="nv-vid" href="https://www.youtube.com/watch?v=z00btt9OHWg" target="_blank" rel="noopener"><span class="no">1</span><span><span class="ti">When It Isn’t Your Kitchen</span><span class="why">It follows a mother whose husband is admired all over town.</span></span><span class="go">Watch ↗</span></a></li>
       <li><a class="nv-vid" href="https://www.youtube.com/watch?v=XfF_B-_ZNxM" target="_blank" rel="noopener"><span class="no">2</span><span><span class="ti">The Parts You Hide</span><span class="why">A Country and Americana song, released for Trans Awareness Week.</span></span><span class="go">Watch ↗</span></a></li>
       <li><a class="nv-vid" href="https://www.youtube.com/watch?v=l_ftyUginiA" target="_blank" rel="noopener"><span class="no">3</span><span><span class="ti">The Man Beneath the Moon</span><span class="why">Back as a new music video.</span></span><span class="go">Watch ↗</span></a></li>
@@ -1444,7 +1485,10 @@ html body #v-merch .m-list a i{font-style:normal;color:var(--nh-hot)}
     <div class="m-cards">
 <!-- MERCH DEC 2 (Dom, Dec 2, 2026) -->
 <article class="m-card"><div class="m-art"><img src="/assets/protector/merch-call-me.jpg" alt="Call Me, I Will Answer: the Neon and Street lettering in purple on black" width="640" height="640" loading="lazy" decoding="async"></div><div class="m-body"><h2>Call Me, I Will Answer</h2><p>Purple on black. CALL ME, I WILL ANSWER on the front and #988 on the back, in two looks: Neon and Street.</p><ul class="m-list"><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-neon-tee" target="_blank" rel="noopener"><span>Neon tee</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-street-tee" target="_blank" rel="noopener"><span>Street tee</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-neon-sweatshirt" target="_blank" rel="noopener"><span>Neon sweatshirt</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-street-sweatshirt" target="_blank" rel="noopener"><span>Street sweatshirt</span><b>View price</b><i>↗</i></a></li></ul></div></article>
-<article class="m-card"><div class="m-art"><img src="/assets/protector/merch-freedom.jpg" alt="Freedom Belongs to Everyone in red, white and blue: the Neon, Street and Heart designs" width="640" height="640" loading="lazy" decoding="async"></div><div class="m-body"><h2>Freedom Belongs to Everyone</h2><p>Red, white and blue on a black cuffed beanie, from the song of the same name. Three looks: Neon, Street and Heart.</p><ul class="m-list"><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-neon-2" target="_blank" rel="noopener"><span>Neon beanie</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-street-2" target="_blank" rel="noopener"><span>Street beanie</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-heart-2" target="_blank" rel="noopener"><span>Heart beanie</span><b>View price</b><i>↗</i></a></li></ul></div></article>
+<article class="m-card"><div class="m-art"><img src="/assets/protector/merch-freedom.jpg" alt="Freedom Belongs to Everyone in red, white and blue: the Neon, Street and Heart designs" width="640" height="640" loading="lazy" decoding="async"></div><div class="m-body"><h2>Freedom Belongs to Everyone</h2><p>Red, white and blue, from the song of the same name, on a black cuffed beanie and a black mug. Three looks: Neon, Street and Heart.</p><ul class="m-list"><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-neon-2" target="_blank" rel="noopener"><span>Neon beanie</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-street-2" target="_blank" rel="noopener"><span>Street beanie</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-heart-2" target="_blank" rel="noopener"><span>Heart beanie</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-neon" target="_blank" rel="noopener"><span>Neon mug</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-street" target="_blank" rel="noopener"><span>Street mug</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-heart" target="_blank" rel="noopener"><span>Heart mug</span><b>View price</b><i>↗</i></a></li></ul></div></article>
+<!-- VETERANS TRIBUTE MERCH (Dom, Dec 2, 2026) -->
+<article class="m-card"><div class="m-art"><img src="/assets/protector/merch-ttws.jpg" alt="To Those Who Served in worn steel and crimson letters, a heartbeat line, and You shouldn’t stand alone" width="640" height="640" loading="lazy" decoding="async"></div><div class="m-body"><h2>To Those Who Served</h2><p>A veterans tribute. TO THOSE WHO SERVED in worn steel and crimson, with a heartbeat line and “You shouldn’t stand alone.”</p><ul class="m-list"><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-heavyweight-tee" target="_blank" rel="noopener"><span>Heavyweight tee</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-hoodie" target="_blank" rel="noopener"><span>Hoodie</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-poster" target="_blank" rel="noopener"><span>Poster</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-black-mug-11-oz" target="_blank" rel="noopener"><span>Mug</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-sticker" target="_blank" rel="noopener"><span>Sticker</span><b>View price</b><i>↗</i></a></li></ul></div></article>
+<!-- /VETERANS TRIBUTE MERCH -->
 <article class="m-card"><div class="m-art"><img src="/assets/protector/merch-cracked-heart.jpg" alt="A cracked crimson heart glowing on black" width="640" height="640" loading="lazy" decoding="async"></div><div class="m-body"><h2>The Cracked Heart</h2><p>The cracked crimson heart GhostHeart wears on his chest.</p><ul class="m-list"><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/ghostheart-cracked-heart-heavyweight-tee" target="_blank" rel="noopener"><span>Heavyweight tee</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/ghostheart-cracked-heart-cuffed-beanie" target="_blank" rel="noopener"><span>Cuffed beanie</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/ghostheart-cracked-heart-sticker" target="_blank" rel="noopener"><span>Sticker</span><b>View price</b><i>↗</i></a></li></ul></div></article>
 <article class="m-card"><div class="m-art"><img src="/assets/protector/merch-trans-heart.jpg" alt="Trans Heart tee: a cracked heart in light blue, pink and white with paint drips" width="640" height="640" loading="lazy" decoding="async"></div><div class="m-body"><h2>Trans Heart</h2><p>A cracked heart in the trans flag colors, light blue, pink and white, with paint drips and a crack down the middle.</p><ul class="m-list"><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-heavyweight-tee" target="_blank" rel="noopener"><span>Heavyweight tee</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-hoodie" target="_blank" rel="noopener"><span>Hoodie</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-poster" target="_blank" rel="noopener"><span>Poster</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-black-mug-11-oz" target="_blank" rel="noopener"><span>Mug</span><b>View price</b><i>↗</i></a></li><li><a href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-sticker" target="_blank" rel="noopener"><span>Sticker</span><b>View price</b><i>↗</i></a></li></ul></div></article>
     </div>

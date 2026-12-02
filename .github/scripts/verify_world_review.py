@@ -45,8 +45,10 @@ assert page("journal/how-we-got-here.html").select_one('meta[http-equiv="refresh
 # Dom, Nov 8 2026: older films are off the site; Films points to The Heart Wakes premiere (apply_week1_songs_only.py).
 film_cards = films.select('article.film[id]')
 # Dom, Nov 26 2026 (site grade fixes): Films lists every music video with its own link, then The Heart Wakes premiere.
-assert [card['id'] for card in film_cards] == ['film-kitchen', 'film-too-small', 'film-the-parts-you-hide', 'film-the-man-beneath-the-moon', 'film-the-heart-wakes'], [card['id'] for card in film_cards]
-assert all(card.select_one('a[href^="https://www.youtube.com/watch?v="]') for card in film_cards[:4])
+# Dec 2 2026 (apply_week5_home.py): Why Didn't You Call is added, and Freedom Belongs to Everyone from its premiere (Sun Dec 6, 10 AM CT).
+assert [card['id'] for card in film_cards] == ['film-freedom-belongs-to-everyone', 'film-why-didnt-you-call', 'film-kitchen', 'film-too-small', 'film-the-parts-you-hide', 'film-the-man-beneath-the-moon', 'film-the-heart-wakes'], [card['id'] for card in film_cards]
+assert film_cards[0].get('data-from') == '2026-12-06T16:00:00Z' and film_cards[0].has_attr('hidden')
+assert all(card.select_one('a[href^="https://www.youtube.com/watch?v="]') for card in film_cards[:6])
 assert film_cards[-1].select_one('a[href="https://www.youtube.com/@GhostHeart-M95RTK"]')
 recordings = page('GhostHeart_Songs.html')
 assert recordings.select_one('meta[http-equiv="refresh"]')['content'] == '0; url=/music/'

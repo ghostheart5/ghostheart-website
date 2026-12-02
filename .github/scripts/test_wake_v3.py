@@ -36,9 +36,14 @@ NEW_LOOK = {'here-to-help/index.html', 'GhostHeart_Projects.html', 'GhostHeart_R
 # Dom, Nov 26 2026: the veterans song is off the site, and its name is not written in the repo either (grade fix 1).
 SONG = base64.b64decode('VG8gVGhvc2UgV2hvIFNlcnZlZA==').decode().lower()
 # The whole published tree, sources included, must not carry it (GitHub Pages serves .github too).
+# Dom, Dec 2 2026: "A VETERANS TRIBUTE SHOULD A WEAR THE HEART TAB TOO". The tribute design's Merch card is the one
+# exception: it sits between the VETERANS TRIBUTE MERCH comments (home Merch view and .github/new-home/merch-tribute.part).
+_TRIBUTE = re.compile(r'<!-- VETERANS TRIBUTE MERCH \(Dom, Dec 2, 2026\) -->.*?<!-- /VETERANS TRIBUTE MERCH -->', re.S)
+_home = (ROOT / 'index.html').read_text(encoding='utf-8')
+assert len(_TRIBUTE.findall(_home)) == 1 and _home.index('id="v-merch"') < _home.index('<!-- VETERANS TRIBUTE MERCH')
 for _f in ROOT.rglob('*'):
     if _f.is_file() and '.git' not in _f.relative_to(ROOT).parts[:1] and _f.suffix not in ('.png', '.jpg', '.webp', '.mp3', '.mp4', '.pdf', '.ico', '.woff2'):
-        _low = _f.read_bytes().decode('utf-8', 'ignore').lower()
+        _low = _TRIBUTE.sub('', _f.read_bytes().decode('utf-8', 'ignore')).lower()
         assert SONG not in _low and SONG.replace(' ', '-') not in _low, _f
 
 
@@ -113,7 +118,11 @@ for view in ('v-home', 'v-vault', 'v-story', 'v-live', 'v-merch'):
 # Dom, Nov 21 2026: nothing should say veterans anymore; the Week 01 block and the merch tag are gone (apply_no_veterans_home.py).
 assert not home.select('section.feat2[data-week="1"]') and 'Veterans Day' not in home.get_text()
 assert '24 weeks · Nov 9 to Apr 19' in home.get_text() and '14 weeks' not in home.get_text() and 'Feb 8' not in home.get_text()  # Dom, Nov 26 2026: the final plan runs to Apr 19
-assert SONG not in home.get_text().lower() and 'Sunday Live' not in home.get_text()  # grade fixes 1 and 4
+# Dec 2 2026: the veterans tribute design's Merch card is the one place the name is written (see _TRIBUTE above).
+_merch_tribute = home.select('#v-merch article.m-card h2')
+assert sum(SONG == h.get_text().lower() for h in _merch_tribute) == 1
+assert SONG not in BeautifulSoup(_TRIBUTE.sub('', _home), 'html.parser').get_text().lower()
+assert 'Sunday Live' not in home.get_text()  # grade fixes 1 and 4
 #  # Dom, Nov 22 2026: 14 weeks, Nov 9 to Feb 8 (13 weeks + bonus week)
 home_raw = (ROOT / 'index.html').read_text(encoding='utf-8')
 # Dom, Nov 8 2026: older songs off everywhere; the Vault lists The Heart Wakes songs only.
@@ -149,7 +158,7 @@ assert not music.select('.tracks li[id^="song-"]') and music.select_one('ul#albu
 
 # Dom, Nov 8 2026: older songs off everywhere; Films points to The Heart Wakes premiere only.
 films = page('GhostHeart_Videos.html')
-assert [a['id'] for a in films.select('article.film[id^="film-"]')] == ['film-kitchen', 'film-too-small', 'film-the-parts-you-hide', 'film-the-man-beneath-the-moon', 'film-the-heart-wakes']
+assert [a['id'] for a in films.select('article.film[id^="film-"]')] == ['film-freedom-belongs-to-everyone', 'film-why-didnt-you-call', 'film-kitchen', 'film-too-small', 'film-the-parts-you-hide', 'film-the-man-beneath-the-moon', 'film-the-heart-wakes']
 
 # Dom, Nov 26 2026: Lives are off the site; the old Lives address forwards to Home.
 live = page('live/index.html')

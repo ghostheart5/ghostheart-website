@@ -10,7 +10,7 @@
     {nm:"The Parts You Hide",up:"2026-11-15",a:"2026-11-16",b:"2026-11-22",soon:["2026-11-16 00:00","Out Monday, Nov 16"],note:"For Trans Awareness Week. Your story. Your timing. The Man Beneath the Moon is back as a new music video."},
     {nm:"When It Isn’t Your Kitchen",up:"2026-11-22",a:"2026-11-23",b:"2026-11-29",soon:["2026-11-23 16:00","Music video Monday, Nov 23, 4 PM Central"],note:"If home does not feel safe, you do not have to carry it alone. Too Small is on YouTube now."},
     {nm:"Why Didn’t You Call",up:"2026-11-29",a:"2026-11-30",b:"2026-12-06",soon:["2026-11-30 16:00","Music video Monday, Nov 30, 4 PM Central"],note:"For Grief Awareness Week. If someone’s on your mind, call them. If you are struggling, call or text 988."},
-    {nm:"Freedom Belongs to Everyone",up:"2026-12-06",a:"2026-12-07",b:"2026-12-13"},
+    {nm:"Freedom Belongs to Everyone",up:"2026-12-06",at:"2026-12-06 10:00",a:"2026-12-07",b:"2026-12-13"},
     {nm:"Heart Before Law",up:"2026-12-13",a:"2026-12-14",b:"2026-12-20"},
     {nm:"The Lights Don’t Reach Every House",up:"2026-12-20",a:"2026-12-21",b:"2026-12-27",songs:["The Lights Don’t Reach Every House","Still"],color:"var(--song-still)"},
     {nm:"Still Me",up:"2026-12-27",a:"2026-12-28",b:"2027-01-03"},
@@ -72,7 +72,7 @@
       var st=cur?(isUp?"This week":"Opens Sun night"):open?"Revisit":"Opens "+short(w.up);
       b.innerHTML='<span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(open?'<span class="t">'+w.nm+'</span>':'<span class="sr">Week '+(i+1)+'</span>')+'<span class="s">'+st+'</span>';
       if(open)b.addEventListener("click",function(){showWeek(i)});li.appendChild(b);tr.appendChild(li)});
-    var nx=WEEKS[feat+1];document.getElementById("j-next").innerHTML=nx?'Next week opens <b class="red">Sunday, '+short(nx.up)+'</b>, at 7 PM Central':"All "+WEEKS.length+" weeks are open";
+    var nx=WEEKS[feat+1];document.getElementById("j-next").innerHTML=nx?'Next week opens <b class="red">Sunday, '+short(nx.up)+'</b>, at '+(function(h){h=+h;return (h%12||12)+(h<12?" AM":" PM")})((nx.at||"x 19:00").split(" ")[1].split(":")[0])+' Central':"All "+WEEKS.length+" weeks are open";
   })();
   (function(){var al=document.getElementById("album-songs");if(!al)return;var h="";for(var k=0;k<=live;k++)(WEEKS[k].songs||[]).forEach(function(x){if(AUDIO[x])h+=songLi(x)});al.innerHTML=h})();
   ["featured-home","featured-wake"].forEach(function(id){var box=document.getElementById(id);if(!box)return;
