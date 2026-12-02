@@ -5,7 +5,7 @@ Dom said yes to this plan on Dec 2, 2026:
   Work with GhostHeart: only what people can hire GhostHeart for (websites and document help), with one form.
     The "See what we build" block comes off, so it doesn't overlap the portfolio.
   Portfolio: replaces Projects in the menu, and becomes a gallery of what GhostHeart has made:
-    the apps, the music videos, this site and the books coming next.
+    the apps, the music videos and the books coming next (Websites and design taken off on Dom's word).
   Axiomara and Deal Vector: redesigned in the site's dark look, with the site's menu.
 
 The address of the portfolio stays /GhostHeart_Projects.html, so old links keep working.
@@ -167,7 +167,7 @@ if MARK not in proj:
       <h1 id="np-title"><span>Made by</span> <span class="nw-spray">GhostHeart.</span></h1>
     </div>
     <div>
-      <p class="nw-say">Apps, music videos, merch designs and the website you’re on. Everything here was made by GhostHeart Studios.</p>
+      <p class="nw-say">Apps, music videos and the books coming next. Everything here was made by GhostHeart Studios.</p>
     </div>
   </section>
 
@@ -183,16 +183,6 @@ if MARK not in proj:
     <ul class="pf-list">
       <li class="now"><span class="np-state">Happening now</span><h3>Wake the Heart</h3><p>24 weeks · Nov 9 to Apr 19. A new song for each week.</p><a class="np-go" href="/wake-the-heart/">The 24 weeks</a></li>''' + vids + '''
       <li><span class="np-state">Albums</span><h3>The Vault</h3><p>Every album and every line, in one place.</p><a class="np-go" href="/#vault">Open the Vault</a></li>
-    </ul>
-  </section>
-
-  ''' + RULE + '''
-
-  <section class="pf-sec nw-wrap" aria-labelledby="pf-web-title">
-    <h2 class="pf-h" id="pf-web-title">Websites and design</h2>
-    <ul class="pf-list">
-      <li class="now"><span class="np-state">Live</span><h3>myghostheart.com</h3><p>This website, designed and built by GhostHeart Studios: the campaign, the Vault, the merch pages and the order forms.</p><a class="np-go" href="/">Go to the home page</a></li>
-      <li class="now"><span class="np-state">Live</span><h3>Merch designs</h3><p>Shirts, hoodies and mugs from GhostHeart’s own designs.</p><a class="np-go" href="/#merch">See the designs</a></li>
     </ul>
   </section>
 
@@ -232,7 +222,7 @@ html body.newlook .pf-list p{margin:0}
     proj = proj[:a] + '\n' + main + proj[b:]
     title = 'Portfolio: Apps, Music Videos &amp; Websites | GhostHeart Studios'
     desc = ('The GhostHeart Studios portfolio: the Axiomara and Deal Vector apps on Google Play, '
-            'music videos, this website, merch designs and the books coming next.')
+            'music videos and the books coming next.')
     proj = re.sub(r'<title>[^<]*</title>', '<title>' + title + '</title>', proj, count=1)
     proj = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"', lambda m: m[1] + title + '"', proj)
     proj = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"',
@@ -366,4 +356,4 @@ for rel in ('apps/axiomara/index.html', 'apps/deal-vector/index.html'):
 assert read('apps/deal-vector/index.html').count('com.ghostheart.flipmath') == 2
 assert read('apps/axiomara/index.html').count('com.ghostheart5.chronospark') >= 2
 print(f'Portfolio and Work (Dom, Dec 2 2026): {renamed} Projects links now say Portfolio; Work with GhostHeart is hiring only; '
-      'the portfolio shows apps, music videos, this website and books next; both app pages wear the site look and menu.')
+      'the portfolio shows apps, music videos and books next; both app pages wear the site look and menu.')
