@@ -4,9 +4,8 @@ and be the feature and main attraction across all my platforms. I want it headli
 Monday, Nov 23 picked on the card at 20:52 UTC).
 
 Adds one script tag (/assets/shared/kitchen-strip.js, no inline script) before </head> on every page. The script draws a slim strip at
-the top of the page: "NEW SINGLE · When It Isn't Your Kitchen · Out Monday, Nov 23, 4 PM Central". At OUT_AT (Central) it says
-"Out now" and links to LISTEN_URL, else VIDEO_URL, else the YouTube channel. Before OUT_AT it links to PRESAVE_URL, else the channel.
-It hides itself at UNTIL (end of the 16 Days of Activism). Set SHOW = False and rebuild to remove it everywhere.
+the top of the page: "NEW SINGLE · <title> · Out now · Watch the music video", for the newest entry in STEPS whose start has passed.
+It hides itself at UNTIL. Set SHOW = False and rebuild to remove it everywhere.
 """
 from pathlib import Path
 import re
@@ -18,13 +17,13 @@ SKIP = ('.github', '.git', 'node_modules', 'apps')
 CALM = ('GhostHeart_Resources.html', 'here-to-help/index.html')
 
 SHOW = True
-CHANNEL = 'https://www.youtube.com/@GhostHeart-M95RTK'
-PRESAVE_URL = ''  # DistroKid pre-save (HyperFollow) link, once Dom sends it
-VIDEO_URL = 'https://www.youtube.com/watch?v=z00btt9OHWg'  # Kitchen music video (v07d), public Mon, Nov 23, 4 PM Central
-LISTEN_URL = ''   # streaming link page, once the stores are live
-OUT_AT = '2026-11-23 16:00'
-UNTIL = '2026-12-11 00:00'
-WHEN = 'Out Monday, Nov 23 · 4 PM Central'
+# The newest single shows (Dom, Dec 2, 2026: "new single is wrong" while the strip still said Kitchen).
+# (start in Central time, title, YouTube video id), oldest first. Ids, not links: page checks count watch links. Freedom's video is private until its premiere, Sun Dec 6, 10 AM Central.
+STEPS = [
+    ('2026-11-30 16:00', 'Why Didn\u2019t You Call', 'drIAlxNMWTo'),
+    ('2026-12-06 10:00', 'Freedom Belongs to Everyone', '8PYTYS6cwPA'),
+]
+UNTIL = '2026-12-14 00:00'
 
 TAG_ID = 'kitchen-strip-js'
 # Any earlier copy of the tag, whatever its attribute order (later build steps re-write tags and sort attributes).
@@ -32,8 +31,9 @@ OLD_TAG = re.compile(r'<script\b[^>]*\bid="' + TAG_ID + r'"[^>]*>\s*</script>')
 
 
 def tag() -> str:
-    attrs = {'channel': CHANNEL, 'presave': PRESAVE_URL, 'video': VIDEO_URL, 'listen': LISTEN_URL,
-             'out-at': OUT_AT, 'until': UNTIL, 'when': WHEN}
+    steps = ';'.join('|'.join(x) for x in STEPS)
+    assert all('|' not in v and ';' not in v for x in STEPS for v in x)
+    attrs = {'steps': steps, 'until': UNTIL}
     data = ' '.join(f'data-{k}="{escape(v, quote=True)}"' for k, v in attrs.items())
     return f'<script defer id="{TAG_ID}" src="/assets/shared/kitchen-strip.js" {data}></script>'
 
