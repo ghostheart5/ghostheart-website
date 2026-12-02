@@ -146,6 +146,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
     await page.click('header.top a[href="#vault"]');
     await page.locator('#v-vault').waitFor();
     assert.equal(await page.locator('#nv-vidlist li:visible').count(), n, when);
+    assert.equal(await page.locator('#nv-lines blockquote').count(), 17, when);   // Dom, Dec 2 2026: the lines are in the Vault
     await page.close();
   }
   page = await open('/#thread');
@@ -209,7 +210,8 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   page = await open('/', '2026-12-02T23:00:00Z', 390);
   assert.match(await page.title(), /GhostHeart Studios.*Apparel.*Apps.*Website Design/);
   assert.equal(await page.locator('.gh-commercial-links a').count(), 3);
-  assert.equal(await page.locator('.nh-wear a[href*="/products/"]').count(), 4);
+  assert.equal(await page.locator('.nh-wear').count(), 0);   // Dom, Dec 2 2026: the Merch tab has the designs, not the home page too
+  assert.equal(await page.locator('.nh-wake').count(), 0);   // Dom, Dec 2 2026: the big Scars banner is off the home page
   await page.click('.gh-commercial-links a[href="#merch"]');
   assert.equal(await page.locator('#v-merch .m-card').count(), 5);
   assert.equal(await page.locator('#v-merch .m-list b').count(), 23);   // Dec 2: Freedom mugs and the veterans tribute design

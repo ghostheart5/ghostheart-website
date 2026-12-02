@@ -158,7 +158,7 @@ assert not music.select('.tracks li[id^="song-"]') and music.select_one('ul#albu
 
 # Dom, Nov 8 2026: older songs off everywhere; Films points to The Heart Wakes premiere only.
 films = page('GhostHeart_Videos.html')
-assert [a['id'] for a in films.select('article.film[id^="film-"]')] == ['film-freedom-belongs-to-everyone', 'film-why-didnt-you-call', 'film-kitchen', 'film-too-small', 'film-the-parts-you-hide', 'film-the-man-beneath-the-moon', 'film-the-heart-wakes']
+assert [a['id'] for a in films.select('article.film[id^="film-"]')] == ['film-the-parts-you-hide', 'film-the-man-beneath-the-moon', 'film-kitchen', 'film-too-small', 'film-why-didnt-you-call', 'film-freedom-belongs-to-everyone', 'film-the-heart-wakes']
 
 # Dom, Nov 26 2026: Lives are off the site; the old Lives address forwards to Home.
 live = page('live/index.html')
