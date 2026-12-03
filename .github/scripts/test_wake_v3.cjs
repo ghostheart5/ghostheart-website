@@ -225,7 +225,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   page = await open('/here-to-help/', null, 390);
   assert.equal(await page.locator('#gh-web-packages').count(), 1);
   assert.equal(await page.locator('#h-kind option[value="web_design"]').count(), 1);
-  assert.equal(await page.locator('#story-form').isVisible(), false);
+  assert.equal(await page.locator('#story-form, .commission-rates').count(), 0);   // Dom, Dec 3: no custom songs, no price list
   await page.locator('main a[href="#help-form"]').first().click();
   assert.equal(new URL(page.url()).hash, '#help-form');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'help-form');

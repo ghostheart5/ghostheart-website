@@ -42,10 +42,6 @@
           <span class="commission-case-link">Read the opening</span>
         </span>
       </a>
-      <details class="commission-rates">
-        <summary>Document &amp; writing rates</summary>
-        <!-- DOCUMENT_RATES -->
-      </details>
     </section>
   </div>
 
@@ -60,5 +56,4 @@
       <div class="commission-form"><!-- HELP_FORM --></div>
     </div>
   </section>
-  <!-- LEGACY_ORDER -->
 </div>
