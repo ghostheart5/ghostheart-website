@@ -1,0 +1,33 @@
+<nav class="app-crumb" aria-label="Breadcrumb"><a href="/GhostHeart_Projects.html#pf-apps-title">Portfolio / Apps</a><span aria-current="page">Deal Vector</span></nav>
+<div class="app-hero">
+  <div class="app-lead">
+    <img class="app-icon" src="/assets/portfolio/deal-vector-icon.png" alt="" width="72" height="72">
+    <h1>Deal Vector</h1>
+    <p class="app-subtitle">See what a resale deal could earn before you buy.</p>
+    <p>Standing in a thrift aisle with a price tag in your hand? Enter the asking price, your expected selling price and shipping. Add your selling fees to see what you could keep and where you’d break even.</p>
+    <a class="app-button" href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">Get Deal Vector on Google Play</a>
+    <p class="app-meta">Android · $2.99 in the US · One-time purchase</p>
+  </div>
+  <section id="app-screens" class="app-gallery" aria-labelledby="dv-screen-title">
+    <h2 id="dv-screen-title">Inside Deal Vector</h2><p class="note">Screens from Google Play. Select a screen to enlarge it.</p>
+    <div class="app-gallery-pair">
+      <figure><a href="assets/play-estimated-profit.webp"><img src="assets/play-estimated-profit.webp" alt="Enlarge the calculator screen showing $41.45 estimated profit and $13.55 selling fees." width="720" height="1280"></a><figcaption>Calculator</figcaption></figure>
+      <figure><a href="assets/play-fee-breakdown.webp"><img src="assets/play-fee-breakdown.webp" alt="Enlarge the fee breakdown with a $52.22 break-even sale price and a 41.45% profit margin." width="720" height="1280"></a><figcaption>Fee breakdown</figcaption></figure>
+    </div>
+  </section>
+</div>
+<section class="app-spread calculation" id="how" aria-labelledby="dv-how">
+  <div class="app-section-head"><h2 id="dv-how">Would you pay $40 for this lamp?</h2><p>In the app’s example, the Cedar reading lamp could sell for $100. Shipping takes $5 and the entered fees take another $13.55.</p></div>
+  <div class="app-calculation"><dl class="app-receipt">
+    <div><dt>Expected sale</dt><dd>$100.00</dd></div><div><dt>Purchase price</dt><dd>−$40.00</dd></div><div><dt>Shipping</dt><dd>−$5.00</dd></div><div><dt>Selling fees <small>13.25% + $0.30</small></dt><dd>−$13.55</dd></div><div class="app-total"><dt>Estimated profit</dt><dd class="number">$41.45</dd></div>
+    </dl><div class="app-explain"><h3>Your price floor</h3><p>At those costs and rates, the break-even sale price is $52.22. Change the offer or the sale price to see how the profit, margin and return on investment move.</p><p>Enter the fees your marketplace charges. Packing, purchase tax and other expenses can go into the estimate too. All amounts are in US dollars.</p></div></div>
+</section>
+<section class="app-spread" id="questions" aria-labelledby="dv-saved"><div class="app-section-head"><h2 id="dv-saved">Take a second look at a find.</h2><p>Save a deal under a name you’ll recognize. Reopen it to try a lower sale price, or save a second version to compare later.</p></div>
+  <div class="app-workflow"><figure class="app-inline-screen"><a href="assets/play-saved-calculation.webp"><img src="assets/play-saved-calculation.webp" alt="Enlarge the on-device Saved list with Cedar reading lamp and its $41.45 profit estimate." width="720" height="1280" loading="lazy"></a><figcaption>Saved calculations</figcaption></figure>
+    <dl class="app-steps"><div><dt>At the shop</dt><dd>The calculator runs offline and requires no account. Your current draft and named calculations stay on your device.</dd></div><div><dt>After the sale</dt><dd>Return to Saved to load or delete an estimate. Copy the result or use Android’s share sheet to send it to someone you choose.</dd></div></dl></div>
+</section>
+<section class="app-close" id="walkthroughs" aria-labelledby="dv-video-title">
+  <div><h2 id="dv-video-title">Watch the calculator in use.</h2><p>These captioned walkthroughs show an earlier version of Deal Vector. Follow a calculation from entry to saving. The Google Play screens above show the current fee controls.</p>
+  <div class="app-links app-videos"><a href="https://www.youtube.com/watch?v=nPHu7humCKg">Landscape walkthrough</a><a href="https://www.youtube.com/shorts/o7mNDPJT9_I">Vertical walkthrough</a></div></div>
+  <div class="app-links"><a href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">View Deal Vector on Google Play</a><a href="privacy/">Deal Vector privacy policy</a><a href="mailto:ghostheart131517@gmail.com">Contact app support</a></div>
+</section>

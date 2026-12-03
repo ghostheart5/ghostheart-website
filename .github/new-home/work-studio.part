@@ -4,81 +4,84 @@
   <section class="work-hero" aria-labelledby="nw-title">
     <div class="work-wrap work-hero-grid">
       <div class="work-intro">
-        <p class="work-label">Independent design studio</p>
         <h1 id="nw-title">Work with <span>GhostHeart.</span></h1>
-        <p class="work-lede">I build websites for businesses and creators, and turn rough notes, drafts and numbers into documents you can use.</p>
+        <p class="work-lede">I built this website for my music, apps and artwork. I can build yours, or turn your rough notes into a flyer, a résumé or a presentation.</p>
         <div class="work-actions">
           <a class="work-cta" href="#help-form">Request a quote <span aria-hidden="true">↓</span></a>
-          <a class="work-text-link" href="#gh-web-packages">Explore services <span aria-hidden="true">↓</span></a>
+          <a class="work-link" href="#work-samples">See sample files</a>
         </div>
       </div>
-      <div class="work-emblem">
-        <img src="/assets/new-look/work-heart.webp" alt="GhostHeart’s crimson heart bound in silver" width="560" height="560" fetchpriority="high">
-      </div>
+      <a class="work-screen" href="/">
+        <img src="/assets/new-look/studio-homepage.webp" width="1060" height="508" alt="GhostHeart’s homepage with its crimson navigation and the introduction to the studio." fetchpriority="high">
+        <span><strong>Studio website</strong><span>Visit my homepage <b aria-hidden="true">↗</b></span></span>
+      </a>
     </div>
   </section>
 
-  <section id="gh-web-packages" class="work-wrap work-web" aria-labelledby="work-web-title">
-    <div class="work-section-intro">
-      <p class="work-label">Web design</p>
-      <h2 id="work-web-title">A place for<br> your business.</h2>
-      <p>Give visitors a clear way to find your services, browse your products or get in touch.</p>
-      <a class="work-text-link" href="/wake-the-heart/">Explore a site I built for the studio’s music campaign <span aria-hidden="true">→</span></a>
+  <section class="work-wrap work-library" id="work-samples" aria-labelledby="work-samples-title">
+    <div class="work-library-head">
+      <h2 id="work-samples-title">Sample files</h2>
+      <p>I made these with fictional details so you can see the finished work. Open any PDF at full size.</p>
     </div>
-    <dl class="work-offers">
-      <div><dt>Launch site</dt><dd>One mobile-friendly page with your offer, contact details and a clear next step.</dd></div>
-      <div><dt>Business website</dt><dd>Connected pages for your services, navigation and a way for customers to send an inquiry.</dd></div>
-      <div><dt>Storefront or redesign</dt><dd>A clearer route to your products, shop links or integrations, and improvements to the site you already have.</dd></div>
-      <div><dt>Ongoing care</dt><dd>Updates and maintenance for an existing site. We work out hosting and ongoing costs together.</dd></div>
-    </dl>
+    <div class="work-files">
+      <a href="/assets/work-samples/flyer.pdf">
+        <span class="work-page"><img src="/assets/work-samples/flyer.jpg" width="640" height="828" alt="Red and cream Winter Coat Drive flyer with event details and tear-off tabs." loading="lazy"></span>
+        <strong>Event flyer <small>PDF ↗</small></strong>
+      </a>
+      <a href="/assets/work-samples/deck.pdf">
+        <span class="work-page"><img src="/assets/work-samples/deck.jpg" width="640" height="551" alt="Seasonal planning slides for a bakery, with an illustrated cover and sales chart." loading="lazy"></span>
+        <strong>Planning deck <small>PDF ↗</small></strong>
+      </a>
+      <a href="/assets/work-samples/resume.pdf">
+        <span class="work-page"><img src="/assets/work-samples/resume.jpg" width="640" height="828" alt="A one-page customer service résumé organized by experience, skills and education." loading="lazy"></span>
+        <strong>Résumé <small>PDF ↗</small></strong>
+      </a>
+      <a href="/assets/work-samples/tracker.pdf">
+        <span class="work-page"><img src="/assets/work-samples/tracker.jpg" width="640" height="372" alt="A monthly bills tracker with due dates, amounts paid and a spending summary." loading="lazy"></span>
+        <strong>Monthly tracker <small>PDF ↗</small></strong>
+      </a>
+    </div>
   </section>
 
-  <section id="docs" class="work-docs" aria-labelledby="gh-docs-title">
-    <div class="work-wrap work-doc-grid">
-      <div class="work-section-intro">
-        <p class="work-label">Documents &amp; writing</p>
-        <h2 id="gh-docs-title">From rough notes<br> to the final file.</h2>
-        <p>A résumé you can send, a flyer you can print, slides for the room or a spreadsheet that adds itself up. I also write bios and product copy, proofread and organize records.</p>
+  <div class="work-services">
+    <div class="work-wrap work-columns">
+      <section id="gh-web-packages" aria-labelledby="work-web-title">
+        <h2 id="work-web-title">Website design</h2>
+        <p>Give customers one place to see what you do, find a product or get in touch.</p>
+        <ul class="work-deliverables">
+          <li><strong>Launch a site.</strong> A focused landing page or a full site for your business.</li>
+          <li><strong>Rework a site.</strong> A clearer storefront, simpler navigation or a better mobile experience.</li>
+          <li><strong>Keep it current.</strong> Maintenance and updates, with hosting and ongoing costs agreed up front.</li>
+        </ul>
+        <a class="work-link" href="/wake-the-heart/">Visit the Wake the Heart campaign site <span aria-hidden="true">↗</span></a>
+      </section>
+      <section id="docs" aria-labelledby="gh-docs-title">
+        <h2 id="gh-docs-title">Documents &amp; writing</h2>
+        <p>Bring a draft, a list of numbers or a page of notes. Tell me who needs to read it and what they need to do.</p>
+        <ul class="work-deliverables">
+          <li><strong>For an application.</strong> A résumé, cover letter or short professional bio.</li>
+          <li><strong>For an audience.</strong> Flyers, presentations, product copy and proofreading.</li>
+          <li><strong>For the day-to-day.</strong> Organized records, data entry and spreadsheets.</li>
+        </ul>
         <details class="work-rates">
           <summary>View document prices</summary>
           <!-- DOCUMENT_RATES -->
         </details>
-      </div>
-      <div class="work-samples">
-        <h3>Inside the sample files</h3>
-        <p>Studio-made examples with fictional details. Open a PDF to see the finished layout.</p>
-        <div class="work-sample-grid">
-          <a class="work-sample" href="/assets/work-samples/flyer.pdf">
-            <span class="work-paper"><img src="/assets/work-samples/flyer.jpg" width="640" height="828" loading="lazy" decoding="async" alt="Winter Coat Drive flyer with event details and tear-off tabs"></span>
-            <span>Event flyer <small>PDF <span aria-hidden="true">↗</span></small></span>
-          </a>
-          <a class="work-sample" href="/assets/work-samples/deck.pdf">
-            <span class="work-paper"><img src="/assets/work-samples/deck.jpg" width="640" height="551" loading="lazy" decoding="async" alt="Bakery planning deck with a sales chart and weekly actions"></span>
-            <span>Slide deck <small>PDF <span aria-hidden="true">↗</span></small></span>
-          </a>
-        </div>
-        <div class="work-other-samples">
-          <a href="/assets/work-samples/resume.pdf">Résumé (PDF)</a>
-          <a href="/assets/work-samples/tracker.pdf">Monthly tracker (PDF)</a>
-        </div>
-      </div>
+      </section>
     </div>
-  </section>
+  </div>
 
-  <section id="ask" class="work-wrap work-ask" aria-labelledby="work-ask-title">
-    <div class="work-quote-intro">
-      <p class="work-label">Project inquiries</p>
-      <h2 id="work-ask-title">How it works.</h2>
-      <ol class="work-steps">
-        <li><strong>Send the brief</strong>Tell me what you need and who it’s for. Include your current website or describe the file you want to finish.</li>
-        <li><strong>Read your quote</strong>I’ll email a scope, timing and cost. For a website, we’ll also agree on ownership, hosting and ongoing care.</li>
-        <li><strong>Give the go-ahead</strong>Work begins once you approve the details. Asking for a quote is free.</li>
-      </ol>
-      <p class="work-email">Prefer email?<br><a href="mailto:signal@myghostheart.com">signal@myghostheart.com</a></p>
-    </div>
-    <div class="work-inquiry">
-      <h3>Request a quote</h3>
-      <!-- HELP_FORM -->
+  <section class="work-contact" id="ask" aria-labelledby="work-ask-title">
+    <div class="work-wrap work-contact-grid">
+      <div>
+        <h2 id="work-ask-title">Request a quote.</h2>
+        <p>What are you making, who is it for, and when do you need it? For a redesign, include your current website.</p>
+        <p>I’ll email you the scope, price and timing. You decide whether to go ahead.</p>
+        <a class="work-link" href="mailto:signal@myghostheart.com">signal@myghostheart.com</a>
+      </div>
+      <div class="work-inquiry">
+        <!-- HELP_FORM -->
+      </div>
     </div>
   </section>
   <!-- LEGACY_ORDER -->

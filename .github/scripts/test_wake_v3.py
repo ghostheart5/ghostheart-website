@@ -80,12 +80,13 @@ for relative, path in PAGES.items():
         if url.startswith(('https://', 'mailto:', 'tel:', 'sms:', '#')):
             continue
         target = urlsplit(url).path
-        assert target in PAGES.values() or target in PRODUCT_PAGES or target.startswith('/assets/') or target in ('/favicon.ico', '/site.webmanifest'), (relative, url)
+        asset = target.startswith(('/assets/', '/apps/axiomara/assets/', '/apps/deal-vector/assets/'))
+        assert target in PAGES.values() or target in PRODUCT_PAGES or asset or target in ('/favicon.ico', '/site.webmanifest'), (relative, url)
         if target in PRODUCT_PAGES:
             product = page(PRODUCT_PAGES[target])
             assert product.select_one('link[rel=canonical]')['href'] == 'https://www.myghostheart.com' + target, (relative, url)
             assert len(product.select('h1')) == 1 and not product.select_one('meta[http-equiv=refresh]'), (relative, url)
-        if target.startswith('/assets/'):
+        if asset:
             assert (ROOT / target.lstrip('/')).is_file(), (relative, url)
     text = doc.get_text(' ', strip=True)
     # Dom's rules: no "signal" except his email, no prototype notes, Watch Me Anyway is never "bonus", no AI labels.
@@ -199,18 +200,29 @@ for sel, n in limits.items():
     assert work.select_one(sel)['maxlength'] == str(n), sel
 assert len('Help with: Put a presentation together\nName: \nNeeded by: \n\n') + 100 + 100 + 3600 <= 4000
 
-# The complete pipeline used to restore the old service layout and remove the website showcase.
-# Check the functional proof and project links in the generated views, independent of their styling.
+# Check that the final build keeps hiring separate from original studio projects.
 for sample in ('resume', 'flyer', 'deck', 'tracker'):
     assert work.select_one(f'main a[href="/assets/work-samples/{sample}.pdf"]'), sample
 assert not work.select_one('[hidden] [data-order-status]')
+assert not page('GhostHeart_Projects.html').select_one('#kitchen-strip-js')
 portfolio = page('GhostHeart_Projects.html').select_one('main')
 for pid, package in (('axiomara', 'com.ghostheart5.chronospark'), ('deal-vector', 'com.ghostheart.flipmath')):
     project = portfolio.select_one(f'#{pid}')
     assert project.select_one('img[alt]') and project.select_one(f'a[href="/apps/{pid}/"]'), pid
     assert project.select_one(f'a[href="https://play.google.com/store/apps/details?id={package}"]'), pid
-assert portfolio.select_one('a[href="/#merch"]') and not portfolio.select_one('form')
+assert not portfolio.select_one('a[href="/#merch"], img[src$="studio-merch-page.webp"], form')
+for filename in ('merch-cracked-heart.jpg', 'trans-heart-design.jpg', 'merch-call-me.jpg', 'merch-freedom.jpg'):
+    link = portfolio.select_one(f'a[href$="/{filename}"]')
+    assert link and link.select_one(f'img[src$="/{filename}"][alt]'), filename
+apps_section = portfolio.select_one('section[aria-labelledby="pf-apps-title"]')
+assert all(name in apps_section.get_text(' ', strip=True) for name in ('Axiomara', 'Deal Vector', 'ShadowFire'))
+assert all(name in portfolio.get_text(' ', strip=True) for name in
+           ('Wake the Heart', 'Music Studio', 'Games', 'Brands', 'Words from the Heart', 'Behind the Scars'))
+assert page('index.html').select_one('.gh-commercial-links a[href="/GhostHeart_Projects.html#pf-apps-title"]')
 films = {a['href'] for a in portfolio.select('a[href^="https://www.youtube.com/watch?v="]')}
+film_links = portfolio.select('a[href^="https://www.youtube.com/watch?v="]')
+music_section = portfolio.select_one('section[aria-labelledby="pf-music-title"]')
+assert len(film_links) == len(films) and all(link in music_section.descendants for link in film_links)
 assert films == {f'https://www.youtube.com/watch?v={video}' for video in
                  ('XfF_B-_ZNxM', 'l_ftyUginiA', 'z00btt9OHWg', '-ZtyZCxKBM8', 'drIAlxNMWTo', '8PYTYS6cwPA')}
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Shadow Fire portal mark</title>
+  <desc id="desc">An original split phoenix flame opening around a small future star.</desc>
+  <defs>
+    <linearGradient id="ember" x1="92" y1="432" x2="411" y2="76" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF6D9E"/>
+      <stop offset="0.52" stop-color="#FF684D"/>
+      <stop offset="1" stop-color="#FFB65A"/>
+    </linearGradient>
+    <linearGradient id="future" x1="188" y1="122" x2="329" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A58BFF"/>
+      <stop offset="1" stop-color="#54E4DF"/>
+    </linearGradient>
+  </defs>
+  <path fill="#08070B" d="M256 18C125 18 34 119 34 256s91 238 222 238 222-101 222-238S387 18 256 18Z"/>
+  <path fill="none" stroke="#403847" stroke-width="10" d="M256 32C133 32 51 126 51 256s82 224 205 224 205-94 205-224S379 32 256 32Z"/>
+  <path fill="url(#ember)" d="M237 429c-82-35-126-101-119-177 4-48 30-97 79-147-12 52 1 82 31 114 15 16 23 34 23 53 0 18-7 36-22 55-13-28-37-43-70-47-5 51 22 99 78 149Z"/>
+  <path fill="url(#ember)" d="M275 429c82-35 126-101 119-177-4-48-30-97-79-147 12 52-1 82-31 114-15 16-23 34-23 53 0 18 7 36 22 55 13-28 37-43 70-47 5 51-22 99-78 149Z"/>
+  <path fill="#08070B" d="M256 136c-21 50-21 91 0 123 21-32 21-73 0-123Zm0 154c-24 33-28 66-12 99l12 21 12-21c16-33 12-66-12-99Z"/>
+  <path fill="url(#future)" d="m256 179 10 22 23 10-23 10-10 23-10-23-23-10 23-10 10-22Z"/>
+  <circle cx="256" cy="211" r="5" fill="#FFFDFC"/>
+</svg>

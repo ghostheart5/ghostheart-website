@@ -1,62 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<title>Deal Vector Profit Calculator | GhostHeart Studios</title>
+<meta name="description" content="Estimate a resale deal before buying. See a real $41.45 profit example, enter selling fees and find your break-even price with Deal Vector on Android."/>
+<meta property="og:title" content="Deal Vector Profit Calculator | GhostHeart Studios"/>
+<meta property="og:description" content="Estimate a resale deal before buying. See a real $41.45 profit example, enter selling fees and find your break-even price with Deal Vector on Android."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.myghostheart.com/apps/deal-vector/"/>
+<meta property="og:image" content="https://www.myghostheart.com/apps/deal-vector/assets/deal-vector-feature.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#101012"/>
+<link rel="canonical" href="https://www.myghostheart.com/apps/deal-vector/"/>
+<link rel="icon" href="/assets/portfolio/deal-vector-icon.png"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sedgwick+Ave+Display&amp;family=Bebas+Neue&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap"/>
+<link rel="stylesheet" href="/assets/wake-v3/site.css"/>
+<link rel="stylesheet" href="/assets/new-look/pages.css"/>
+<link rel="stylesheet" href="/assets/new-look/studio-app.css"/>
+<link rel="stylesheet" href="/assets/shared/size-caps.css" id="gh-size-caps"/>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Deal Vector Profit Calculator | Resale, Fees &amp; Break-even</title><meta content="Deal Vector is an offline Android resale profit calculator. Estimate profit, selling fees you enter, margin and break-even before buying inventory." name="description"/>
-<link href="https://www.myghostheart.com/apps/deal-vector/" rel="canonical"/>
-<link href="assets/deal-vector-icon.png" rel="icon" type="image/png"/>
-<meta content="Deal Vector | Good find. Clearer numbers." property="og:title"/>
-<meta content="Know your numbers before you buy. Estimate resale profit after the costs and fees you enter. Available on Google Play." property="og:description"/>
-<meta content="https://www.myghostheart.com/assets/story/ghostheart-share-1200x630.jpg" property="og:image"/>
-<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="#050505" name="theme-color"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sedgwick+Ave+Display&amp;family=Bebas+Neue&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="/assets/wake-v3/site.css" rel="stylesheet"/><link href="/assets/new-look/pages.css" rel="stylesheet"/><style>
-html body.newlook.gh-app .skip{position:absolute;left:-10000px}
-html body.newlook.gh-app .skip:focus{left:12px;top:12px;padding:8px;background:#181818;z-index:50}
-html body.newlook.gh-app .app-bar{width:min(1120px,calc(100% - 32px));margin:18px auto 0;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border-bottom:1px solid var(--nh-line);padding-bottom:12px}
-html body.newlook.gh-app .app-bar a{color:var(--nh-silver);text-decoration:none;font:400 15px/1 var(--nh-title);letter-spacing:.05em;text-transform:uppercase}
-html body.newlook.gh-app .app-bar a:hover,html body.newlook.gh-app .app-bar a:focus-visible{color:var(--nh-white)}
-html body.newlook.gh-app .app-bar .back{color:var(--nh-white)}
-html body.newlook.gh-app main.app>section{width:min(1120px,calc(100% - 32px));margin:auto;padding:30px 0;border-bottom:1px solid var(--nh-line)}
-html body.newlook.gh-app main.app>section:last-child{border-bottom:0}
-html body.newlook.gh-app main.app h1{font-size:clamp(40px,7vw,76px);line-height:.98;margin:12px 0 18px}
-html body.newlook.gh-app main.app h1 span{color:var(--nh-red)}
-html body.newlook.gh-app main.app h2{font-size:clamp(26px,3.2vw,38px);margin:0 0 12px}
-html body.newlook.gh-app main.app h3{font-size:22px;margin:0 0 6px}
-html body.newlook.gh-app main.app p{color:#d6d6d4;max-width:70ch}
-html body.newlook.gh-app main.app a{color:var(--nh-white)}
-html body.newlook.gh-app .kicker,html body.newlook.gh-app .eyebrow{color:var(--nh-red);font:600 13px/1.2 var(--nh-mono,"IBM Plex Mono",monospace);letter-spacing:.14em;text-transform:uppercase}
-html body.newlook.gh-app .lead{font-size:19px;color:var(--nh-white)}
-html body.newlook.gh-app .badge{display:inline-block;border:1px solid var(--nh-red);padding:4px 12px;color:var(--nh-white);font-size:14px}
-html body.newlook.gh-app .note,html body.newlook.gh-app .small{color:var(--nh-silver);font-size:14px}
-html body.newlook.gh-app .actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-html body.newlook.gh-app main.app a.primary,html body.newlook.gh-app main.app a.secondary{display:inline-flex;align-items:center;min-height:44px;padding:12px 16px;font:400 16px/1 var(--nh-title);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:1px solid var(--nh-red);background:var(--nh-red);color:#fff}
-html body.newlook.gh-app main.app a.secondary{background:transparent;border-color:var(--nh-silver);color:var(--nh-white)}
-html body.newlook.gh-app main.app a.primary:hover{background:var(--nh-hot);border-color:var(--nh-hot)}
-html body.newlook.gh-app main.app a.secondary:hover{background:var(--nh-white);color:#000}
-html body.newlook.gh-app .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
-html body.newlook.gh-app article,html body.newlook.gh-app .card{background:var(--nh-panel);border:1px solid var(--nh-line);border-top:4px solid var(--nh-red);padding:18px}
-html body.newlook.gh-app .card .step{color:var(--nh-red);font:600 14px/1 var(--nh-mono,"IBM Plex Mono",monospace)}
-html body.newlook.gh-app #app-screens img{display:block;width:auto;max-width:100%;height:320px;max-height:38vh;object-fit:contain;margin:10px auto;background:#0a101c;border:1px solid var(--nh-line)}
-html body.newlook.gh-app .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center}
-html body.newlook.gh-app .hero.solo{grid-template-columns:minmax(0,1fr)}
-html body.newlook.gh-app .calculation{background:var(--nh-panel);border:1px solid var(--nh-line);border-top:4px solid var(--nh-red);padding:24px}
-html body.newlook.gh-app .calculation dl{margin:16px 0}
-html body.newlook.gh-app .calculation dl div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--nh-line);color:#d6d6d4}
-html body.newlook.gh-app dd{margin:0;font-variant-numeric:tabular-nums;color:var(--nh-white)}
-html body.newlook.gh-app .number{font:400 56px/1.05 var(--nh-title);color:var(--nh-white);margin:8px 0}
-html body.newlook.gh-app .boundary{padding:22px;border-left:4px solid var(--nh-red);background:var(--nh-panel)}
-html body.newlook.gh-app .walkthroughs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-html body.newlook.gh-app main.app .walkthroughs a{display:block;padding:20px;border:1px solid var(--nh-line);background:var(--nh-panel);text-decoration:none}
-html body.newlook.gh-app .walkthroughs strong{display:block;font:400 21px/1.15 var(--nh-title);text-transform:uppercase;letter-spacing:.02em}
-html body.newlook.gh-app .walkthroughs span{display:block;color:var(--nh-silver);margin-top:8px}
-html body.newlook.gh-app details{padding:16px 0;border-bottom:1px solid var(--nh-line)}
-html body.newlook.gh-app summary{font-weight:700;cursor:pointer;color:var(--nh-white)}
-html body.newlook.gh-app .app-foot{width:min(1120px,calc(100% - 32px));margin:0 auto 10px;color:var(--nh-silver);font-size:14px}
-@media(max-width:760px){html body.newlook.gh-app .hero,html body.newlook.gh-app .walkthroughs{grid-template-columns:minmax(0,1fr);gap:22px}html body.newlook.gh-app .number{font-size:46px}}
-</style><link rel="stylesheet" href="/assets/shared/size-caps.css" id="gh-size-caps"></head><body class="newlook gh-app" data-page="app"><!-- PORTFOLIO AND WORK (Dom, Dec 2, 2026) --><a class="skip" href="#main">Skip to content</a>
+</head>
+<body class="newlook gh-app" data-page="app">
+<!-- PORTFOLIO AND WORK (Dom, Dec 2, 2026) -->
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <div class="wrap">
-<a aria-label="GhostHeart Studios home" class="logo" href="/"><picture class="wv"><source srcset="/assets/wake-v3/img/logo.webp" type="image/webp"/><img alt="GhostHeart Studios" height="277" src="/assets/wake-v3/img/logo.png" width="760"/></picture></a>
+<a aria-label="GhostHeart Studios home" class="logo" href="/"><picture class="wv"><source srcset="/assets/wake-v3/img/logo.webp" type="image/webp"><img alt="GhostHeart Studios" height="277" src="/assets/wake-v3/img/logo.png" width="760"/></picture></a>
 <button aria-controls="menu" aria-expanded="false" class="menu-btn" id="menu-btn">Menu</button>
 <nav aria-label="Main" class="menu" id="menu">
 <a href="/">Home</a>
@@ -69,19 +40,49 @@ html body.newlook.gh-app .app-foot{width:min(1120px,calc(100% - 32px));margin:0 
 </nav>
 </div>
 </header>
-<nav aria-label="Deal Vector" class="app-bar"><a class="back" href="/GhostHeart_Projects.html">← Portfolio</a><a href="#how">How it works</a><a href="#walkthroughs">Videos</a><a href="#questions">Questions</a><a href="privacy/">Privacy</a></nav>
-<main class="app" id="main"><section class="hero"><div><p class="eyebrow">Resale / USD / Offline</p><span class="badge">Available on Google Play · Android</span><h1>Deal Vector.<br/><span>Know your profit.</span></h1><p class="lead">Estimate what is left after the costs you enter, before you commit to a resale deal.</p><p>Built for resale decisions: thrift finds, garage sales, collectibles and marketplace inventory. $2.99 one-time purchase on Google Play.</p><p><a href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath" rel="noopener" target="_blank">Get Deal Vector on Google Play ↗</a></p><a href="#how">See how the estimate works →</a></div>
-<aside aria-label="Illustrative calculation, not an app screenshot" class="calculation"><p class="eyebrow">An example with entered selling fees</p><dl><div><dt>Expected sale price</dt><dd>$100.00</dd></div><div><dt>Purchase cost</dt><dd>− $40.00</dd></div><div><dt>Shipping cost</dt><dd>− $5.00</dd></div><div><dt>Example fees (13.25% + $0.30)</dt><dd>− $13.55</dd></div></dl><p>Estimated profit</p><p class="number">$41.45</p><p class="small">Illustrative USD calculation, not an app screenshot or actual marketplace fee quote. Enter your own current fee and all applicable costs.</p></aside></section>
-<section class="section" id="how"><p class="eyebrow">Three numbers to start</p><h2>Run the numbers before you commit.</h2><div class="grid"><article class="card"><span class="step">01 / ENTER</span><h3>Price, purchase, shipping.</h3><p>Enter your expected sale price, what you paid and shipping cost. The estimate updates as you type.</p></article><article class="card"><span class="step">02 / INSPECT</span><h3>Look beyond the headline.</h3><p>Open optional costs and details to add packing, purchase tax and your own percentage and fixed selling fees; inspect break-even, margin and return on investment.</p></article><article class="card"><span class="step">03 / REUSE</span><h3>Keep a calculation.</h3><p>Save a calculation by name on your device. Load it to try new numbers, or copy and share a summary when you choose.</p></article></div></section>
-<section class="section"><div class="boundary"><h2>Estimates depend on the costs you enter.</h2><p>Enter your marketplace’s percentage and fixed fees yourself. Deal Vector does not retrieve rates or deduct unentered costs. All amounts are USD. Estimates are not guaranteed net proceeds or tax/accounting advice.</p></div></section>
-<section class="section" id="walkthroughs"><p class="eyebrow">Earlier app walkthroughs</p><h2>Take a closer look.</h2><p>These existing walkthroughs show real earlier-build screenshots. They predate the manually entered selling-fee controls now in internal testing and are retained as historical demonstrations, not as current release footage.</p><div class="walkthroughs"><a href="https://www.youtube.com/watch?v=nPHu7humCKg"><strong>Watch the landscape walkthrough →</strong><span>32 seconds: estimated profit, optional costs, saved calculations and privacy.</span></a><a href="https://www.youtube.com/shorts/o7mNDPJT9_I"><strong>Watch the portrait walkthrough →</strong><span>The same real app screens, in a vertical format. English captions available.</span></a></div></section>
-<section class="section" id="questions"><p class="eyebrow">Know what you are using</p><h2>A small tool with clear limits.</h2><details open=""><summary>Does it need an account or internet?</summary><p>The current candidate works offline without an account, ads or analytics. Drafts and saved calculations stay in private app storage on your device. Opening the online privacy page uses your browser.</p></details><details><summary>Can I edit and delete saved calculations?</summary><p>Open Saved to load a named calculation or delete it. Loading changes the calculator draft. Keep any information you need before deleting a saved item.</p></details><details><summary>What happens when I copy or share?</summary><p>Copy result sends a summary to the Android clipboard. Share result opens Android’s share interface so you choose where to send it. The receiving app handles it under its own terms.</p></details><details><summary>Can I download Deal Vector now?</summary><p>Yes. <a href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath" rel="noopener" target="_blank">Get Deal Vector on Google Play</a> ($2.99 one-time purchase). This page does not distribute APKs.</p></details><details><summary>How do I contact you?</summary><p>Email <a href="mailto:ghostheart131517@gmail.com">ghostheart131517@gmail.com</a> for Deal Vector support and privacy questions. Read the <a href="privacy/">privacy policy</a>.</p></details></section></main>
-<p class="app-foot">Deal Vector · GhostHeart Studios · Product information updated December 2, 2026. Deal Vector is available on Google Play. <a href="privacy/">Privacy policy</a></p>
+<main class="app" id="main">
+<nav class="app-crumb" aria-label="Breadcrumb"><a href="/GhostHeart_Projects.html#pf-apps-title">Portfolio / Apps</a><span aria-current="page">Deal Vector</span></nav>
+<div class="app-hero">
+  <div class="app-lead">
+    <img class="app-icon" src="/assets/portfolio/deal-vector-icon.png" alt="" width="72" height="72">
+    <h1>Deal Vector</h1>
+    <p class="app-subtitle">See what a resale deal could earn before you buy.</p>
+    <p>Standing in a thrift aisle with a price tag in your hand? Enter the asking price, your expected selling price and shipping. Add your selling fees to see what you could keep and where you’d break even.</p>
+    <a class="app-button" href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">Get Deal Vector on Google Play</a>
+    <p class="app-meta">Android · $2.99 in the US · One-time purchase</p>
+  </div>
+  <section id="app-screens" class="app-gallery" aria-labelledby="dv-screen-title">
+    <h2 id="dv-screen-title">Inside Deal Vector</h2><p class="note">Screens from Google Play. Select a screen to enlarge it.</p>
+    <div class="app-gallery-pair">
+      <figure><a href="assets/play-estimated-profit.webp"><img src="assets/play-estimated-profit.webp" alt="Enlarge the calculator screen showing $41.45 estimated profit and $13.55 selling fees." width="720" height="1280"></a><figcaption>Calculator</figcaption></figure>
+      <figure><a href="assets/play-fee-breakdown.webp"><img src="assets/play-fee-breakdown.webp" alt="Enlarge the fee breakdown with a $52.22 break-even sale price and a 41.45% profit margin." width="720" height="1280"></a><figcaption>Fee breakdown</figcaption></figure>
+    </div>
+  </section>
+</div>
+<section class="app-spread calculation" id="how" aria-labelledby="dv-how">
+  <div class="app-section-head"><h2 id="dv-how">Would you pay $40 for this lamp?</h2><p>In the app’s example, the Cedar reading lamp could sell for $100. Shipping takes $5 and the entered fees take another $13.55.</p></div>
+  <div class="app-calculation"><dl class="app-receipt">
+    <div><dt>Expected sale</dt><dd>$100.00</dd></div><div><dt>Purchase price</dt><dd>−$40.00</dd></div><div><dt>Shipping</dt><dd>−$5.00</dd></div><div><dt>Selling fees <small>13.25% + $0.30</small></dt><dd>−$13.55</dd></div><div class="app-total"><dt>Estimated profit</dt><dd class="number">$41.45</dd></div>
+    </dl><div class="app-explain"><h3>Your price floor</h3><p>At those costs and rates, the break-even sale price is $52.22. Change the offer or the sale price to see how the profit, margin and return on investment move.</p><p>Enter the fees your marketplace charges. Packing, purchase tax and other expenses can go into the estimate too. All amounts are in US dollars.</p></div></div>
+</section>
+<section class="app-spread" id="questions" aria-labelledby="dv-saved"><div class="app-section-head"><h2 id="dv-saved">Take a second look at a find.</h2><p>Save a deal under a name you’ll recognize. Reopen it to try a lower sale price, or save a second version to compare later.</p></div>
+  <div class="app-workflow"><figure class="app-inline-screen"><a href="assets/play-saved-calculation.webp"><img src="assets/play-saved-calculation.webp" alt="Enlarge the on-device Saved list with Cedar reading lamp and its $41.45 profit estimate." width="720" height="1280" loading="lazy"></a><figcaption>Saved calculations</figcaption></figure>
+    <dl class="app-steps"><div><dt>At the shop</dt><dd>The calculator runs offline and requires no account. Your current draft and named calculations stay on your device.</dd></div><div><dt>After the sale</dt><dd>Return to Saved to load or delete an estimate. Copy the result or use Android’s share sheet to send it to someone you choose.</dd></div></dl></div>
+</section>
+<section class="app-close" id="walkthroughs" aria-labelledby="dv-video-title">
+  <div><h2 id="dv-video-title">Watch the calculator in use.</h2><p>These captioned walkthroughs show an earlier version of Deal Vector. Follow a calculation from entry to saving. The Google Play screens above show the current fee controls.</p>
+  <div class="app-links app-videos"><a href="https://www.youtube.com/watch?v=nPHu7humCKg">Landscape walkthrough</a><a href="https://www.youtube.com/shorts/o7mNDPJT9_I">Vertical walkthrough</a></div></div>
+  <div class="app-links"><a href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">View Deal Vector on Google Play</a><a href="privacy/">Deal Vector privacy policy</a><a href="mailto:ghostheart131517@gmail.com">Contact app support</a></div>
+</section>
+</main>
 <footer>
 <div class="wrap">
-<div><picture class="wv"><source srcset="/assets/wake-v3/img/logo.webp" type="image/webp"/><img alt="GhostHeart Studios" height="277" src="/assets/wake-v3/img/logo.png" width="760"/></picture><p style="margin:0">Red is the feeling. Black is the unknown. Silver is the connection.</p><p class="note">© 2026 GhostHeart Studios</p></div>
+<div><picture class="wv"><source srcset="/assets/wake-v3/img/logo.webp" type="image/webp"><img alt="GhostHeart Studios" height="277" src="/assets/wake-v3/img/logo.png" width="760"/></picture><p style="margin:0">Red is the feeling. Black is the unknown. Silver is the connection.</p><p class="note">© 2026 GhostHeart Studios</p></div>
 <div><p class="foot-h">Listen</p><a href="/music/">Music</a><a href="/GhostHeart_Videos.html">Films</a><a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7" rel="noopener" target="_blank">Spotify ↗</a><a href="https://www.youtube.com/@GhostHeart-M95RTK" rel="noopener" target="_blank">YouTube ↗</a><a href="https://www.tiktok.com/@ghosthearted1" rel="noopener" target="_blank">TikTok ↗</a><a href="https://www.instagram.com/ghostheart131517/" rel="noopener" target="_blank">Instagram ↗</a><a href="https://bsky.app/profile/myghostheart.com" rel="noopener" target="_blank">Bluesky ↗</a><a href="https://www.pinterest.com/ghostheart131517/" rel="noopener" target="_blank">Pinterest ↗</a><a href="https://x.com/ghostheartgp" rel="noopener" target="_blank">X ↗</a></div>
 <div><p class="foot-h">Campaign</p><a href="/wake-the-heart/">Wake the Heart</a><a href="/here-to-help/">Work with GhostHeart</a><a href="/GhostHeart_Projects.html">Portfolio</a><a href="https://ghostheart-studios-shop.fourthwall.com" rel="noopener" target="_blank">Merch ↗</a></div>
 <div><p class="foot-h">Stay</p><a href="/GhostHeart_Story.html">Enter My World</a><a href="/vault/">The Vault</a><a href="/follow/">Stay Connected</a><a href="/GhostHeart_Resources.html">Find Support</a><a href="/GhostHeart_Privacy.html">Privacy</a><a href="https://toohumantostayquiet.substack.com/" rel="noopener" target="_blank">Substack ↗</a></div>
 </div>
-</footer><script src="/assets/wake-v3/site.js"></script></body></html>
+</footer>
+<script src="/assets/wake-v3/site.js"></script>
+</body>
+</html>

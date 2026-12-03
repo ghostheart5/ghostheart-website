@@ -13,8 +13,8 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parents[2]
 SKIP = ('.github', '.git', 'node_modules', 'apps')
-# Support pages stay calm: no promo strip above the crisis lines (Checker note, Nov 20).
-CALM = ('GhostHeart_Resources.html', 'here-to-help/index.html')
+# Keep the release promotion off the support, hiring, and portfolio entry points.
+CALM = ('GhostHeart_Resources.html', 'here-to-help/index.html', 'GhostHeart_Projects.html')
 
 SHOW = True
 # The newest single shows (Dom, Dec 2, 2026: "new single is wrong" while the strip still said Kitchen).
