@@ -22,6 +22,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sedgwick+Ave+Display&amp;family=Bebas+Neue&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/wake-v3/site.css"><link rel="stylesheet" href="/assets/new-look/pages.css">
 <link rel="stylesheet" href="/assets/new-look/portfolio.css">
+<link rel="stylesheet" href="/assets/new-look/studio-viewer.css">
+<script defer src="/assets/new-look/studio-viewer.js"></script>
 <link rel="stylesheet" href="/assets/shared/size-caps.css" id="gh-size-caps"><script defer id="ghostheart-ga-loader" src="/assets/shared/ghostheart-ga.js" data-ga-id="G-7TK5DKFS5F"></script><script defer id="gh-commercial-analytics" src="/assets/shared/ghostheart-commercial.js"></script></head>
 <body class="newlook" data-page="projects">
 <!-- NEW LOOK (Dom, Nov 22, 2026) -->
@@ -46,89 +48,109 @@
   <div class="folio-inner">
     <header class="folio-mast">
       <div class="folio-intro">
-        <p class="folio-label">Studio portfolio</p>
-        <h1 id="np-title">Made by <em>GhostHeart.</em></h1>
+        <h1 id="np-title">Studio <em>portfolio.</em></h1>
+        <p>I build Android apps, create the artwork behind GhostHeart, and write the stories that connect them.</p>
       </div>
-      <nav class="folio-index" aria-label="Browse the portfolio">
-        <a href="#pf-apps-title">Apps</a>
-        <a href="#pf-design-title">Artwork</a>
-        <a href="#pf-next-title">Books</a>
-        <a href="#pf-projects-title">Studio projects</a>
-        <a href="#pf-music-title">Music videos</a>
-      </nav>
+      <figure class="folio-mural">
+        <a href="/assets/versions/core/core-versions-seven-voices-graffiti-banner-web-v1.jpg" aria-label="Open the full Seven Voices mural">
+          <img src="/assets/versions/core/core-versions-seven-voices-graffiti-banner-web-v1.jpg" width="1913" height="637" fetchpriority="high" decoding="async" alt="Seven silhouetted figures joined by a crimson line through a heart.">
+        </a>
+        <figcaption><strong>Seven Voices</strong><span>GhostHeart character artwork</span></figcaption>
+      </figure>
     </header>
 
-    <section class="folio-spread" aria-labelledby="pf-apps-title">
-      <div class="folio-section-head"><h2 id="pf-apps-title">The <em>apps.</em></h2></div>
+    <nav class="folio-index" aria-label="Browse the portfolio">
+      <a href="#pf-apps-title">Apps</a><a href="#pf-design-title">Artwork</a><a href="#pf-next-title">Books</a><a href="#pf-projects-title">Studio projects</a><a href="#pf-music-title">Music videos</a>
+    </nav>
+
+    <section class="folio-spread folio-products" aria-labelledby="pf-apps-title">
+      <div class="folio-app-rail">
+        <h2 id="pf-apps-title">Apps</h2>
+        <nav class="folio-app-menu" aria-label="Choose an app">
+          <a id="tab-axiomara" href="#axiomara"><img src="/apps/axiomara/assets/app-icon.webp" width="42" height="42" alt=""><span>Axiomara<small>Google Play</small></span></a>
+          <a id="tab-deal-vector" href="#deal-vector"><img src="/assets/portfolio/deal-vector-icon.png" width="42" height="42" alt=""><span>Deal Vector<small>Google Play</small></span></a>
+          <a id="tab-shadow-fire" href="#shadow-fire"><img src="/assets/portfolio/shadowfire-mark.svg" width="42" height="42" alt=""><span>ShadowFire<small>In development</small></span></a>
+        </nav>
+      </div>
       <div class="folio-apps">
-        <article id="axiomara" class="folio-app folio-released">
-          <div class="folio-app-head">
-            <img class="folio-app-icon" src="/apps/axiomara/assets/app-icon.webp" alt="" width="256" height="256">
-            <div><p class="folio-label">Available on Android</p><h3>Axiomara</h3></div>
+        <article class="folio-app" id="axiomara">
+          <div class="folio-app-copy">
+            <p class="folio-kicker">Android daily planner</p>
+            <h3>Axiomara</h3>
+            <p>When a plan falls apart, choose a task that fits the time and energy you have left. Axiomara lets you see what moving it would change before you commit.</p>
+            <div class="folio-links"><a class="folio-primary" href="/apps/axiomara/">Inside Axiomara</a><a href="https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark" aria-label="Get Axiomara on Google Play">Google Play</a></div>
           </div>
-          <p>Give a task a goal, a time estimate and a priority. Open your plan to see what comes next.</p>
-          <a class="folio-screen" href="/apps/axiomara/assets/play-schedule.webp" aria-label="Open the full Axiomara schedule screenshot"><img src="/apps/axiomara/assets/play-schedule.webp" alt="Axiomara Schedule screen with a task on the calendar" width="720" height="1280" decoding="async"><span>Full screen ↗</span></a>
-          <div class="folio-links"><a href="/apps/axiomara/">Explore Axiomara</a><a href="https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark" aria-label="Get Axiomara on Google Play">Google Play <span aria-hidden="true">↗</span></a></div>
+          <a class="folio-screen" href="/apps/axiomara/assets/play-schedule.webp" aria-label="Enlarge Axiomara's Schedule screen">
+            <img src="/apps/axiomara/assets/play-schedule.webp" alt="Axiomara's Schedule screen with a task on the calendar." width="720" height="1280" decoding="async">
+            <span>Schedule screen</span>
+          </a>
         </article>
-        <article id="deal-vector" class="folio-app folio-released">
-          <div class="folio-app-head">
-            <img class="folio-app-icon" src="/apps/deal-vector/assets/deal-vector-icon.png" alt="" width="512" height="512">
-            <div><p class="folio-label">Available on Android</p><h3>Deal Vector</h3></div>
+        <article class="folio-app" id="deal-vector">
+          <div class="folio-app-copy">
+            <p class="folio-kicker">Android resale calculator</p>
+            <h3>Deal Vector</h3>
+            <p>Would you pay $40 for a lamp you could sell for $100? Enter your costs, shipping and selling fees to see the profit and the price you need to break even.</p>
+            <div class="folio-links"><a class="folio-primary" href="/apps/deal-vector/">Inside Deal Vector</a><a href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath" aria-label="Get Deal Vector on Google Play">Google Play</a></div>
           </div>
-          <p>Check a resale deal before you buy. Enter your costs and selling fees to see what you could take home.</p>
-          <a class="folio-screen" href="/apps/deal-vector/assets/play-estimated-profit.webp" aria-label="Open the full Deal Vector profit screenshot"><img src="/apps/deal-vector/assets/play-estimated-profit.webp" alt="Deal Vector result showing $41.45 estimated profit after fees" width="720" height="1280" decoding="async"><span>Full screen ↗</span></a>
-          <div class="folio-links"><a href="/apps/deal-vector/">Explore Deal Vector</a><a href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath" aria-label="Get Deal Vector on Google Play">Google Play <span aria-hidden="true">↗</span></a></div>
+          <a class="folio-screen" href="/apps/deal-vector/assets/play-estimated-profit.webp" aria-label="Enlarge Deal Vector's profit screen">
+            <img src="/apps/deal-vector/assets/play-estimated-profit.webp" alt="Deal Vector's profit calculation shows $41.45 after costs and fees." width="720" height="1280" decoding="async">
+            <span>Profit calculation</span>
+          </a>
         </article>
-        <article id="shadow-fire" class="folio-app">
-          <div class="folio-app-head">
-            <img class="folio-app-icon" src="/assets/portfolio/shadowfire-mark.svg" width="58" height="58" alt="">
-            <div><p class="folio-label folio-in-dev">In development</p><h3>ShadowFire</h3></div>
+        <article class="folio-app" id="shadow-fire">
+          <div class="folio-app-copy">
+            <p class="folio-kicker">In development</p>
+            <h3>ShadowFire</h3>
+            <p>A private writing and reflection app. Write a journal entry, choose which pages to keep in your Life Book, and review your records in the Vault.</p>
           </div>
-          <p>A private writing and reflection app. Keep the pages you choose in your Life Book, and review your own records in the Vault.</p>
+          <div class="folio-mark"><img src="/assets/portfolio/shadowfire-mark.svg" alt="ShadowFire's split phoenix mark." width="132" height="132"></div>
         </article>
       </div>
     </section>
 
     <section class="folio-spread" aria-labelledby="pf-design-title">
-      <div class="folio-section-head"><h2 id="pf-design-title">Original <em>artwork.</em></h2><p>Open a design to see the whole piece.</p></div>
+      <div class="folio-section-head"><h2 id="pf-design-title">Original artwork</h2><p>Select a piece to open the original.</p></div>
       <div class="folio-art">
-        <a href="/assets/protector/merch-cracked-heart.jpg"><figure><img src="/assets/protector/merch-cracked-heart.jpg" alt="A fractured heart glows scarlet against black." width="640" height="640" loading="lazy" decoding="async"><figcaption>The Cracked Heart <span aria-hidden="true">↗</span></figcaption></figure></a>
-        <a href="/assets/portfolio/trans-heart-design.jpg"><figure><img src="/assets/portfolio/trans-heart-design.jpg" alt="A broken heart painted in pink, white and blue with dripping edges." width="280" height="280" loading="lazy" decoding="async"><figcaption>Trans Heart <span aria-hidden="true">↗</span></figcaption></figure></a>
-        <a href="/assets/protector/merch-call-me.jpg"><figure><img src="/assets/protector/merch-call-me.jpg" alt="Purple neon and distressed lettering spell Call Me, I Will Answer." width="640" height="640" loading="lazy" decoding="async"><figcaption>Call Me, I Will Answer <span aria-hidden="true">↗</span></figcaption></figure></a>
-        <a href="/assets/protector/merch-freedom.jpg"><figure><img src="/assets/protector/merch-freedom.jpg" alt="Red, white and blue Freedom Belongs to Everyone lettering." width="640" height="576" loading="lazy" decoding="async"><figcaption>Freedom Belongs to Everyone <span aria-hidden="true">↗</span></figcaption></figure></a>
+        <a href="/assets/protector/merch-cracked-heart.jpg"><figure><img src="/assets/protector/merch-cracked-heart.jpg" alt="Scarlet light breaks through a fractured heart." width="640" height="640" loading="lazy" decoding="async"><figcaption>The Cracked Heart</figcaption></figure></a>
+        <a href="/assets/portfolio/trans-heart-design.jpg"><figure><img src="/assets/portfolio/trans-heart-design.jpg" alt="A split heart painted in pink, white and blue with dripping edges." width="280" height="280" loading="lazy" decoding="async"><figcaption>Trans Heart</figcaption></figure></a>
+        <a href="/assets/protector/merch-call-me.jpg"><figure><img src="/assets/protector/merch-call-me.jpg" alt="Three lettering treatments of Call Me, I Will Answer in violet." width="640" height="640" loading="lazy" decoding="async"><figcaption>Call Me, I Will Answer</figcaption></figure></a>
+        <a href="/assets/protector/merch-freedom.jpg"><figure><img src="/assets/protector/merch-freedom.jpg" alt="Red, white and blue lettering for Freedom Belongs to Everyone." width="640" height="576" loading="lazy" decoding="async"><figcaption>Freedom Belongs to Everyone</figcaption></figure></a>
       </div>
     </section>
 
     <section class="folio-spread" id="np-measure-title" aria-labelledby="pf-next-title">
-      <div class="folio-section-head"><h2 id="pf-next-title">Books <em>in the works.</em></h2></div>
+      <div class="folio-section-head"><h2 id="pf-next-title">Books in the works</h2></div>
       <div class="folio-books">
-        <article><h3>Behind the Scars</h3><p>The story behind GhostHeart. The full book is planned, and the opening is available to read now.</p><a class="folio-text-link" href="/GhostHeart_Story.html#behind-the-scars">Read the opening <span aria-hidden="true">→</span></a></article>
-        <article><h3>Words from the Heart</h3><p>A planned collection of GhostHeart’s picture quotes.</p></article>
+        <article><h3>Behind the Scars</h3><p>The story of the person behind GhostHeart. The opening is published, and the full book is planned.</p><a class="folio-text-link" href="/GhostHeart_Story.html#behind-the-scars">Read the opening</a></article>
+        <article><h3>Words from the Heart</h3><p>A planned book bringing GhostHeart's picture quotes together in one collection.</p></article>
       </div>
     </section>
 
     <section class="folio-spread" id="np-more-title" aria-labelledby="pf-projects-title">
-      <div class="folio-section-head"><h2 id="pf-projects-title">Studio <em>projects.</em></h2></div>
-      <article class="folio-campaign"><div><p class="folio-label">Active campaign</p><h3>Wake the Heart</h3><p>A 24-week music project. Each week pairs a GhostHeart song with the story behind it.</p></div><a class="folio-text-link" href="/wake-the-heart/">Open the campaign <span aria-hidden="true">→</span></a></article>
+      <div class="folio-section-head"><h2 id="pf-projects-title">Studio projects</h2></div>
+      <article class="folio-campaign">
+        <img src="/assets/wake-v3/img/heart-engine.webp" alt="Wake the Heart campaign artwork in crimson and steel." loading="lazy" decoding="async" width="1500" height="500">
+        <div><p class="folio-kicker">Music campaign</p><h3>Wake the Heart</h3><p>A song and its story every week for 24 weeks.</p><a class="folio-text-link" href="/wake-the-heart/">Explore the 24 weeks</a></div>
+      </article>
       <h3 class="folio-explorations" id="np-next-title">In exploration</h3>
       <dl class="folio-project-list">
-        <div><dt>Music Studio</dt><dd>Ways to shape sounds.</dd></div>
-        <div><dt>Games</dt><dd>Interactive stories shaped by the choices a player makes.</dd></div>
-        <div><dt>Brands</dt><dd>Visual identities and the worlds that grow around them.</dd></div>
+        <div><dt>Music Studio</dt><dd>A space for making and shaping sound.</dd></div>
+        <div><dt>Games</dt><dd>Interactive stories shaped by a player's choices.</dd></div>
+        <div><dt>Brands</dt><dd>Visual identities built around a story.</dd></div>
       </dl>
     </section>
 
     <section class="folio-spread" aria-labelledby="pf-music-title">
-      <div class="folio-section-head"><h2 id="pf-music-title">Music <em>videos.</em></h2><p>Watch on YouTube</p></div>
+      <div class="folio-section-head"><h2 id="pf-music-title">Music videos</h2><p>Watch on YouTube</p></div>
       <div class="folio-film-list">
-        <a href="https://www.youtube.com/watch?v=drIAlxNMWTo">Why Didn’t You Call <span aria-hidden="true">▶</span></a>
-        <a href="https://www.youtube.com/watch?v=z00btt9OHWg">When It Isn’t Your Kitchen <span aria-hidden="true">▶</span></a>
-        <a href="https://www.youtube.com/watch?v=XfF_B-_ZNxM">The Parts You Hide <span aria-hidden="true">▶</span></a>
-        <a href="https://www.youtube.com/watch?v=l_ftyUginiA">The Man Beneath the Moon <span aria-hidden="true">▶</span></a>
-        <a href="https://www.youtube.com/watch?v=-ZtyZCxKBM8">Too Small <span aria-hidden="true">▶</span></a>
-        <a href="https://www.youtube.com/watch?v=8PYTYS6cwPA" data-from="2026-12-06T16:00:00Z" hidden>Freedom Belongs to Everyone <span aria-hidden="true">▶</span></a>
+        <a href="https://www.youtube.com/watch?v=drIAlxNMWTo">Why Didn't You Call</a>
+        <a href="https://www.youtube.com/watch?v=z00btt9OHWg">When It Isn't Your Kitchen</a>
+        <a href="https://www.youtube.com/watch?v=XfF_B-_ZNxM">The Parts You Hide</a>
+        <a href="https://www.youtube.com/watch?v=l_ftyUginiA">The Man Beneath the Moon</a>
+        <a href="https://www.youtube.com/watch?v=-ZtyZCxKBM8">Too Small</a>
+        <a href="https://www.youtube.com/watch?v=8PYTYS6cwPA" data-from="2026-12-06T16:00:00Z" hidden>Freedom Belongs to Everyone</a>
       </div>
-      <a class="folio-text-link folio-listen" href="/#vault">Listen in the Vault <span aria-hidden="true">→</span></a>
+      <a class="folio-text-link folio-listen" href="/#vault">Listen in the Vault</a>
     </section>
 
     <p class="folio-credit">GhostHeart Studios designed and built this website.</p>
@@ -136,6 +158,50 @@
 </div>
 <script>
 (() => {
+  const gallery = document.querySelector('.folio-products');
+  const menu = gallery.querySelector('.folio-app-menu');
+  const tabs = Array.from(menu.querySelectorAll('a'));
+  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+  function select(index) {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+  }
+  function fromAddress() {
+    const index = tabs.findIndex(tab => tab.hash === location.hash);
+    if (index >= 0) select(index);
+  }
+  menu.setAttribute('role', 'tablist');
+  tabs.forEach((tab, i) => {
+    const panel = panels[i];
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    tab.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      select(i);
+      history.replaceState(null, '', tab.hash);
+    });
+    tab.addEventListener('keydown', event => {
+      const count = tabs.length;
+      const keys = {ArrowRight: (i + 1) % count, ArrowLeft: (i + count - 1) % count,
+                    ArrowDown: (i + 1) % count, ArrowUp: (i + count - 1) % count,
+                    Home: 0, End: count - 1};
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      const next = tabs[keys[event.key]];
+      next.focus();
+      next.click();
+    });
+  });
+  select(0);
+  fromAddress();
+  window.addEventListener('hashchange', fromAddress);
+
   const film = document.querySelector('.folio [data-from]');
   const release = Date.parse(film.dataset.from);
   const reveal = () => { film.hidden = Date.now() < release; };
