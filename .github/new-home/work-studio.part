@@ -1,59 +1,154 @@
-<div id="work-studio">
+<div id="gm" class="gm-work">
   <div id="order"><!-- ORDER_STATUS --></div>
-  <section class="commission-hero" aria-labelledby="nw-title">
-    <div class="commission-stage">
-      <picture class="commission-portrait">
-        <source media="(max-width: 700px)" srcset="/assets/home/heartbeat/portrait-640.webp">
-        <img src="/assets/home/heartbeat/portrait-1200.webp" width="1200" height="1200" fetchpriority="high" alt="GhostHeart beneath a crimson sky, his cracked-heart emblem lit against a black coat.">
-      </picture>
-      <div class="commission-wrap commission-intro">
-        <p class="commission-kicker">Work with GhostHeart</p>
-        <h1 id="nw-title">I build websites.<br><span>I write the words.</span></h1>
-        <p class="commission-lede">I’m the creator behind GhostHeart Studios. If you’re launching a business, rebuilding your site or trying to get a difficult piece of writing right, you’ll work directly with me.</p>
-        <a class="commission-button" href="#help-form">Request a quote</a>
+
+  <section class="gm-hero gm-wrap" aria-labelledby="nw-title">
+    <div class="gm-hero-copy">
+      <p class="gm-eyebrow"><span class="gm-redline"></span>Work with GhostHeart</p>
+      <h1 id="nw-title">Make it <span class="gm-red">real.</span></h1>
+      <p class="gm-hero-lead">Websites. Apps. Systems. Stories.</p>
+      <p class="gm-hero-say">I design and build the things behind GhostHeart. Bring me the idea you want to put into the world.</p>
+      <div class="gm-row"><a class="gm-btn" href="#ask" data-brief>Start a project brief</a><a class="gm-link" href="/GhostHeart_Projects.html">Explore my work</a></div>
+      <p class="gm-signoff">An independent creator. A hands-on builder.</p>
+    </div>
+    <div class="gm-hero-art">
+      <img src="/assets/protector/merch-cracked-heart.jpg" width="640" height="640" fetchpriority="high" alt="GhostHeart’s crimson cracked heart, glowing through black stone.">
+      <p class="gm-art-caption"><span>GhostHeart Studios</span><span>Built from the inside out.</span></p>
+    </div>
+  </section>
+
+  <div class="gm-strip"><ul class="gm-wrap" aria-label="What I do"><li>Design</li><li>Development</li><li>Systems</li><li>Storytelling</li></ul></div>
+
+  <section class="gm-sec gm-wrap" id="work-samples" aria-labelledby="gm-services-title">
+    <div class="gm-head">
+      <div><p class="gm-eyebrow">What we can build</p><h2 id="gm-services-title">The idea is yours.<br>Let’s give it form.</h2></div>
+      <p>Choose a starting point. We’ll define the right scope around what you need and the work I can deliver.</p>
+    </div>
+    <div class="gm-services">
+      <details class="gm-service" id="gh-web-packages" open>
+        <summary><span class="gm-service-name">Websites &amp; digital experiences</span><span class="gm-service-tag">Design / Build</span><span class="gm-plus" aria-hidden="true"></span></summary>
+        <div class="gm-service-body">
+          <p>Give your idea a clear home online. I shape the structure, design the pages, and build an experience around what people need to find and do.</p>
+          <div><h3>What we can scope</h3><ul><li>Website structure and visual direction</li><li>Responsive pages and product showcases</li><li>Clear navigation, content and handover</li></ul></div>
+          <div class="gm-service-links"><a class="gm-link" href="/GhostHeart_Projects.html#website">See myghostheart.com</a><a class="gm-link gm-link-red" href="#ask" data-brief="0">Discuss a website</a></div>
+        </div>
+      </details>
+      <details class="gm-service">
+        <summary><span class="gm-service-name">Apps &amp; product design</span><span class="gm-service-tag">Idea / Experience / Build</span><span class="gm-plus" aria-hidden="true"></span></summary>
+        <div class="gm-service-body">
+          <p>Turn a useful idea into a product people can understand. I work through the features, screens, and interactions that make the experience work.</p>
+          <div><h3>What we can scope</h3><ul><li>Product definition and feature priorities</li><li>Screen flows and clickable previews</li><li>A scoped app build and delivery plan</li></ul></div>
+          <div class="gm-service-links"><a class="gm-link" href="/GhostHeart_Projects.html#axiomara">Explore Axiomara</a><a class="gm-link" href="/GhostHeart_Projects.html#deal-vector">Explore Deal Vector</a><a class="gm-link gm-link-red" href="#ask" data-brief="1">Discuss an app</a></div>
+        </div>
+      </details>
+      <details class="gm-service">
+        <summary><span class="gm-service-name">Connected workspaces &amp; playbooks</span><span class="gm-service-tag">Organize / Connect</span><span class="gm-plus" aria-hidden="true"></span></summary>
+        <div class="gm-service-body">
+          <p>Give your work a place to run, and a clear way to repeat it. I design connected workspaces, practical playbooks, and instructions around how a business actually operates.</p>
+          <div><h3>What we can scope</h3><ul><li>Workspace structure and workflow mapping</li><li>Connections between supported tools</li><li>Playbooks, guides and reusable procedures</li></ul></div>
+          <div class="gm-service-links"><a class="gm-link" href="/GhostHeart_Projects.html#worksite">Inside the worksite</a><a class="gm-link" href="/GhostHeart_Projects.html#playbooks">Explore the playbooks</a><a class="gm-link gm-link-red" href="#ask" data-brief="2">Discuss a work system</a></div>
+        </div>
+      </details>
+      <details class="gm-service">
+        <summary><span class="gm-service-name">Video &amp; launch creative</span><span class="gm-service-tag">Concept / Story / Edit</span><span class="gm-plus" aria-hidden="true"></span></summary>
+        <div class="gm-service-body">
+          <p>Build a visual story with a clear idea, a strong opening, and a reason to keep watching. I develop the concept, direct the visual style, and shape the finished piece.</p>
+          <div><h3>What we can scope</h3><ul><li>Video concepts and visual direction</li><li>Trailers, short videos and editing</li><li>Thumbnails and supporting launch assets</li></ul></div>
+          <div class="gm-service-links"><a class="gm-link" href="/GhostHeart_Projects.html#video">See a real video project</a><a class="gm-link gm-link-red" href="#ask" data-brief="3">Discuss a video</a></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="gm-sec gm-proof" aria-labelledby="gm-proof-title">
+    <div class="gm-wrap">
+      <div class="gm-head">
+        <div><p class="gm-eyebrow">The work behind the words</p><h2 id="gm-proof-title">Built for my world.<br>Ready to shape yours.</h2></div>
+        <a class="gm-link" href="/GhostHeart_Projects.html">View the full portfolio</a>
+      </div>
+      <div class="gm-features">
+        <a class="gm-feature" href="/GhostHeart_Projects.html#website">
+          <span class="gm-feature-media gm-media-photo"><img src="/assets/wake-v3/img/heart-engine.webp" width="2172" height="724" alt="Wake the Heart artwork from myghostheart.com." loading="lazy" decoding="async"><span class="gm-label">Website artwork</span></span>
+          <span class="gm-feature-meta"><span class="gm-eyebrow">Website / Identity</span><strong>myghostheart.com</strong><span>A home for the world I’m building.</span><span class="gm-open">Explore the project</span></span>
+        </a>
+        <a class="gm-feature" href="/GhostHeart_Projects.html#deal-vector">
+          <span class="gm-feature-media gm-media-apps"><img src="/apps/axiomara/assets/play-today.webp" width="720" height="1280" alt="Axiomara’s Today screen." loading="lazy" decoding="async"><img src="/apps/deal-vector/assets/play-estimated-profit.webp" width="720" height="1280" alt="Deal Vector’s calculator screen with a sample calculation." loading="lazy" decoding="async"><span class="gm-label">App screens</span></span>
+          <span class="gm-feature-meta"><span class="gm-eyebrow">Apps / Product design</span><strong>Ideas you can use.</strong><span>Axiomara and Deal Vector.</span><span class="gm-open">Explore Deal Vector</span></span>
+        </a>
+        <a class="gm-feature" href="/GhostHeart_Projects.html#worksite">
+          <span class="gm-feature-media gm-cover-system"><span class="gm-cover-label">GhostHeart / Worksite</span><span class="gm-cover-word">The system<br>behind<br>the studio.</span><span class="gm-cover-foot">Tools + Knowledge + Workflows</span></span>
+          <span class="gm-feature-meta"><span class="gm-eyebrow">Workspace / Integrations</span><strong>A place for the work.</strong><span>The workspace I designed for GhostHeart.</span><span class="gm-open">Explore the project</span></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <div class="commission-wrap commission-services" id="work-samples">
-    <section id="gh-web-packages" class="commission-service" aria-labelledby="work-web-title">
-      <h2 id="work-web-title">Website design</h2>
-      <p>I build landing pages and business websites, redesign existing sites and handle updates. Tell me what a visitor needs to do first. I’ll design the page around that.</p>
-      <a class="commission-case commission-campaign" href="/wake-the-heart/">
-        <img src="/assets/wake-v3/img/heart-engine.webp" width="2172" height="724" alt="" loading="lazy" decoding="async">
-        <span class="commission-case-body">
-          <strong>Inside the Wake the Heart campaign</strong>
-          <span>See how I organized 24 weeks of songs and stories into one site.</span>
-          <span class="commission-case-link">Explore the campaign site</span>
-        </span>
-      </a>
-    </section>
-
-    <section id="docs" class="commission-service" aria-labelledby="gh-docs-title">
-      <h2 id="gh-docs-title">Documents &amp; writing</h2>
-      <p>Bring me the rough version. I write bios and product copy, edit letters and résumés, and build presentations and spreadsheets that people can actually use.</p>
-      <a class="commission-case commission-writing" href="/GhostHeart_Story.html#behind-the-scars">
-        <span class="commission-book">
-          <span class="commission-quote">“People were supposed to be protected. Every one of them.”</span>
-        </span>
-        <span class="commission-case-body">
-          <strong>Behind the Scars</strong>
-          <span>An excerpt from my own writing, in the voice I use when the story is personal.</span>
-          <span class="commission-case-link">Read the opening</span>
-        </span>
-      </a>
-    </section>
-  </div>
-
-  <section class="commission-contact" id="ask" aria-labelledby="work-ask-title">
-    <div class="commission-wrap commission-contact-grid">
-      <div class="commission-contact-copy">
-        <h2 id="work-ask-title">Tell me what<br>you have in mind.</h2>
-        <p>What are you making, who is it for, and when do you need it? If you already have a website, include the link.</p>
-        <p>I’ll email you the scope, price and timing before any work begins.</p>
-        <a class="commission-email" href="mailto:signal@myghostheart.com">signal@myghostheart.com</a>
-      </div>
-      <div class="commission-form"><!-- HELP_FORM --></div>
+  <section class="gm-sec gm-wrap gm-about" aria-labelledby="gm-about-title">
+    <div><p class="gm-eyebrow">The person behind the work</p><h2 id="gm-about-title">I built GhostHeart<br>from the <span class="gm-red">inside out.</span></h2></div>
+    <div class="gm-about-copy">
+      <p class="gm-large">The public website. The worksite behind it. The apps, playbooks, videos and songs.</p>
+      <p>I bring the same hands-on approach to each: understand what it needs to do, design how it should feel, and build the pieces that make it work.</p>
+      <p>My lyrics are my own. I develop the music with Suno. My creative work is part of the portfolio, alongside the tools and systems I design.</p>
+      <a class="gm-link" href="/GhostHeart_Projects.html">Get to know the work</a>
     </div>
   </section>
+
+  <section class="gm-sec gm-wrap gm-process" aria-labelledby="gm-process-title">
+    <div class="gm-head">
+      <div><p class="gm-eyebrow">A clear way forward</p><h2 id="gm-process-title">From first idea<br>to final handover.</h2></div>
+      <p>The deliverables and decisions are agreed before a build begins. Cost and timing are set per project, once the scope is known. The tools I use, AI tools included, are named in the scope.</p>
+    </div>
+    <ol class="gm-steps">
+      <li><h3>Define the job.</h3><p>Talk through the purpose, audience, boundaries and what success should mean.</p></li>
+      <li><h3>Shape the experience.</h3><p>Make the structure and direction concrete enough to review.</p></li>
+      <li><h3>Build and review.</h3><p>Create the agreed pieces and refine them around real use.</p></li>
+      <li><h3>Deliver and document.</h3><p>Review the result and hand over the files and guidance agreed in the scope.</p></li>
+    </ol>
+    <p class="gm-process-next">Already know what you need? <a class="gm-link" href="#help-form">Go to the request form</a></p>
+  </section>
+
+  <section class="gm-sec gm-contact" id="ask" aria-labelledby="work-ask-title">
+    <div class="gm-wrap gm-contact-grid">
+      <div class="gm-contact-card">
+        <p class="gm-eyebrow">Something on your mind?</p>
+        <h2 id="work-ask-title">Let’s build<br><span>something that matters.</span></h2>
+        <p>Start with a short brief, or write to me directly. I’ll email you about scope, cost and timing before any work begins.</p>
+        <a class="gm-btn gm-btn-light" href="#ask" data-brief>Start your project brief</a>
+        <a class="gm-email" href="mailto:signal@myghostheart.com">signal@myghostheart.com</a>
+      </div>
+      <div class="gm-form">
+        <p class="gm-brief-added" id="gm-brief-added" role="status" hidden></p>
+        <!-- HELP_FORM -->
+      </div>
+    </div>
+  </section>
+
+  <dialog id="gm-brief" class="gm-dialog gm-dialog-brief" aria-labelledby="brief-title">
+    <button class="gm-close" type="button" data-close aria-label="Close project brief">Close <span aria-hidden="true">×</span></button>
+    <div class="gm-brief-intro">
+      <p class="gm-eyebrow">Let’s put some shape to it</p>
+      <h2 id="brief-title" tabindex="-1">What do you<br>want to build?</h2>
+      <p>Describe the idea. This creates a clear starting point for the conversation.</p>
+      <p class="gm-note">Your brief stays on this page until you copy it, download it, or add it to the request form. Nothing is sent from this box.</p>
+    </div>
+    <form id="brief-form" novalidate>
+      <label for="brief-name">Project name <span>(required)</span></label>
+      <input id="brief-name" name="project" required maxlength="120" placeholder="What are you calling it?">
+      <label for="brief-service">Where should we start?</label>
+      <select id="brief-service" name="service"><option value="web_design">A website or digital experience</option><option value="app_design">An app or product design</option><option value="work_system">A connected workspace or playbook</option><option value="video_creative">Video or launch creative</option><option value="other">Let’s figure out the scope</option></select>
+      <label for="brief-goal">What should it help someone do? <span>(required)</span></label>
+      <textarea id="brief-goal" name="goal" required maxlength="2200" rows="4" placeholder="The people it’s for, the problem it solves, or the story you want to tell."></textarea>
+      <label for="brief-have">What do you already have? <span>(optional)</span></label>
+      <textarea id="brief-have" name="existing" maxlength="1000" rows="3" placeholder="An idea, writing, artwork, an existing product, or a few notes."></textarea>
+      <p class="gm-brief-error" id="brief-error" role="alert" hidden></p>
+      <button class="gm-btn" type="submit">Create my project brief</button>
+    </form>
+    <section id="brief-result" hidden aria-labelledby="brief-ready">
+      <h3 id="brief-ready" tabindex="-1">Your starting point is ready.</h3>
+      <pre id="brief-preview"></pre>
+      <div class="gm-row"><button class="gm-btn" type="button" id="brief-use">Add it to my request</button><button class="gm-btn gm-btn-ghost" type="button" id="brief-copy">Copy brief</button><button class="gm-btn gm-btn-ghost" type="button" id="brief-download">Download brief</button></div>
+      <button class="gm-link" type="button" id="brief-edit">Keep editing</button>
+      <p id="brief-status" role="status"></p>
+    </section>
+  </dialog>
 </div>
+<script defer src="/assets/new-look/studio-make.js"></script>

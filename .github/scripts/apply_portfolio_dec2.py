@@ -4,6 +4,10 @@
 The standalone page designs live in .github/new-home. The existing commercial
 pipeline still owns the quote form. Dom, Dec 3 2026: no document or writing price list and no
 custom songs, so the rates table and the hidden song order section are left out of the page.
+
+Dom, Dec 3 2026 ("GhostHeart: Work With + Portfolio Blueprint"): both views follow the blueprint.
+Work With GhostHeart is "MAKE IT REAL." with four service groups; Portfolio is "THE WORK. THE HEART."
+with eight projects. The request form's choices are the four service groups.
 """
 import re
 from pathlib import Path
@@ -52,14 +56,19 @@ def render_view(page, name, content, stylesheet, title, description):
 
     caps = '<link rel="stylesheet" href="/assets/shared/size-caps.css" id="gh-size-caps">'
     assert page.count(caps) == 1 and (ROOT / stylesheet.lstrip('/')).is_file(), stylesheet
-    extra = VIEWER + '\n' if name == 'projects' else ''
-    page = page.replace(caps, f'<link rel="stylesheet" href="{stylesheet}">\n' + extra + caps)
+    page = page.replace(caps, f'<link rel="stylesheet" href="{stylesheet}">\n' + caps)
     page = re.sub(r'<title>[^<]*</title>', f'<title>{title}</title>', page, count=1)
     for fields, value in (('property="og:title"|name="twitter:title"', title),
                           ('name="description"|property="og:description"|name="twitter:description"', description)):
         page = re.sub(rf'(<meta (?:{fields}) content=")[^"]*"', lambda m: m[1] + value + '"', page)
     return page
 
+
+# The request form's choices: the four service groups. help-form.js saves each under a service name
+# the order database already accepts (story-orders.review.sql); the visitor's choice rides in the request text.
+SERVICES = (('', 'Choose one'), ('web_design', 'A website or digital experience'),
+            ('app_design', 'An app or product design'), ('work_system', 'A connected workspace or playbook'),
+            ('video_creative', 'Video or launch creative'), ('other', 'Let’s figure out the scope'))
 
 work = read('here-to-help/index.html')
 work_view = read('.github/new-home/work-studio.part')
@@ -73,23 +82,29 @@ for marker, selector in {
     assert work_view.count(slot) == 1 and len(matches) == 1, (slot, selector)
     if marker == 'HELP_FORM':
         matches[0]['tabindex'] = '-1'  # The quote link moves keyboard focus to the form.
+        choices = matches[0].select_one('select[name=service]')
+        choices.clear()
+        for value, label in SERVICES:
+            option = work_doc.new_tag('option', value=value)
+            option.string = label
+            choices.append(option)
     if marker == 'ORDER_STATUS':
         # Its child already announces payment updates as a live status.
         del matches[0]['aria-label']
     work_view = work_view.replace(slot, str(matches[0]))
 
 write('here-to-help/index.html', render_view(
-    work, 'work', work_view, '/assets/new-look/work-studio.css',
-    'Work With GhostHeart | Website Design, Documents &amp; Writing',
-    'Commission a website, refresh an existing site, or get help with documents and writing. '
-    'See studio work and request a quote from GhostHeart Studios.',
+    work, 'work', work_view, '/assets/new-look/studio-make.css',
+    'Work With GhostHeart | Websites, Apps, Systems &amp; Video',
+    'I design and build websites, apps, connected workspaces and video. See the real work behind '
+    'each service and start a project brief with GhostHeart Studios.',
 ))
 
 p = render_view(
     read('GhostHeart_Projects.html'), 'projects', read('.github/new-home/portfolio.part'),
-    '/assets/new-look/portfolio.css', 'Portfolio | GhostHeart Studios',
-    'Explore work made by GhostHeart Studios, from Axiomara and Deal Vector on Android '
-    'to music videos, original artwork and books in development.',
+    '/assets/new-look/studio-make.css', 'Portfolio | GhostHeart Studios',
+    'The websites, systems, apps, videos and music I’ve designed, built, written and directed, '
+    'with my role in each project.',
 )
 write('GhostHeart_Projects.html', p)
 

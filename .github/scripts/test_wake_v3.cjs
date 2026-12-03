@@ -223,6 +223,8 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.ok((await page.locator('#v-merch .m-list b').allTextContents()).every(x=>x==='View price'));
   await page.close();
   page = await open('/here-to-help/', null, 390);
+  assert.match(await page.locator('h1').innerText(), /MAKE IT\s*REAL\./i);   // Dom, Dec 3 2026 (Work With + Portfolio blueprint)
+  assert.equal(await page.locator('details.gm-service').count(), 4);
   assert.equal(await page.locator('#gh-web-packages').count(), 1);
   assert.equal(await page.locator('#h-kind option[value="web_design"]').count(), 1);
   assert.equal(await page.locator('#story-form, .commission-rates').count(), 0);   // Dom, Dec 3: no custom songs, no price list
@@ -234,11 +236,34 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   page = await open('/GhostHeart_Projects.html', '2026-12-06T15:59:55Z', 390);
   assert.equal(await page.locator('a[href="/apps/axiomara/"]').count(), 1);
   assert.equal(await page.locator('a[href="/apps/deal-vector/"]').count(), 1);
+  // Dom, Dec 3 2026 (Work With + Portfolio blueprint): eight projects, filters, and each project's story in a dialog.
+  assert.match(await page.locator('h1').innerText(), /THE WORK\.\s*THE HEART\./i);
+  assert.equal(await page.locator('#gm-grid .gm-card:visible').count(), 8);
+  await page.click('[data-filter="apps"]');
+  assert.equal(await page.locator('#gm-grid .gm-card:visible').count(), 2);
+  assert.equal(await page.locator('#gm-count').innerText(), '2 projects');
+  await page.click('[data-filter="all"]');
+  assert.equal(await page.locator('#video').isVisible(), false);
+  await page.click('.gm-card[data-project="video"]');
+  await page.locator('#gm-project').waitFor({state: 'visible'});
+  assert.equal(new URL(page.url()).hash, '#video');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'video-title');
   const portfolioPremiere = page.locator('main a[href*="8PYTYS6cwPA"]');
   assert.equal(await portfolioPremiere.count(), 1);
   assert.equal(await portfolioPremiere.isVisible(), false);
   await page.clock.fastForward(7000);
   assert.equal(await portfolioPremiere.isVisible(), true);
+  await page.keyboard.press('Escape');
+  await page.locator('#gm-project').waitFor({state: 'hidden'});
+  assert.equal(new URL(page.url()).hash, '');
+  assert.ok(await page.evaluate(() => document.activeElement.matches('.gm-card[data-project="video"]')));
+  await page.close();
+  page = await open('/GhostHeart_Projects.html#deal-vector', null, 1280);   // Work With GhostHeart links straight to a project
+  await page.locator('#gm-project').waitFor({state: 'visible'});
+  assert.equal(await page.locator('#gm-project h2:visible').innerText(), 'DEAL VECTOR');
+  await page.close();
+  page = await open('/GhostHeart_Projects.html#pf-apps-title', null, 1280);   // the app pages' "Portfolio / Apps" link
+  assert.equal(await page.locator('#gm-grid .gm-card:visible').count(), 2);
   await page.close();
   page = await open('/apps/axiomara/', null, 390);
   assert.equal(await page.locator('h1').count(), 1);
