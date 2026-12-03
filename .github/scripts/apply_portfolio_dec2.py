@@ -2,7 +2,8 @@
 """Render the Work and Portfolio views, keep the Portfolio menu label and style the app pages.
 
 The standalone page designs live in .github/new-home. The existing commercial
-pipeline still owns the quote form, document rates and legacy order handling.
+pipeline still owns the quote form. Dom, Dec 3 2026: no document or writing price list and no
+custom songs, so the rates table and the hidden song order section are left out of the page.
 """
 import re
 from pathlib import Path
@@ -65,9 +66,7 @@ work_view = read('.github/new-home/work-studio.part')
 work_doc = BeautifulSoup(work, 'html.parser')
 for marker, selector in {
     'HELP_FORM': 'form#help-form',
-    'DOCUMENT_RATES': '.tablewrap',
     'ORDER_STATUS': '[aria-label="Existing order status"]',
-    'LEGACY_ORDER': 'section.nw-song[hidden]',
 }.items():
     slot = f'<!-- {marker} -->'
     matches = work_doc.select(selector)

@@ -102,7 +102,7 @@ for relative, path in PAGES.items():
         assert form.select_one('input[name=b_a7ab330423f3b936c48b8d8ba_880e8056a6][tabindex="-1"]'), relative
     forms = doc.select('form')
     if relative == 'here-to-help/index.html':
-        assert sorted(f.get('id') for f in forms) == ['help-form', 'story-form']
+        assert [f.get('id') for f in forms] == ['help-form']  # Dom, Dec 3 2026: no custom songs
     elif relative == 'vault/index.html':
         assert not forms
     else:
@@ -188,14 +188,14 @@ for name in ('name', 'email', 'service', 'details', 'when', 'website'):
     assert help_form.select_one(f'[name={name}]'), name
 allowed = {'data_entry', 'word', 'resume', 'powerpoint', 'excel', 'writing', 'proofreading'}  # story-orders.review.sql
 assert {o['value'] for o in help_form.select('select[name=service] option') if o['value']} <= allowed | {'web_design', 'web_care'}
-story = work.select_one('form#story-form')
-assert story.select_one('fieldset[data-order-fields][disabled] input[name=kind][value=try][checked]')
-for name in ('for_whom', 'occasion', 'memories', 'email', 'website'):
-    assert story.select_one(f'[name={name}]'), name
+# Dom, Dec 3 2026: GhostHeart does not sell custom songs and shows no document or writing price list.
+assert not work.select_one('#story-form, .nw-song, .song-opt, [data-order-fields]')
+assert not work.select_one('.commission-rates, .tablewrap, table')
+assert not re.search(r'custom song|\$\d', work.get_text(), re.I)
 assert work.select_one('[data-order-status] [data-order-status-title]') and not work.select_one('details [data-order-status]')
 assert work.select_one('a[href="mailto:signal@myghostheart.com"]')
 # Same limits as the order database (story-orders.review.sql), so a long story is never silently refused.
-limits = {'#h-name': 100, '#h-email': 254, '#h-about': 3600, '#h-when': 100, '#o-who': 200, '#o-occ': 200, '#o-story': 4000, '#o-email': 254}
+limits = {'#h-name': 100, '#h-email': 254, '#h-about': 3600, '#h-when': 100}
 for sel, n in limits.items():
     assert work.select_one(sel)['maxlength'] == str(n), sel
 assert len('Help with: Put a presentation together\nName: \nNeeded by: \n\n') + 100 + 100 + 3600 <= 4000
