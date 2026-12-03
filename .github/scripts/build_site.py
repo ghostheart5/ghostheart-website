@@ -74,6 +74,8 @@ runpy.run_path(str(ROOT/'.github/scripts/apply_app_discovery.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_portfolio_dec2.py'))
 # Home: today's line on top, Why Didn't You Call cover, New section (Dom, Dec 2, 5:20 PM).
 runpy.run_path(str(ROOT/'.github/scripts/apply_home_new_dec2.py'))
+# The Vault: every album song links to its video (Dom, Dec 2, 2026).
+runpy.run_path(str(ROOT/'.github/scripts/apply_vault_watch_dec2.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_void_meta.py'))
 runpy.run_path(str(ROOT/'.github/scripts/build_sitemap.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_sitemap_dates.py'))
