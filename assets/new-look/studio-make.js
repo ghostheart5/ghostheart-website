@@ -209,6 +209,7 @@
       note.hidden = false;
       returnFocus = request.elements.email;
       briefDialog.close();
+      request.elements.email.focus({ preventScroll: true });
       request.scrollIntoView({ block: 'start' });
     });
   }
