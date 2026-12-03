@@ -248,11 +248,29 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   await page.locator('#app-screens img').last().scrollIntoViewIfNeeded();
   await page.waitForFunction(() => [...document.querySelectorAll('#app-screens img')].every(i=>i.complete && i.naturalWidth>0));
   assert.match(await page.locator('#app-screens').innerText(), /Google Play/);
+  const screenshot = page.locator('#app-screens figure a').first();
+  await screenshot.focus();
+  await page.keyboard.press('Enter');
+  const viewer = page.locator('#studio-viewer');
+  await viewer.waitFor({state: 'visible'});
+  assert.match(await viewer.locator('img').getAttribute('src'), /play-today/);
+  await page.keyboard.press('ArrowRight');
+  assert.match(await viewer.locator('img').getAttribute('src'), /play-schedule/);
+  await page.keyboard.press('Escape');
+  assert.equal(await viewer.isVisible(), false);
+  assert.ok(await screenshot.evaluate(link => link === document.activeElement));
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
   await page.close();
   page = await open('/apps/deal-vector/', null, 390);
   assert.match(await page.title(), /Deal Vector Profit Calculator/);
-  assert.equal(await page.locator('.calculation .number').innerText(), '$41.45');
+  assert.equal(await page.locator('#dv-sale').inputValue(), '');
+  assert.equal(await page.locator('#dv-profit').innerText(), '—');
+  for (const [field, value] of [['sale', '100'], ['purchase', '40'], ['costs', '5'], ['rate', '13.25'], ['fixed', '0.30']]) {
+    await page.locator('#dv-' + field).fill(value);
+  }
+  assert.equal(await page.locator('#dv-profit').innerText(), '$41.45');
+  assert.equal(await page.locator('#dv-fees').innerText(), '$13.55');
+  assert.equal(await page.locator('#dv-break-even').innerText(), '$52.22');
   assert.match(await page.locator('#walkthroughs').innerText(), /earlier version/i);
   assert.equal(await page.locator('a[href*="play.google.com/store/apps/details?id=com.ghostheart.flipmath"]').count(), 2);   // Deal Vector is on Google Play (PR 203, Dec 2 2026)
   await page.close();

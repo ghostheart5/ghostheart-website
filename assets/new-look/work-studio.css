@@ -1,186 +1,245 @@
-/* Commission desk. The pictured files are links to the studio's actual work. */
+/* The hiring page uses the studio's existing portrait and released campaign art. */
 #work-studio {
-  --desk-ink: #141116;
-  --desk-pale: #f0ebe2;
-  --desk-line: #51464c;
-  --desk-red: #a51135;
-  background: var(--desk-ink);
-  color: var(--desk-pale);
+  --commission-black: #090a0c;
+  --commission-surface: #121418;
+  --commission-paper: #f3f5f6;
+  --commission-silver: #c2c6cc;
+  --commission-line: #393d43;
+  --commission-red: #ba1336;
+  --commission-bright: #ff728a;
+  --commission-display: var(--nh-title, Anton, Impact, sans-serif);
+  --commission-body: var(--nh-body, "Space Grotesk", Arial, sans-serif);
+  color: var(--commission-paper);
+  background: var(--commission-black);
+  font: 400 16px/1.55 var(--commission-body);
 }
-#work-studio .work-wrap {
-  width: min(1080px, calc(100% - 48px));
-  margin-inline: auto;
-}
+#work-studio .commission-wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+#work-studio section { padding: 0; }
 #work-studio :is(h1, h2) {
   margin: 0;
-  font-family: Anton, Impact, "Arial Narrow", sans-serif;
-  line-height: 1.08;
+  color: var(--commission-paper);
+  font-family: var(--commission-display);
+  font-weight: 400;
+  letter-spacing: .005em;
+  line-height: 1.03;
+  text-transform: none;
 }
-#work-studio h2 { font-size: clamp(25px, 2.9vw, 35px); }
-#work-studio p { margin: 0; line-height: 1.55; }
-#work-studio :is(a, summary):focus-visible { outline: 3px solid #ef7893; outline-offset: 4px; }
-body.newlook #work-studio .work-hero {
-  background: linear-gradient(112deg, #161318 32%, #271821 66%, #52172b 100%);
-  border-bottom: 1px solid #58414c;
+#work-studio h2 { font-size: clamp(27px, 3vw, 38px); }
+#work-studio p { margin: 0; color: var(--commission-silver); line-height: 1.55; }
+#work-studio :is(a, summary, input, select, textarea, button):focus-visible { outline: 3px solid white; outline-offset: 4px; }
+#work-studio :is(#gh-web-packages, #docs, #work-samples, #ask, #order, #help-form) { scroll-margin-top: 100px; }
+#work-studio .commission-hero {
+  isolation: isolate;
+  background: #08090b;
+  border-bottom: 1px solid #662234;
 }
-#work-studio .work-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-  align-items: center;
-  gap: clamp(24px, 5vw, 80px);
-  padding-block: clamp(24px, 3.7vw, 48px);
+#work-studio .commission-stage {
+  position: relative;
+  isolation: isolate;
+  max-width: 1600px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: linear-gradient(100deg, #0b0c0f, #100e12 52%, #190d11);
 }
-#work-studio h1 span { display: block; color: #ffb1c0; }
-#work-studio .work-lede {
-  margin-top: 15px;
-  max-width: 41ch;
-  color: #f4edf0;
-  font-size: clamp(16px, 1.5vw, 19px);
+#work-studio .commission-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 6%, #ba1336 42%, #ed2a48 72%, transparent 100%);
+  pointer-events: none;
 }
-#work-studio .work-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 22px; margin-top: 22px; }
-#work-studio .work-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  min-height: 44px;
-  padding: 10px 15px;
-  background: var(--desk-pale);
-  color: #24111a;
-  font-weight: 700;
-  text-decoration: none;
+#work-studio .commission-portrait {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(55%, 700px);
 }
-#work-studio .work-cta:hover { background: #ffd5df; }
-#work-studio .work-link, #work-studio .work-rates summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  color: inherit;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .28em;
-}
-#work-studio .work-link:hover, #work-studio .work-rates summary:hover { text-decoration-thickness: 2px; }
-#work-studio .work-screen {
+#work-studio .commission-portrait img:not(#_) {
   display: block;
-  min-width: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+#work-studio .commission-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #100e12 0%, rgba(16,14,18,.85) 9%, rgba(16,14,18,.16) 29%, transparent 52%), linear-gradient(0deg, rgba(8,9,11,.44), transparent 30%);
+}
+#work-studio .commission-intro {
+  position: relative;
+  padding-block: clamp(22px, 2.5vw, 32px);
+}
+#work-studio .commission-kicker {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 10px;
+  color: #e4e6e9;
+  font: 600 12px/1.4 "IBM Plex Mono", Consolas, monospace;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#work-studio .commission-kicker::before { content: ""; width: 28px; height: 3px; background: #ee3655; }
+#work-studio h1 span { color: #ee405b; }
+#work-studio .commission-lede { width: min(46%, 47ch); margin: 14px 0 18px; color: #e0e2e5; font-size: 17px; }
+#work-studio .commission-button, #work-studio .commission-form .btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 1px solid #e53856;
+  background: var(--commission-red);
+  color: #fff;
+  font: 700 16px/1.3 var(--commission-body);
+  text-transform: none;
+  letter-spacing: 0;
   text-decoration: none;
-  border: 1px solid #64535d;
-  background: #1a1519;
-  color: #fff5f7;
+  box-shadow: none;
 }
-#work-studio .work-screen img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-bottom: 1px solid #57464f;
-}
-#work-studio .work-screen > span, #work-studio .work-files strong {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-}
-#work-studio .work-screen > span { padding: 9px 12px; }
-#work-studio .work-screen > span > span { color: #ffc2d0; font-size: 14px; }
-#work-studio .work-screen:hover > span > span { text-decoration: underline; }
+#work-studio .commission-button:hover, #work-studio .commission-form .btn:hover { background: #cf1d42; }
 
-#work-studio .work-services {
-  background: var(--desk-pale);
-  color: #211b20;
-}
-#work-studio .work-columns,
-#work-studio .work-contact-grid {
+#work-studio .commission-services {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(32px, 7vw, 94px);
-  padding-block: clamp(24px, 3.5vw, 46px);
+  gap: clamp(28px, 6vw, 80px);
+  padding-block: clamp(30px, 3.5vw, 48px);
 }
-#work-studio .work-columns { position: relative; }
-#work-studio .work-columns::before {
-  position: absolute;
-  content: "";
-  inset: 26px auto 26px 50%;
-  width: 1px;
-  background: #ccc3bc;
+#work-studio .commission-service { min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+#work-studio .commission-service > p {
+  margin: 12px 0 21px;
+  max-width: 52ch;
+  font-size: 16px;
 }
-#work-studio .work-columns h2 { margin-bottom: 10px; color: #281b21; }
-#work-studio .work-columns p { max-width: 46ch; color: #493d42; }
-#work-studio .work-deliverables {
-  list-style: none;
-  padding: 0;
-  margin: 14px 0 3px;
-  color: #493d42;
+#work-studio .commission-case {
+  min-width: 0;
+  display: block;
+  color: var(--commission-paper);
+  background: var(--commission-surface);
+  border: 1px solid #33363d;
+  text-decoration: none;
 }
-#work-studio .work-deliverables li { padding: 7px 0; border-top: 1px solid #cfc5c0; font-size: 15px; line-height: 1.45; }
-#work-studio .work-deliverables strong { color: #281b21; }
-#work-studio .work-columns .work-link, #work-studio .work-rates summary { color: #7b1532; }
-#work-studio .work-rates summary { display: list-item; width: fit-content; padding-top: 10px; cursor: pointer; }
-#work-studio .work-rates :is(th, td) { padding: 8px 5px; border-bottom: 1px solid #c5bab8; color: #35292f; }
-#work-studio .work-rates td.p { color: #5e152c; background: none; filter: none; font-weight: 700; white-space: nowrap; }
-#work-studio .work-services :focus-visible { outline-color: #761937; }
-
-body.newlook #work-studio .work-library { padding-block: clamp(22px, 3vw, 38px); }
-#work-studio .work-library-head {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: 16px;
+#work-studio .commission-case:hover { border-color: #b6465a; }
+#work-studio .commission-case:hover .commission-case-link { color: #fff; }
+#work-studio .commission-campaign img, #work-studio .commission-book {
+  display: block;
+  width: 100%;
+  height: clamp(107px, 11vw, 148px);
 }
-#work-studio .work-library-head p { max-width: 56ch; font-size: 15px; color: #d6cdd0; }
-#work-studio .work-files { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
-#work-studio .work-files a { min-width: 0; color: #fff5f6; text-decoration: none; }
-#work-studio .work-page {
-  height: clamp(106px, 13vw, 165px);
+#work-studio .commission-campaign img:not(#_) { object-fit: cover; object-position: center; }
+#work-studio .commission-book {
   display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: #e8e4dc;
-  padding: 7px;
+  place-items: center start;
+  padding: 12px clamp(16px, 3vw, 34px);
+  background: linear-gradient(118deg, #22262c, #191b21);
+  border-left: 3px solid #e23b59;
 }
-#work-studio .work-page img { display: block; height: 100%; width: 100%; min-height: 0; object-fit: contain; }
-#work-studio .work-files strong { padding-block: 6px; font-size: 16px; }
-#work-studio .work-files small { color: #ffc2d0; white-space: nowrap; font: 500 12px/1.4 "IBM Plex Mono", Consolas, monospace; }
-#work-studio .work-files a:hover strong { text-decoration: underline; text-underline-offset: .22em; }
-body.newlook #work-studio .work-contact { background: #241b21; border-top: 3px solid #b21d44; }
-#work-studio .work-contact-grid { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
-#work-studio .work-contact h2 { color: #fff5f7; }
-#work-studio .work-contact-grid > div:first-child > p { margin-top: 12px; max-width: 37ch; color: #e3d4d9; }
-#work-studio .work-contact-grid > div:first-child > a { margin-top: 6px; color: #ffafc0; }
-#work-studio .work-inquiry { min-width: 0; }
-#work-studio .work-inquiry form,
-#work-studio :is(#gh-web-packages, #docs, #ask, #work-samples, #order) { scroll-margin-top: 90px; }
-#work-studio .work-inquiry form:focus-visible { outline: 2px solid #ffaec2; outline-offset: 5px; }
-#work-studio .work-inquiry fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-#work-studio .work-inquiry fieldset > :not([for="h-name"], [for="h-email"]) { grid-column: 1 / -1; }
-#work-studio .work-inquiry label { font-size: 15px; color: #f3e8ed; }
-#work-studio .work-inquiry :is(input, select, textarea) { color-scheme: dark; min-height: 44px; background: #171318; border: 1px solid #8d7d84; }
-#work-studio .work-inquiry .btn { min-height: 46px; background: var(--desk-red); color: white; font-weight: 700; }
-#work-studio .work-inquiry a { color: #ffbacc; }
-#work-studio .work-return:has([data-order-status]:not([hidden])) { padding-block: 14px; }
+#work-studio .commission-quote {
+  max-width: 32ch;
+  color: #f1f2f4;
+  font: italic 400 clamp(20px, 2vw, 29px)/1.14 Georgia, "Times New Roman", serif;
+}
+#work-studio .commission-case-body { display: grid; align-content: start; gap: 5px; padding: 15px clamp(14px, 2vw, 22px) 13px; }
+#work-studio .commission-case strong { font: 600 18px/1.2 var(--commission-body); }
+#work-studio .commission-case-body > span { color: var(--commission-silver); font-size: 15px; }
+#work-studio .commission-case-body .commission-case-link {
+  width: fit-content;
+  margin-top: 4px;
+  color: var(--commission-bright);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+#work-studio .commission-rates { margin-top: 7px; color: var(--commission-silver); }
+#work-studio .commission-rates summary {
+  width: fit-content;
+  padding: 10px 0;
+  min-height: 44px;
+  color: var(--commission-paper);
+  cursor: pointer;
+  font-weight: 600;
+}
+#work-studio .commission-rates .tablewrap { padding: 0; background: #0e1013; }
+#work-studio .commission-rates table { width: 100%; margin: 0; border-collapse: collapse; }
+#work-studio .commission-rates :is(th, td) {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--commission-line);
+  color: var(--commission-silver);
+  font: 400 15px/1.45 var(--commission-body);
+  text-align: left;
+}
+#work-studio .commission-rates th { color: var(--commission-paper); font-weight: 700; }
+#work-studio .commission-rates td.p {
+  color: #fff;
+  background: none;
+  filter: none;
+  text-shadow: none;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+#work-studio .commission-contact { border-top: 1px solid var(--commission-line); background: #121418; }
+#work-studio .commission-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(30px, 7vw, 92px);
+  padding-block: clamp(30px, 4vw, 56px);
+}
+#work-studio .commission-contact-copy h2 { padding-left: 15px; border-left: 3px solid #e32a4e; }
+#work-studio .commission-contact-copy p { max-width: 40ch; margin-top: 14px; }
+#work-studio .commission-email {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin-top: 6px; color: var(--commission-paper);
+  text-decoration-color: #ef4f6d; text-underline-offset: .22em;
+}
+#work-studio .commission-form { min-width: 0; }
+#work-studio .commission-form form:focus-visible { outline: 2px solid #ef4f6d; outline-offset: 8px; }
+#work-studio .commission-form fieldset { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 18px; }
+#work-studio .commission-form fieldset > :not([for="h-name"],[for="h-email"]) { grid-column: 1 / -1; }
+#work-studio .commission-form label { color: #e5e8eb; font-size: 15px; }
+#work-studio .commission-form :is(input, select, textarea) {
+  min-height: 46px;
+  padding: 10px 12px;
+  color: #f3f5f6;
+  color-scheme: dark;
+  background: #0a0c0f;
+  border: 1px solid #686e78;
+}
+#work-studio .commission-form textarea { min-height: 104px; }
+#work-studio .commission-form :is(input,textarea)::placeholder { color: #aaaeb7; }
+#work-studio .commission-form .note { color: #bcc0c8; }
+#work-studio .commission-form .note.err, #work-studio .commission-form .note a { color: #ff96a7; }
+#work-studio #order:has([data-order-status]:not([hidden])) { padding-block: 12px; }
 
 @media (max-width: 760px) {
-  #work-studio .work-wrap { width: calc(100% - 36px); }
-  #work-studio .work-hero-grid { gap: 18px; }
-  #work-studio .work-hero-grid, #work-studio .work-columns, #work-studio .work-contact-grid { grid-template-columns: minmax(0, 1fr); }
-  #work-studio .work-screen { width: min(100%, 520px); }
-  #work-studio .work-columns, #work-studio .work-contact-grid { gap: 18px; }
-  #work-studio .work-columns::before { display: none; }
-  #work-studio .work-columns section + section { padding-top: 20px; border-top: 1px solid #b7a9a8; }
-  #work-studio .work-files { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  #work-studio .work-library p, #work-studio .work-contact-grid > div:first-child > p { max-width: 54ch; }
-  #work-studio .work-inquiry form { scroll-margin-top: 125px; }
+  #work-studio .commission-wrap { width: calc(100% - 36px); }
+  #work-studio .commission-services, #work-studio .commission-contact-grid { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+  #work-studio .commission-service + .commission-service { padding-top: 24px; border-top: 1px solid var(--commission-line); }
+  #work-studio .commission-service > p { margin: 9px 0 14px; }
+  #work-studio .commission-case-body { padding: 13px 15px; }
+  #work-studio .commission-contact-copy p { max-width: 54ch; }
+  #work-studio .commission-form form { scroll-margin-top: 88px; }
 }
-@media (max-width: 480px) {
-  #work-studio .work-hero-grid { padding-block: 20px; }
-  #work-studio h1 span { display: inline; }
-  #work-studio .work-lede { margin-top: 9px; }
-  #work-studio .work-actions { margin-top: 14px; }
-  #work-studio .work-files { gap: 10px 12px; }
-  #work-studio .work-files strong { font-size: 14px; }
-  #work-studio .work-inquiry fieldset { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 601px) and (max-width: 760px) {
+  #work-studio .commission-case { display: grid; grid-template-columns: minmax(180px,.85fr) minmax(0,1fr); }
+  #work-studio .commission-campaign img, #work-studio .commission-book { height: 100%; min-height: 126px; }
+}
+@media (max-width: 600px) {
+  #work-studio .commission-stage { background: #0d0e11; }
+  #work-studio .commission-intro { padding-block: 22px; }
+  #work-studio .commission-portrait { width: 55%; height: 146px; }
+  #work-studio .commission-portrait img:not(#_) { object-position: 52% 25%; }
+  #work-studio .commission-portrait::after {
+    background: linear-gradient(90deg,#0d0e11,rgba(13,14,17,.55) 22%,transparent 57%), linear-gradient(0deg,#0d0e11,transparent 40%);
+  }
+  #work-studio .commission-kicker { margin-bottom: 9px; }
+  #work-studio h1 { position: relative; }
+  #work-studio .commission-lede { width: 100%; max-width: 47ch; margin: 20px 0 15px; color: #e2e3e7; font-size: 16px; }
+  #work-studio .commission-services { padding-block: 25px; }
+  #work-studio .commission-form fieldset { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #work-studio :is(.commission-button,.commission-case,.commission-form .btn) { transition: background .18s, border-color .18s, color .18s; }
 }

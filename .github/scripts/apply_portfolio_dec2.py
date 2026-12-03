@@ -11,6 +11,8 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2]
 MARK = '<!-- PORTFOLIO AND WORK (Dom, Dec 2, 2026) -->'
+VIEWER = ('<link rel="stylesheet" href="/assets/new-look/studio-viewer.css">\n'
+          '<script defer src="/assets/new-look/studio-viewer.js"></script>')
 
 
 def read(rel):
@@ -49,7 +51,8 @@ def render_view(page, name, content, stylesheet, title, description):
 
     caps = '<link rel="stylesheet" href="/assets/shared/size-caps.css" id="gh-size-caps">'
     assert page.count(caps) == 1 and (ROOT / stylesheet.lstrip('/')).is_file(), stylesheet
-    page = page.replace(caps, f'<link rel="stylesheet" href="{stylesheet}">\n' + caps)
+    extra = VIEWER + '\n' if name == 'projects' else ''
+    page = page.replace(caps, f'<link rel="stylesheet" href="{stylesheet}">\n' + extra + caps)
     page = re.sub(r'<title>[^<]*</title>', f'<title>{title}</title>', page, count=1)
     for fields, value in (('property="og:title"|name="twitter:title"', title),
                           ('name="description"|property="og:description"|name="twitter:description"', description)):
@@ -107,7 +110,7 @@ APP_PAGES = {
     },
     'deal-vector': {
         'title': 'Deal Vector Profit Calculator | GhostHeart Studios',
-        'description': 'Estimate a resale deal before buying. See a real $41.45 profit example, enter selling fees and find your break-even price with Deal Vector on Android.',
+        'description': 'Check your own resale numbers. Calculate selling fees, estimated profit and a break-even sale price, then explore Deal Vector on Android.',
         'icon': '/assets/portfolio/deal-vector-icon.png',
         'share_image': '/apps/deal-vector/assets/deal-vector-feature.png',
     },
@@ -123,6 +126,8 @@ for slug, product in APP_PAGES.items():
     scripts = '\n'.join(str(tag) for tag in previous_head.select('script#ghostheart-ga-loader, script#gh-commercial-analytics'))
     content = read(f'.github/new-home/{slug}.part').strip()
     title, description = product['title'], product['description']
+    calculator_css = ('<link rel="stylesheet" href="/apps/deal-vector/assets/calculator.css"/>'
+                      if slug == 'deal-vector' else '')
     write(page_path, f'''<!doctype html>
 <html lang="en">
 <head>
@@ -144,6 +149,8 @@ for slug, product in APP_PAGES.items():
 <link rel="stylesheet" href="/assets/wake-v3/site.css"/>
 <link rel="stylesheet" href="/assets/new-look/pages.css"/>
 <link rel="stylesheet" href="/assets/new-look/studio-app.css"/>
+{calculator_css}
+{VIEWER}
 <link rel="stylesheet" href="/assets/shared/size-caps.css" id="gh-size-caps"/>
 {scripts}
 </head>

@@ -154,5 +154,3 @@ for relative, (path, body) in PAGES.items():
     assert t.index(SITE_CSS) < t.index(CSS_LINK), relative
     assert [words(a) for a in re.findall(r'<a[^>]*>.*?</a>', NAV_RE.search(t).group(0), flags=re.S)] == [n for _, n in NAV], relative
 assert (ROOT / 'assets/new-look/pages.css').is_file()
-for sample in ('resume', 'flyer', 'deck', 'tracker'):
-    assert (ROOT / f'assets/work-samples/{sample}.pdf').is_file() and (ROOT / f'assets/work-samples/{sample}.jpg').is_file(), sample

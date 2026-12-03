@@ -71,6 +71,28 @@ html body #v-home .gh-new .d{display:block;font:400 15px/1.45 var(--nh-body);col
 </div></section>
 '''
     t = t[:after] + '\n' + new + t[after:]
+    # The commercial entrance and creator portrait use the same links, first-person
+    # introduction and campaign schedule that the previous steps generated.
+    nav_start = t.index('<nav class="gh-commercial-links"', home_at)
+    nav_end = t.index('</nav>', nav_start) + len('</nav>')
+    nav = t[nav_start:nav_end]
+    assert nav.count('<a ') == 3 and 'href="/here-to-help/"' in nav
+    nav = re.sub(r' style="[^"]*"', '', nav)
+    nav = nav.replace('>Get a website</a>', '>Hire GhostHeart</a>')
+    t = t[:nav_start] + nav + t[nav_end:]
+
+    studio_start = t.index('<section class="studio lit" id="wall">', home_at)
+    studio_end = t.index('</section>', studio_start)
+    studio = t[studio_start:studio_end]
+    portrait = '/assets/versions/official-ghostheart.webp'
+    assert (ROOT / portrait.lstrip('/')).is_file()
+    studio = studio.replace('class="studio lit"', 'class="studio lit studio-entry"', 1)
+    art_slot = '<div class="heartfx rv"'
+    assert studio.count(art_slot) == 1
+    studio = studio.replace(art_slot, f'<img class="studio-portrait" src="{portrait}" width="1254" height="1254" '
+                                      'alt="The faceless GhostHeart Protector with a cracked crimson heart glowing through his chest." '
+                                      'decoding="async" fetchpriority="high">\n      ' + art_slot)
+    t = t[:studio_start] + studio + t[studio_end:]
     P.write_text(t, encoding='utf-8')
 
 t = P.read_text(encoding='utf-8')

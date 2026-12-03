@@ -201,8 +201,9 @@ for sel, n in limits.items():
 assert len('Help with: Put a presentation together\nName: \nNeeded by: \n\n') + 100 + 100 + 3600 <= 4000
 
 # Check that the final build keeps hiring separate from original studio projects.
-for sample in ('resume', 'flyer', 'deck', 'tracker'):
-    assert work.select_one(f'main a[href="/assets/work-samples/{sample}.pdf"]'), sample
+assert not work.select_one('[href*="/work-samples/"], [src*="/work-samples/"]')
+for proof in ('/wake-the-heart/', '/GhostHeart_Story.html#behind-the-scars'):
+    assert work.select_one(f'main a[href="{proof}"]'), proof
 assert not work.select_one('[hidden] [data-order-status]')
 assert not page('GhostHeart_Projects.html').select_one('#kitchen-strip-js')
 portfolio = page('GhostHeart_Projects.html').select_one('main')

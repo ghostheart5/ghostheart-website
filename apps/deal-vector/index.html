@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>Deal Vector Profit Calculator | GhostHeart Studios</title>
-<meta name="description" content="Estimate a resale deal before buying. See a real $41.45 profit example, enter selling fees and find your break-even price with Deal Vector on Android."/>
+<meta name="description" content="Check your own resale numbers. Calculate selling fees, estimated profit and a break-even sale price, then explore Deal Vector on Android."/>
 <meta property="og:title" content="Deal Vector Profit Calculator | GhostHeart Studios"/>
-<meta property="og:description" content="Estimate a resale deal before buying. See a real $41.45 profit example, enter selling fees and find your break-even price with Deal Vector on Android."/>
+<meta property="og:description" content="Check your own resale numbers. Calculate selling fees, estimated profit and a break-even sale price, then explore Deal Vector on Android."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://www.myghostheart.com/apps/deal-vector/"/>
 <meta property="og:image" content="https://www.myghostheart.com/apps/deal-vector/assets/deal-vector-feature.png"/>
@@ -19,6 +19,9 @@
 <link rel="stylesheet" href="/assets/wake-v3/site.css"/>
 <link rel="stylesheet" href="/assets/new-look/pages.css"/>
 <link rel="stylesheet" href="/assets/new-look/studio-app.css"/>
+<link rel="stylesheet" href="/apps/deal-vector/assets/calculator.css"/>
+<link rel="stylesheet" href="/assets/new-look/studio-viewer.css">
+<script defer src="/assets/new-look/studio-viewer.js"></script>
 <link rel="stylesheet" href="/assets/shared/size-caps.css" id="gh-size-caps"/>
 
 </head>
@@ -49,6 +52,7 @@
     <p class="app-subtitle">See what a resale deal could earn before you buy.</p>
     <p>Standing in a thrift aisle with a price tag in your hand? Enter the asking price, your expected selling price and shipping. Add your selling fees to see what you could keep and where you’d break even.</p>
     <a class="app-button" href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">Get Deal Vector on Google Play</a>
+    <a class="dv-jump" href="#how">Run your own estimate</a>
     <p class="app-meta">Android · $2.99 in the US · One-time purchase</p>
   </div>
   <section id="app-screens" class="app-gallery" aria-labelledby="dv-screen-title">
@@ -59,12 +63,40 @@
     </div>
   </section>
 </div>
-<section class="app-spread calculation" id="how" aria-labelledby="dv-how">
-  <div class="app-section-head"><h2 id="dv-how">Would you pay $40 for this lamp?</h2><p>In the app’s example, the Cedar reading lamp could sell for $100. Shipping takes $5 and the entered fees take another $13.55.</p></div>
-  <div class="app-calculation"><dl class="app-receipt">
-    <div><dt>Expected sale</dt><dd>$100.00</dd></div><div><dt>Purchase price</dt><dd>−$40.00</dd></div><div><dt>Shipping</dt><dd>−$5.00</dd></div><div><dt>Selling fees <small>13.25% + $0.30</small></dt><dd>−$13.55</dd></div><div class="app-total"><dt>Estimated profit</dt><dd class="number">$41.45</dd></div>
-    </dl><div class="app-explain"><h3>Your price floor</h3><p>At those costs and rates, the break-even sale price is $52.22. Change the offer or the sale price to see how the profit, margin and return on investment move.</p><p>Enter the fees your marketplace charges. Packing, purchase tax and other expenses can go into the estimate too. All amounts are in US dollars.</p></div></div>
+<section class="app-spread calculation dv-calculator" id="how" aria-labelledby="dv-how">
+  <div class="app-section-head">
+    <h2 id="dv-how">Run the numbers on your deal.</h2>
+    <p>Use your expected sale price and what you would pay. Add any fees or costs that apply. All amounts are in US dollars.</p>
+  </div>
+  <div class="dv-tool" id="dv-tool" hidden>
+    <fieldset class="dv-fields">
+      <legend>Deal inputs</legend>
+      <div class="dv-input-grid">
+        <label for="dv-sale">Expected sale price<span class="dv-entry"><span aria-hidden="true">$</span><input id="dv-sale" inputmode="decimal" type="text" maxlength="18" autocomplete="off" required></span></label>
+        <label for="dv-purchase">Purchase price<span class="dv-entry"><span aria-hidden="true">$</span><input id="dv-purchase" inputmode="decimal" type="text" maxlength="18" autocomplete="off" required></span></label>
+        <label class="dv-wide" for="dv-costs">Shipping and other costs <small>Optional</small><span class="dv-entry"><span aria-hidden="true">$</span><input id="dv-costs" inputmode="decimal" type="text" maxlength="18" autocomplete="off" aria-describedby="dv-cost-hint"></span></label>
+        <p class="dv-hint dv-wide" id="dv-cost-hint">Include packing and purchase tax here if you pay them.</p>
+        <label for="dv-rate">Selling fee <small>Optional</small><span class="dv-entry"><span aria-hidden="true">%</span><input id="dv-rate" inputmode="decimal" type="text" maxlength="18" autocomplete="off" aria-label="Selling fee percentage"></span></label>
+        <label for="dv-fixed">Fixed fee <small>Optional</small><span class="dv-entry"><span aria-hidden="true">$</span><input id="dv-fixed" inputmode="decimal" type="text" maxlength="18" autocomplete="off"></span></label>
+      </div>
+      <p class="dv-hint" id="dv-fee-hint">Use your marketplace's rate. Blank optional fields count as zero.</p>
+      <button type="button" id="dv-reset" disabled>Clear figures</button>
+    </fieldset>
+    <div class="dv-result">
+      <p class="dv-result-label">Estimated profit</p>
+      <p class="dv-profit number" id="dv-profit">&mdash;</p>
+      <p class="dv-message" id="dv-message">Enter your expected sale and purchase prices to see the estimate.</p>
+      <dl class="dv-breakdown">
+        <div><dt>Selling fees</dt><dd id="dv-fees">&mdash;</dd></div>
+        <div><dt>Break-even sale price</dt><dd id="dv-break-even">&mdash;</dd></div>
+      </dl>
+      <p class="dv-local">Your figures stay in this browser tab.</p>
+      <span class="dv-reader" role="status" aria-live="polite" id="dv-announcement"></span>
+    </div>
+  </div>
+  <noscript><p>To estimate profit, deduct your purchase price, shipping, other costs and selling fees from your expected sale price. Enable JavaScript to calculate your figures on this page.</p></noscript>
 </section>
+<script defer src="/apps/deal-vector/assets/calculator.js"></script>
 <section class="app-spread" id="questions" aria-labelledby="dv-saved"><div class="app-section-head"><h2 id="dv-saved">Take a second look at a find.</h2><p>Save a deal under a name you’ll recognize. Reopen it to try a lower sale price, or save a second version to compare later.</p></div>
   <div class="app-workflow"><figure class="app-inline-screen"><a href="assets/play-saved-calculation.webp"><img src="assets/play-saved-calculation.webp" alt="Enlarge the on-device Saved list with Cedar reading lamp and its $41.45 profit estimate." width="720" height="1280" loading="lazy"></a><figcaption>Saved calculations</figcaption></figure>
     <dl class="app-steps"><div><dt>At the shop</dt><dd>The calculator runs offline and requires no account. Your current draft and named calculations stay on your device.</dd></div><div><dt>After the sale</dt><dd>Return to Saved to load or delete an estimate. Copy the result or use Android’s share sheet to send it to someone you choose.</dd></div></dl></div>
