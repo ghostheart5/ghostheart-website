@@ -199,6 +199,21 @@ for sel, n in limits.items():
     assert work.select_one(sel)['maxlength'] == str(n), sel
 assert len('Help with: Put a presentation together\nName: \nNeeded by: \n\n') + 100 + 100 + 3600 <= 4000
 
+# The complete pipeline used to restore the old service layout and remove the website showcase.
+# Check the functional proof and project links in the generated views, independent of their styling.
+for sample in ('resume', 'flyer', 'deck', 'tracker'):
+    assert work.select_one(f'main a[href="/assets/work-samples/{sample}.pdf"]'), sample
+assert not work.select_one('[hidden] [data-order-status]')
+portfolio = page('GhostHeart_Projects.html').select_one('main')
+for pid, package in (('axiomara', 'com.ghostheart5.chronospark'), ('deal-vector', 'com.ghostheart.flipmath')):
+    project = portfolio.select_one(f'#{pid}')
+    assert project.select_one('img[alt]') and project.select_one(f'a[href="/apps/{pid}/"]'), pid
+    assert project.select_one(f'a[href="https://play.google.com/store/apps/details?id={package}"]'), pid
+assert portfolio.select_one('a[href="/#merch"]') and not portfolio.select_one('form')
+films = {a['href'] for a in portfolio.select('a[href^="https://www.youtube.com/watch?v="]')}
+assert films == {f'https://www.youtube.com/watch?v={video}' for video in
+                 ('XfF_B-_ZNxM', 'l_ftyUginiA', 'z00btt9OHWg', '-ZtyZCxKBM8', 'drIAlxNMWTo', '8PYTYS6cwPA')}
+
 support = page('GhostHeart_Resources.html')
 assert len(support.select('.res-grid .resource')) == 16
 assert support.select_one('a[href="tel:988"]')
