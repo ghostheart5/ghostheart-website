@@ -1,0 +1,84 @@
+/* App detail pages continue the charcoal, silver and crimson studio portfolio. */
+html body.gh-app { background: #101012; color: #f4f0ed; }
+.gh-app .skip { position: absolute; left: -100vw; z-index: 50; }
+.gh-app .skip:focus { top: 10px; left: 12px; padding: 8px; background: #171518; }
+.gh-app .app {
+  --app-text: #f4f0ed;
+  --app-secondary: #c6c1c6;
+  --app-rule: #49444a;
+  --app-highlight: #ff758a;
+  width: min(1120px, calc(100% - 48px));
+  margin: auto;
+  padding-bottom: 24px;
+}
+.gh-app .app :where(figure, dl, dt, dd) { margin: 0; }
+.gh-app .app :where(section, div, figure) { min-width: 0; }
+.gh-app .app :is(h1, h2, h3) {
+  color: var(--app-text);
+  font: 400 clamp(25px, 2.5vw, 34px)/1.08 var(--nh-title);
+  margin: 0;
+  text-transform: none;
+  letter-spacing: .012em;
+}
+.gh-app .app h1 { font-size: clamp(32px, 4vw, 46px); }
+.gh-app .app h3 { font-size: 23px; }
+.gh-app .app p { color: var(--app-secondary); margin: 0; font: 400 16px/1.55 var(--nh-body); }
+.gh-app .app p + p { margin-top: 10px; }
+.gh-app .app a { color: var(--app-text); text-underline-offset: .22em; }
+.gh-app .app a:focus-visible, .gh-app .skip:focus-visible { outline: 3px solid #ff8a9b; outline-offset: 4px; }
+.gh-app .app a:hover { color: #ff9baa; }
+.gh-app .app-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; padding-block: 17px; border-bottom: 1px solid var(--app-rule); color: var(--app-secondary); font-size: 14px; }
+.gh-app .app-crumb span { padding-left: 12px; border-left: 1px solid #767076; }
+.gh-app .app-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 70px); padding: clamp(22px, 3vw, 42px) 0; }
+.gh-app .app .app-icon { display: block; width: 62px; height: 62px; object-fit: contain; margin-bottom: 12px; border-radius: 14px; }
+.gh-app .app .app-subtitle { margin: 8px 0 14px; max-width: 26ch; color: var(--app-text); font: 500 clamp(20px, 2vw, 26px)/1.2 var(--nh-body); }
+.gh-app .app .app-button { display: inline-flex; align-items: center; min-height: 46px; padding: 10px 18px; margin: 17px 0 8px; color: #fff; background: #b81334; text-decoration: none; font-weight: 700; }
+.gh-app .app .app-button:hover { background: #97112d; }
+.gh-app .app .app-meta, .gh-app .app .note, .gh-app .app figcaption { font-size: 14px; color: var(--app-secondary); }
+html body.gh-app main.app #app-screens { padding: 18px clamp(14px, 2vw, 25px); background: #1b191e; border-top: 3px solid #b6213b; }
+.gh-app .app .app-gallery h2 { font-size: 23px; }
+.gh-app .app .note { margin-top: 5px; }
+.gh-app .app-gallery-pair { margin: 16px auto 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.gh-app .app-gallery-pair figure, .gh-app .app-inline-screen { text-align: center; }
+.gh-app .app figure a { display: inline-block; vertical-align: top; max-width: 100%; }
+.gh-app .app .app-gallery-pair img, .gh-app .app .app-inline-screen img {
+  display: block; width: auto; max-width: 100%; height: auto; max-height: 285px; margin: auto; border: 1px solid #514c55;
+}
+.gh-app .app figcaption { padding-top: 6px; }
+.gh-app .app-spread, .gh-app .app-close { border-top: 1px solid var(--app-rule); }
+.gh-app .app-section-head { display: grid; align-items: baseline; grid-template-columns: 1fr 1.2fr; gap: 12px 42px; margin-bottom: 20px; }
+.gh-app .app .app-workflow { display: grid; align-items: center; grid-template-columns: minmax(180px, .65fr) minmax(0, 1.35fr); gap: clamp(20px, 3vw, 42px); }
+.gh-app .app-inline-screen { background: #1b191e; padding: 16px; }
+.gh-app .app .app-inline-screen img { max-height: 215px; }
+.gh-app .app-steps > div { display: grid; grid-template-columns: minmax(140px,.7fr) minmax(0,1.3fr); gap: 10px 20px; border-top: 1px solid var(--app-rule); padding-block: 13px; }
+.gh-app .app-steps dt { color: var(--app-text); font-weight: 700; }
+.gh-app .app-steps dd { color: var(--app-secondary); }
+.gh-app .app-calculation, .gh-app .app-close { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 4vw, 56px); align-items: start; }
+.gh-app .app-receipt { background: #1b191e; padding: 12px 20px; }
+.gh-app .app-receipt div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--app-rule); padding: 7px 0; }
+.gh-app .app-receipt dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gh-app .app-receipt small { color: var(--app-secondary); font-size: 14px; }
+.gh-app .app-receipt .app-total { align-items: baseline; padding: 12px 0 4px; border: 0; font-weight: 700; }
+.gh-app .app .number { color: var(--app-highlight); font-size: 25px; }
+.gh-app .app-explain > p:first-of-type, .gh-app .app-close h2 + p { margin-top: 10px; }
+.gh-app .app-links { display: flex; flex-flow: column; align-items: flex-start; gap: 10px; font-weight: 600; }
+.gh-app .app-videos { margin-top: 14px; flex-direction: row; flex-wrap: wrap; gap: 12px 20px; }
+@media (max-width: 760px) {
+  .gh-app .app { width: calc(100% - 32px); }
+  .gh-app .app-hero, .gh-app .app-section-head, .gh-app .app-calculation, .gh-app .app-close { grid-template-columns: 1fr; }
+  .gh-app .app-hero { gap: 20px; }
+  .gh-app .app-section-head { gap: 9px; }
+  html body.gh-app main.app #app-screens { padding: 14px; }
+  .gh-app .app-steps > div { grid-template-columns: 1fr; gap: 3px; }
+  .gh-app .app .app-workflow { grid-template-columns: minmax(100px,.55fr) minmax(0,1fr); gap: 16px; }
+  .gh-app .app-inline-screen { padding: 8px; }
+  .gh-app .app [id] { scroll-margin-top: 76px; }
+}
+@media (max-width: 440px) {
+  .gh-app .app .app-icon { float: left; width: 44px; height: 44px; margin: 0 12px 10px 0; border-radius: 10px; }
+  .gh-app .app .app-lead h1 { min-height: 44px; display: flex; align-items: center; }
+  .gh-app .app .app-subtitle { clear: both; }
+  .gh-app .app .app-workflow { grid-template-columns: 1fr; }
+  .gh-app .app .app-inline-screen { display: grid; grid-template-columns: auto 1fr; align-items: center; justify-self: stretch; gap: 12px; padding: 12px; text-align: left; }
+  .gh-app .app .app-inline-screen img { max-height: 160px; }
+}
