@@ -1,24 +1,16 @@
 #!/usr/bin/env python3
-"""Work with GhostHeart, Portfolio and the two app pages (Dom, Dec 2, 2026).
+"""Render the Work and Portfolio views, keep the Portfolio menu label and style the app pages.
 
-Dom said yes to this plan on Dec 2, 2026:
-  Work with GhostHeart: only what people can hire GhostHeart for (websites and document help), with one form.
-    The "See what we build" block comes off, so it doesn't overlap the portfolio.
-  Portfolio: replaces Projects in the menu, and becomes a gallery of what GhostHeart has made:
-    the apps, the music videos and the books coming next (Websites and design taken off on Dom's word).
-  Axiomara and Deal Vector: redesigned in the site's dark look, with the site's menu.
-
-The address of the portfolio stays /GhostHeart_Projects.html, so old links keep working.
-Runs last among the page scripts (after apply_app_discovery.py), on the freshly generated pages.
+The standalone page designs live in .github/new-home. The existing commercial
+pipeline still owns the quote form, document rates and legacy order handling.
 """
 import re
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 ROOT = Path(__file__).resolve().parents[2]
 MARK = '<!-- PORTFOLIO AND WORK (Dom, Dec 2, 2026) -->'
-FREEDOM_FROM = '2026-12-06T16:00:00Z'
-RULE = ('<svg class="nw-rule" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15 H470 '
-        'L486 15 L498 4 L512 27 L526 1 L540 22 L552 15 H640 L652 9 L664 21 L676 15 H1200"/></svg>')
 
 
 def read(rel):
@@ -52,209 +44,58 @@ for path in sorted(ROOT.rglob('*.html')):
         renamed += n
 assert renamed >= 40, renamed
 
-# ---------------------------------------------------------------- 2. Work with GhostHeart: hiring only
+# ---------------------------------------------------------------- Work and Portfolio
+def render_view(page, name, content, stylesheet, title, description):
+    """Replace the view only. Keep the generated navigation, tracking and footer."""
+    start_tag = f'<div class="view" data-view="{name}">'
+    assert page.count(start_tag) == 1, name
+    start = page.index(start_tag) + len(start_tag)
+    end = page.index('</div>\n</main>', start)
+    page = page[:start] + '\n' + content.strip() + '\n' + page[end:]
+
+    caps = '<link rel="stylesheet" href="/assets/shared/size-caps.css" id="gh-size-caps">'
+    assert page.count(caps) == 1 and (ROOT / stylesheet.lstrip('/')).is_file(), stylesheet
+    page = page.replace(caps, f'<link rel="stylesheet" href="{stylesheet}">\n' + caps)
+    page = re.sub(r'<title>[^<]*</title>', f'<title>{title}</title>', page, count=1)
+    for fields, value in (('property="og:title"|name="twitter:title"', title),
+                          ('name="description"|property="og:description"|name="twitter:description"', description)):
+        page = re.sub(rf'(<meta (?:{fields}) content=")[^"]*"', lambda m: m[1] + value + '"', page)
+    return page
+
+
 work = read('here-to-help/index.html')
-if MARK not in work:
-    form_a, form_b = between(work, '<form aria-label="Tell me what you need"', '</form>')
-    help_form = work[form_a:form_b]
-    st_a, st_b = between(work, '<div class="nw-wrap" aria-label="Existing order status">', '</div></div>')
-    status = work[st_a:st_b]
-    song_a, song_b = between(work, '<section class="nw-song nw-wrap" hidden="">', '</section>')
-    song = work[song_a:song_b]
-    pk_a, pk_b = between(work, '<section class="nw-wrap" aria-labelledby="gh-web-packages">', '</section>')
-    packages = work[pk_a:pk_b]
-    tb_a, tb_b = between(work, '<div class="tablewrap"><table>', '</table></div>')
-    table = work[tb_a:tb_b]
-    sm_a, sm_b = between(work, '<ul>\n      <li><a href="/assets/work-samples/resume.pdf"', '</ul>')
-    samples = work[sm_a:sm_b]
-    assert 'nw-job' in work and 'help-form' in help_form and 'data-order-status' in status and 'story-form' in song
+work_view = read('.github/new-home/work-studio.part')
+work_doc = BeautifulSoup(work, 'html.parser')
+for marker, selector in {
+    'HELP_FORM': 'form#help-form',
+    'DOCUMENT_RATES': '.tablewrap',
+    'ORDER_STATUS': '[aria-label="Existing order status"]',
+    'LEGACY_ORDER': 'section.nw-song[hidden]',
+}.items():
+    slot = f'<!-- {marker} -->'
+    matches = work_doc.select(selector)
+    assert work_view.count(slot) == 1 and len(matches) == 1, (slot, selector)
+    if marker == 'HELP_FORM':
+        matches[0]['tabindex'] = '-1'  # The quote link moves keyboard focus to the form.
+    if marker == 'ORDER_STATUS':
+        # Its child already announces payment updates as a live status.
+        del matches[0]['aria-label']
+    work_view = work_view.replace(slot, str(matches[0]))
 
-    main = MARK + '''
-  <section class="nw-ask nw-wrap" aria-labelledby="nw-title">
-    <h1 id="nw-title"><span>Work with</span> <span class="nw-spray">GhostHeart.</span></h1>
-    <div>
-      <p class="nw-say">Hire GhostHeart Studios for a website, or for help with documents and writing. Tell us what you need. You get a quote by email before any work begins, and asking costs nothing.</p>
-      <a class="nw-btn" href="#help-form">Ask for a quote</a>
-    </div>
-  </section>
+write('here-to-help/index.html', render_view(
+    work, 'work', work_view, '/assets/new-look/work-studio.css',
+    'Work With GhostHeart | Website Design, Documents &amp; Writing',
+    'Commission a website, refresh an existing site, or get help with documents and writing. '
+    'See studio work and request a quote from GhostHeart Studios.',
+))
 
-  <section class="nw-wrap gh-hire" aria-label="What you can hire GhostHeart for">
-    <ul class="nw-can">
-      <li><b>Websites</b>New sites, redesigns and ongoing care for small businesses, creators and organizations. <a href="#gh-web-packages">See website options</a></li>
-      <li><b>Documents and writing</b>Resumes, flyers, presentations, trackers, typing, editing and the right words. <a href="#docs">See prices</a></li>
-    </ul>
-  </section>
-
-  ''' + packages + '''
-
-  ''' + RULE + '''
-
-  <section class="nw-shown nw-wrap" id="docs" aria-labelledby="gh-docs-title">
-    <h2 id="gh-docs-title">Documents and writing.</h2>
-    <p class="nw-say">Set prices for everyday work. Pick it in the form below and you get the total by email first. You only pay once you agree to it.</p>
-    ''' + table + '''
-    <details class="gh-samples"><summary>See examples</summary><p class="nw-say">These samples are made up, to show the kind of work.</p>
-    ''' + samples + '''</details>
-  </section>
-
-  ''' + RULE + '''
-
-  <section class="nw-tell nw-wrap" id="ask">
-    <div class="nw-card">
-      <h2>Tell us what you need</h2>
-<p class="note">For a website, include your current site (if any), the pages you need and your goal. For documents, say what it is and when you need it. No passwords or private customer data.</p>
-''' + help_form + '''
-    </div>
-    <div class="nw-card nw-side">
-      <p>Rather email?</p>
-      <p class="nw-mail"><a href="mailto:signal@myghostheart.com">signal@myghostheart.com</a></p>
-      <p class="note">Every job is quoted first. Nothing is charged until you agree to the total.</p>
-    </div>
-  </section>
-
-  <p class="nw-wrap gh-port-line">Want to see what GhostHeart has made? <a href="/GhostHeart_Projects.html">Visit the portfolio</a>.</p>
-  ''' + status + '''
-  ''' + song + '''
-<style>
-html body.newlook .gh-hire{padding-top:22px}
-html body.newlook .gh-hire .nw-can{grid-template-columns:repeat(2,minmax(0,1fr))}
-html body.newlook .gh-hire .nw-can a,html body.newlook .gh-port-line a{color:var(--nh-white)}
-html body.newlook #docs table{width:100%;border-collapse:collapse;margin:14px 0 0;background:var(--nh-panel);border:1px solid var(--nh-line)}
-html body.newlook #docs th,html body.newlook #docs td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--nh-line);color:#d6d6d4}
-html body.newlook #docs th{font:400 17px/1.1 var(--nh-title);letter-spacing:.04em;text-transform:uppercase;color:var(--nh-white)}
-html body.newlook #docs td.p{white-space:nowrap;color:var(--nh-white);font-weight:600}
-html body.newlook #docs details{margin-top:16px}
-html body.newlook #docs summary{cursor:pointer;color:var(--nh-white);font-weight:600}
-html body.newlook .gh-port-line{margin:26px auto 0;color:var(--nh-silver)}
-@media(max-width:640px){html body.newlook .gh-hire .nw-can{grid-template-columns:minmax(0,1fr)}}
-</style>
-'''
-    a = work.index('<div class="view" data-view="work">') + len('<div class="view" data-view="work">')
-    b = work.index('</div>\n</main>')
-    work = work[:a] + '\n' + main + work[b:]
-    desc = ('Hire GhostHeart Studios for website design or help with documents and writing. '
-            'Tell us what you need and get a quote by email first.')
-    work = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*"', lambda m: m[1] + desc + '"', work)
-    write('here-to-help/index.html', work)
-w = read('here-to-help/index.html')
-assert 'nw-job' not in w and 'See what we build' not in w and w.count('<form') == 2 and 'id="docs"' in w
-assert 'Optional document and office service prices' not in w and w.count('$20/hr') == 1
-
-# ---------------------------------------------------------------- 3. Portfolio page
-VIDEOS = [  # in the order they came out, as on the home page's Vault (apply_home_vault_dec2.py)
-    ('The Parts You Hide', 'https://www.youtube.com/watch?v=XfF_B-_ZNxM', 'A Country and Americana song, released for Trans Awareness Week.', ''),
-    ('The Man Beneath the Moon', 'https://www.youtube.com/watch?v=l_ftyUginiA', 'Back as a new music video.', ''),
-    ('When It Isn’t Your Kitchen', 'https://www.youtube.com/watch?v=z00btt9OHWg', 'It follows a mother whose husband is admired all over town.', ''),
-    ('Too Small', 'https://www.youtube.com/watch?v=-ZtyZCxKBM8', 'Told through the eyes of a little boy in a house that does not feel safe.', ''),
-    ('Why Didn’t You Call', 'https://www.youtube.com/watch?v=drIAlxNMWTo',
-     'Released for Grief Awareness Week. For the friend who was hurting, and for everyone still carrying the question.', ''),
-    ('Freedom Belongs to Everyone', 'https://www.youtube.com/watch?v=8PYTYS6cwPA',
-     'For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.', FREEDOM_FROM),
-]
-# Dom, Dec 2 2026: "merch designs by ghostheart but then show the designs not the merch". Current designs on the Merch tab;
-# the Trans Heart art is cut from its tee picture so only the design shows.
-DESIGNS = [
-    ('The Cracked Heart', '/assets/protector/merch-cracked-heart.jpg', 'A cracked crimson heart glowing on black', 640),
-    ('Trans Heart', '/assets/portfolio/trans-heart-design.jpg', 'A cracked heart in light blue, pink and white with paint drips', 280),
-    ('Call Me, I Will Answer', '/assets/protector/merch-call-me.jpg', 'Call Me, I Will Answer in purple neon and street lettering', 640),
-    ('Freedom Belongs to Everyone', '/assets/protector/merch-freedom.jpg', 'Freedom Belongs to Everyone in red, white and blue lettering', 640),
-]
-for _n, _src, _a, _w in DESIGNS:
-    assert (ROOT / _src.lstrip('/')).is_file(), _src
-proj = read('GhostHeart_Projects.html')
-if MARK not in proj:
-    ap_a, ap_b = between(proj, '<section class="np-builds nw-wrap" aria-label="The apps">', '</section>')
-    apps = proj[ap_a:ap_b].replace('aria-label="The apps">', 'aria-labelledby="pf-apps-title">\n    <h2 class="pf-h" id="pf-apps-title">Apps</h2>', 1)
-    assert apps.count('href="/apps/axiomara/"') == 1 and apps.count('href="/apps/deal-vector/"') == 1 and 'id="axiomara"' in apps
-    vids = ''.join(
-        '\n      <li' + (f' data-from="{f}" hidden' if f else '') + f'><span class="np-state">Music video</span><h3>{t}</h3>'
-        f'<p>{why}</p><a class="np-go" href="{u}" target="_blank" rel="noopener">Watch on YouTube ↗</a></li>'
-        for t, u, why, f in VIDEOS)
-    main = MARK + '''
-  <section class="np-lead nw-wrap" aria-labelledby="np-title">
-    <div>
-      <p class="np-kicker">GhostHeart Studios / Portfolio</p>
-      <h1 id="np-title"><span>Made by</span> <span class="nw-spray">GhostHeart.</span></h1>
-    </div>
-    <div>
-      <p class="nw-say">Apps, music videos, designs and the books coming next. Everything here was made by GhostHeart Studios.</p>
-    </div>
-  </section>
-
-  ''' + RULE + '''
-
-  ''' + apps + '''
-
-  ''' + RULE + '''
-
-  <section class="pf-sec nw-wrap" aria-labelledby="pf-music-title">
-    <h2 class="pf-h" id="pf-music-title">Music videos</h2>
-    <p class="nw-say">Songs about the things we carry, each with its own video.</p>
-    <ul class="pf-list">
-      <li class="now"><span class="np-state">Happening now</span><h3>Wake the Heart</h3><p>24 weeks · Nov 9 to Apr 19. A new song for each week.</p><a class="np-go" href="/wake-the-heart/">The 24 weeks</a></li>''' + vids + '''
-      <li><span class="np-state">Albums</span><h3>The Vault</h3><p>Every album and every line, in one place.</p><a class="np-go" href="/#vault">Open the Vault</a></li>
-    </ul>
-  </section>
-
-  ''' + RULE + '''
-
-  <section class="pf-sec nw-wrap" aria-labelledby="pf-design-title">
-    <h2 class="pf-h" id="pf-design-title">Designs by GhostHeart</h2>
-    <p class="nw-say">GhostHeart Studios designed and built this website, and made every design below.</p>
-    <ul class="pf-art">''' + ''.join(f'\n      <li><img src="{src}" alt="{alt}" width="{w}" height="{w}" loading="lazy" decoding="async"><b>{name}</b></li>' for name, src, alt, w in DESIGNS) + '''
-    </ul>
-  </section>
-
-  ''' + RULE + '''
-
-  <section class="pf-sec nw-wrap" aria-labelledby="pf-next-title">
-    <h2 class="pf-h" id="pf-next-title">Coming next</h2>
-    <ul class="pf-list">
-      <li><span class="np-state">Next</span><h3>Words from the Heart, the book</h3><p>My picture quotes, and the quotes that touched my heart, gathered into one book.</p></li>
-      <li><span class="np-state">Next</span><h3>Behind the Scars, the full story</h3><p>The whole story behind GhostHeart, as a book. The first part is on the site now.</p><a class="np-go" href="/GhostHeart_Story.html">Read the story</a></li>
-    </ul>
-  </section>
-
-  <section class="np-measure nw-wrap" aria-labelledby="np-measure-title">
-    <p class="np-kicker">Want one of your own?</p>
-    <h2 id="np-measure-title"><span>Let’s build</span> <span class="nw-spray">yours.</span></h2>
-    <p class="nw-say">GhostHeart Studios builds websites and helps with documents and writing.</p>
-    <div class="np-row"><a class="nw-btn" href="/here-to-help/">Work with GhostHeart</a><a class="nw-btn ghost" href="/follow/">Stay Connected</a></div>
-  </section>
-<style>
-html body.newlook .pf-h{font-size:clamp(26px,3.2vw,36px);margin:0 0 6px}
-html body.newlook .np-builds>.pf-h{margin-bottom:-4px}
-html body.newlook .pf-sec{padding:24px 0 0}
-html body.newlook .pf-sec .nw-say{margin-top:4px}
-html body.newlook .pf-list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
-html body.newlook .pf-list li{background:var(--nh-panel);border:1px solid var(--nh-line);border-top:4px solid var(--nh-silver);padding:16px;display:grid;gap:8px;align-content:start;justify-items:start;color:#d6d6d4;font-size:15px}
-html body.newlook .pf-list li[hidden]{display:none}
-html body.newlook .pf-list li.now{border-top-color:var(--nh-red)}
-html body.newlook .pf-list li .np-state{margin-bottom:2px}
-html body.newlook .pf-list h3{font-size:22px;margin:0}
-html body.newlook .pf-list p{margin:0}
-html body.newlook .pf-art{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
-html body.newlook .pf-art li{margin:0;background:var(--nh-panel);border:1px solid var(--nh-line);padding:10px 10px 14px;display:grid;gap:10px}
-html body.newlook .pf-art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#000}
-html body.newlook .pf-art b{font:400 19px/1.1 var(--nh-title);letter-spacing:.02em;text-transform:uppercase;color:var(--nh-white)}
-</style>
-<script>(function(){var t=Date.parse("''' + FREEDOM_FROM + '''");function f(){var on=Date.now()>=t;[].forEach.call(document.querySelectorAll("[data-from=\\"''' + FREEDOM_FROM + '''\\"]"),function(e){e.hidden=!on})}f();var w=t-Date.now();if(w>0&&w<2147483647)setTimeout(f,w+1000)})();</script>
-'''
-    a = proj.index('<div class="view" data-view="projects">') + len('<div class="view" data-view="projects">')
-    b = proj.index('</div>\n</main>')
-    proj = proj[:a] + '\n' + main + proj[b:]
-    title = 'Portfolio: Apps, Music Videos &amp; Websites | GhostHeart Studios'
-    desc = ('The GhostHeart Studios portfolio: the Axiomara and Deal Vector apps on Google Play, '
-            'music videos, designs and the books coming next.')
-    proj = re.sub(r'<title>[^<]*</title>', '<title>' + title + '</title>', proj, count=1)
-    proj = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"', lambda m: m[1] + title + '"', proj)
-    proj = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"',
-                  lambda m: m[1] + desc + '"', proj)
-    write('GhostHeart_Projects.html', proj)
-p = read('GhostHeart_Projects.html')
-assert p.count('<h1') == 1 and p.count('href="/apps/axiomara/"') == 1 and p.count('href="/apps/deal-vector/"') == 1
-assert 'com.ghostheart5.chronospark' in p and 'com.ghostheart.flipmath' in p and 'Under construction' not in p
-assert p.count('class="np-state">Music video<') == 6 and p.count('<ul class="pf-art">') == 1 and 'fourthwall' not in p.split('<ul class="pf-art">')[1].split('</section>')[0] and p.count(f'data-from="{FREEDOM_FROM}" hidden') == 1
+p = render_view(
+    read('GhostHeart_Projects.html'), 'projects', read('.github/new-home/portfolio.part'),
+    '/assets/new-look/portfolio.css', 'Portfolio | GhostHeart Studios',
+    'Explore work made by GhostHeart Studios, from Axiomara and Deal Vector on Android '
+    'to music videos, original artwork and the studio website.',
+)
+write('GhostHeart_Projects.html', p)
 
 # ---------------------------------------------------------------- 4. App pages in the site's look, with its menu
 site_header = p[p.index('<header class="top">'):p.index('</header>', p.index('<header class="top">')) + len('</header>')]
@@ -378,5 +219,4 @@ for rel in ('apps/axiomara/index.html', 'apps/deal-vector/index.html'):
     assert t.index('/assets/new-look/pages.css') < t.index('id="gh-size-caps"'), rel
 assert read('apps/deal-vector/index.html').count('com.ghostheart.flipmath') == 2
 assert read('apps/axiomara/index.html').count('com.ghostheart5.chronospark') >= 2
-print(f'Portfolio and Work (Dom, Dec 2 2026): {renamed} Projects links now say Portfolio; Work with GhostHeart is hiring only; '
-      'the portfolio shows apps, music videos, designs (art only) and books next; both app pages wear the site look and menu.')
+print(f'Portfolio menu links updated: {renamed}. Work, Portfolio and both app pages built.')

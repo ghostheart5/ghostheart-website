@@ -1,0 +1,86 @@
+<div class="folio">
+  <div class="folio-inner">
+    <header class="folio-mast">
+      <div class="folio-intro">
+        <p class="folio-label">GhostHeart Studios / Portfolio</p>
+        <h1 id="np-title">Selected <em>works.</em></h1>
+        <p>From a story told in purple rain to tools built for a phone. This collection follows the studio’s own work in film, Android apps and design.</p>
+        <nav class="folio-index" aria-label="Browse the portfolio">
+          <a href="#pf-apps-title">Apps</a><a href="#pf-design-title">Web &amp; design</a><a href="#pf-music-title">Films</a>
+        </nav>
+      </div>
+      <figure class="folio-feature">
+        <img src="/assets/portfolio/why-didnt-you-call-1120.webp" srcset="/assets/portfolio/why-didnt-you-call-640.webp 640w, /assets/portfolio/why-didnt-you-call-1120.webp 1120w" sizes="(max-width: 740px) 94vw, (max-width: 1140px) 56vw, 632px" width="1120" height="630" fetchpriority="high" alt="A man bows his head over clasped hands in the rain. Behind him, a woman in a purple hood looks down.">
+        <figcaption>
+          <div><p class="folio-label">Featured music video</p><h2>Why Didn’t You Call</h2><p>A friend is gone. The question keeps ringing. The studio’s Grief Awareness Week film follows the person left holding the phone.</p></div>
+          <a class="folio-watch" href="https://www.youtube.com/watch?v=drIAlxNMWTo" aria-label="Watch Why Didn’t You Call on YouTube"><span aria-hidden="true">▶</span> Watch the film</a>
+        </figcaption>
+      </figure>
+    </header>
+
+    <section class="folio-spread" aria-labelledby="pf-apps-title">
+      <div class="folio-section-head"><h2 id="pf-apps-title">Android <em>apps.</em></h2><p>Two studio-built tools on Google Play</p></div>
+      <div class="folio-apps">
+        <article id="axiomara" class="folio-app folio-axiomara">
+          <figure><img src="/assets/portfolio/axiomara-task-detail.webp" alt="Axiomara task editor with a fictional five-minute bookkeeping task." width="760" height="369" loading="lazy" decoding="async"><figcaption>Task editor · October 2026 screen</figcaption></figure>
+          <div class="folio-app-copy"><h3>Axiomara</h3><p>A planner for days when everything feels urgent. A task can carry its goal, time estimate and priority, so there’s a concrete next step to review.</p>
+            <div class="folio-links"><a href="/apps/axiomara/">Explore Axiomara</a><a href="https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark">Axiomara on Google Play <span aria-hidden="true">↗</span></a></div></div>
+        </article>
+        <article id="deal-vector" class="folio-app folio-deal">
+          <figure><img src="/assets/portfolio/deal-vector-profit-detail.webp" alt="Deal Vector shows an estimated $18.20 profit and $6.80 in selling fees in a sample calculation." width="760" height="449" loading="lazy" decoding="async"><figcaption>Profit estimate · Version 10 screen</figcaption></figure>
+          <div class="folio-app-copy"><h3>Deal Vector</h3><p>Start with a thrift-store find and a possible resale price. This offline USD calculator shows what’s left after the purchase, shipping and the fees you enter.</p>
+            <div class="folio-links"><a href="/apps/deal-vector/">Explore Deal Vector</a><a href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">Deal Vector on Google Play <span aria-hidden="true">↗</span></a></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="folio-spread" aria-labelledby="pf-design-title">
+      <div class="folio-section-head"><h2 id="pf-design-title">Web <em>&amp; design.</em></h2><p>Site design and original artwork</p></div>
+      <article class="folio-web">
+        <div class="folio-web-copy"><p class="folio-label">Studio website / myghostheart.com</p><h3>Wear the Heart</h3>
+          <p>On the studio’s merch page, the artwork comes first. Visitors can see the cracked heart, read the words behind each design and follow it to the matching item in the shop.</p>
+          <a class="folio-text-link" href="/#merch">Explore the site design <span aria-hidden="true">→</span></a>
+        </div>
+        <figure><img src="/assets/portfolio/studio-merch-page.webp" alt="The studio’s Wear the Heart page with four designs beneath the red and silver navigation." width="959" height="628" loading="lazy" decoding="async"><figcaption>GhostHeart Studios website · Desktop view</figcaption></figure>
+      </article>
+      <div class="folio-art-heading"><h3>The artwork</h3><p>Four designs from the studio collection.</p></div>
+      <div class="folio-art">
+        <figure><img src="/assets/protector/merch-cracked-heart.jpg" alt="A fractured heart glows scarlet against black." width="640" height="640" loading="lazy" decoding="async"><figcaption>The Cracked Heart</figcaption></figure>
+        <figure><img src="/assets/portfolio/trans-heart-design.jpg" alt="A broken heart painted in pink, white and blue with dripping edges." width="280" height="280" loading="lazy" decoding="async"><figcaption>Trans Heart</figcaption></figure>
+        <figure><img src="/assets/protector/merch-call-me.jpg" alt="Three lettering treatments of Call Me, I Will Answer in purple." width="640" height="640" loading="lazy" decoding="async"><figcaption>Call Me, I Will Answer</figcaption></figure>
+        <figure><img src="/assets/protector/merch-freedom.jpg" alt="Red, white and blue Freedom Belongs to Everyone lettering." width="640" height="640" loading="lazy" decoding="async"><figcaption>Freedom Belongs to Everyone</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="folio-spread" aria-labelledby="pf-music-title">
+      <div class="folio-section-head"><h2 id="pf-music-title">Music <em>videos.</em></h2><a class="folio-text-link" href="/wake-the-heart/">Wake the Heart campaign <span aria-hidden="true">→</span></a></div>
+      <div class="folio-films">
+        <article class="folio-sleeve"><img src="/assets/portfolio/kitchen-cover-480.webp" width="480" height="480" alt="Single cover showing two figures in the window of a stone house on a rainy night." loading="lazy" decoding="async">
+          <div><h3>When It Isn’t Your Kitchen</h3><p>A mother lives behind closed doors with a husband the whole town admires. He controls the money, the car keys and the front door.</p><a class="folio-text-link" href="https://www.youtube.com/watch?v=z00btt9OHWg">Watch Kitchen on YouTube <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <div class="folio-film-list">
+          <a href="https://www.youtube.com/watch?v=XfF_B-_ZNxM"><span>The Parts You Hide<small>A Country and Americana release for Trans Awareness Week.</small></span><span aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/watch?v=l_ftyUginiA"><span>The Man Beneath the Moon<small>A returning GhostHeart song in a new video.</small></span><span aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/watch?v=-ZtyZCxKBM8"><span>Too Small<small>A home that feels unsafe, seen through a little boy’s eyes.</small></span><span aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/watch?v=8PYTYS6cwPA" data-from="2026-12-06T16:00:00Z" hidden><span>Freedom Belongs to Everyone<small>A song about shared rights for Human Rights Day week.</small></span><span aria-hidden="true">↗</span></a>
+          <a class="folio-vault" href="/#vault">Listen in the Vault <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="folio-notes" id="np-measure-title" aria-labelledby="pf-next-title">
+      <h2 id="pf-next-title">Coming next</h2>
+      <div><p><strong>Shadow Fire</strong>, the studio’s writing and guided reflection app, is in development. Two books are planned. <cite>Words from the Heart</cite> gathers picture quotes, and <cite>Behind the Scars</cite> tells the story behind GhostHeart.</p><a class="folio-text-link" href="/GhostHeart_Story.html">Read the opening of Behind the Scars <span aria-hidden="true">→</span></a></div>
+    </aside>
+  </div>
+</div>
+<script>
+(() => {
+  const film = document.querySelector('.folio [data-from]');
+  const release = Date.parse(film.dataset.from);
+  const reveal = () => { film.hidden = Date.now() < release; };
+  reveal();
+  const remaining = release - Date.now();
+  if (remaining > 0 && remaining < 2147483647) setTimeout(reveal, remaining + 1000);
+})();
+</script>
