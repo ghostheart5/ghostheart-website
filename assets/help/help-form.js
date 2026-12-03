@@ -25,7 +25,7 @@
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     errorBox.hidden = true;
-    if (!value('service')) return fail('Please choose a job.');
+    if (!value('service')) return fail('Please choose a starting point.');
     if (!value('details')) return fail('Please tell me what you need done.');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value('email'))) return fail('Please add an email address so I can reach you.');
     // The Wake the Heart page also asks for an optional name and date; they ride along in the request text.
@@ -37,7 +37,10 @@
     var details = (extra.length ? extra.join('\n') + '\n\n' : '') + value('details');
     var service = value('service');
     var websiteLead = service === 'web_design' || service === 'web_care';
-    var legacyService = service === 'web_design' ? 'word' : service === 'web_care' ? 'data_entry' : service;
+    // Dom, Dec 3 2026: the choices are the four service groups. The order database keeps its older
+    // service names, so each choice is saved under one it accepts; the choice itself is in the request text.
+    var savedAs = { web_design: 'word', web_care: 'data_entry', app_design: 'word', work_system: 'word', video_creative: 'word', other: 'word' };
+    var legacyService = savedAs[service] || service;
     var payload = { kind: 'office', email: value('email'), website: value('website'), service: legacyService, details: details };
     // Where the visitor came from (order-form.js notes it on arrival). Saved with the request; no name or email in it.
     if (typeof window.ghostheartOrderSource === 'function') payload.source = window.ghostheartOrderSource();
@@ -52,9 +55,9 @@
       return response.json();
     }).then(function (orderId) {
       if (typeof orderId !== 'string' || !/^[0-9a-f-]{36}$/.test(orderId)) throw new Error('bad id');
-      if (typeof window.ghostheartOrderTrack === 'function') window.ghostheartOrderTrack('generate_lead', { lead_type: websiteLead ? 'website_help' : 'office_help' });
+      if (typeof window.ghostheartOrderTrack === 'function') window.ghostheartOrderTrack('generate_lead', { lead_type: websiteLead ? 'website_help' : savedAs[service] ? 'project_help' : 'office_help' });
       form.reset();
-      setStatus('Got it. Thank you.', 'I’ll email you the total for your job. You only pay once you agree to it.', true);
+      setStatus('Got it. Thank you.', 'I’ll email you about scope, cost and timing. Nothing is agreed until you say yes.', true);
       statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }).catch(function () {
       fail('That didn’t go through. Your request was not confirmed. Try again or use the email link above.');

@@ -4,12 +4,12 @@
 <meta charset="utf-8"/><meta name="referrer" content="strict-origin-when-cross-origin"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://tracker.metricool.com https://www.youtube.com https://s.ytimg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://pgqaqqliefpofsktjhjq.supabase.co https://tracker.metricool.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Portfolio | GhostHeart Studios</title>
-<meta name="description" content="Explore work made by GhostHeart Studios, from Axiomara and Deal Vector on Android to music videos, original artwork and books in development."/>
+<meta name="description" content="The websites, systems, apps, videos and music I’ve designed, built, written and directed, with my role in each project."/>
 <link rel="canonical" href="https://www.myghostheart.com/GhostHeart_Projects.html">
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="GhostHeart"/>
 <meta property="og:title" content="Portfolio | GhostHeart Studios"/>
-<meta property="og:description" content="Explore work made by GhostHeart Studios, from Axiomara and Deal Vector on Android to music videos, original artwork and books in development."/>
+<meta property="og:description" content="The websites, systems, apps, videos and music I’ve designed, built, written and directed, with my role in each project."/>
 <meta property="og:url" content="https://www.myghostheart.com/GhostHeart_Projects.html"/>
 <meta property="og:image" content="https://www.myghostheart.com/assets/story/ghostheart-share-1200x630.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -21,9 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sedgwick+Ave+Display&amp;family=Bebas+Neue&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/wake-v3/site.css"><link rel="stylesheet" href="/assets/new-look/pages.css">
-<link rel="stylesheet" href="/assets/new-look/portfolio.css">
-<link rel="stylesheet" href="/assets/new-look/studio-viewer.css">
-<script defer src="/assets/new-look/studio-viewer.js"></script>
+<link rel="stylesheet" href="/assets/new-look/studio-make.css">
 <link rel="stylesheet" href="/assets/shared/size-caps.css" id="gh-size-caps"><script defer id="ghostheart-ga-loader" src="/assets/shared/ghostheart-ga.js" data-ga-id="G-7TK5DKFS5F"></script><script defer id="gh-commercial-analytics" src="/assets/shared/ghostheart-commercial.js"></script></head>
 <body class="newlook" data-page="projects">
 <!-- NEW LOOK (Dom, Nov 22, 2026) -->
@@ -44,172 +42,210 @@
 </header>
 <main id="main">
 <div class="view" data-view="projects">
-<div class="folio">
-  <div class="folio-inner">
-    <header class="folio-mast">
-      <div class="folio-intro">
-        <h1 id="np-title">Studio <em>portfolio.</em></h1>
-        <p>I build Android apps, create the artwork behind GhostHeart, and write the stories that connect them.</p>
+<script>document.documentElement.classList.add('gm-js');</script>
+<div id="gm" class="gm-folio">
+  <section class="gm-intro gm-wrap" aria-labelledby="np-title">
+    <div>
+      <p class="gm-eyebrow"><span class="gm-redline"></span>The GhostHeart portfolio</p>
+      <h1 id="np-title">The work. <span class="gm-red">The heart.</span></h1>
+    </div>
+    <div class="gm-intro-copy">
+      <p class="gm-large">A website. A worksite.<br>Apps. Playbooks. Videos. Songs.</p>
+      <p>A collection of the websites, systems, apps, videos and music I’ve designed, built, written and directed. Each project explains my role and how the work came together.</p>
+      <a class="gm-link" href="/here-to-help/">What we can build together</a>
+    </div>
+  </section>
+
+  <section class="gm-collection gm-wrap" aria-labelledby="pf-apps-title">
+    <h2 class="gm-sr" id="pf-apps-title">Portfolio projects</h2>
+    <div class="gm-filter-row" hidden>
+      <div class="gm-filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All work</button><button type="button" data-filter="web" aria-pressed="false">Websites</button><button type="button" data-filter="apps" aria-pressed="false">Apps</button><button type="button" data-filter="systems" aria-pressed="false">Systems</button><button type="button" data-filter="media" aria-pressed="false">Video &amp; music</button><button type="button" data-filter="brand" aria-pressed="false">Identity</button></div>
+      <span id="gm-count" role="status">8 projects</span>
+    </div>
+    <div class="gm-grid" id="gm-grid">
+      <a class="gm-card" href="#website" data-project="website" data-category="web">
+        <span class="gm-visual gm-media-photo"><img src="/assets/wake-v3/img/heart-engine.webp" width="2172" height="724" alt="Wake the Heart artwork from the GhostHeart website." decoding="async"><span class="gm-label">Website artwork</span></span>
+        <span class="gm-card-meta"><span><span class="gm-eyebrow">Website / Design &amp; development</span><strong>myghostheart.com</strong></span><span class="gm-plus-sign" aria-hidden="true">+</span></span>
+        <span class="gm-card-say">The public home I designed and built for GhostHeart.</span>
+      </a>
+      <a class="gm-card" href="#axiomara" data-project="axiomara" data-category="apps">
+        <span class="gm-visual gm-visual-app"><span class="gm-app-title"><img src="/apps/axiomara/assets/app-icon.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><b>Axiomara</b><span>Plans. Tasks.<br>One place to begin.</span></span><img class="gm-app-screen" src="/apps/axiomara/assets/play-today.webp" width="720" height="1280" alt="Axiomara’s Today screen." loading="lazy" decoding="async"><span class="gm-label">App screen</span></span>
+        <span class="gm-card-meta"><span><span class="gm-eyebrow">App / Product design</span><strong>Axiomara</strong></span><span class="gm-plus-sign" aria-hidden="true">+</span></span>
+        <span class="gm-card-say">An Android daily planner I designed and built.</span>
+      </a>
+      <a class="gm-card" href="#deal-vector" data-project="deal-vector" data-category="apps">
+        <span class="gm-visual gm-visual-app gm-visual-deal"><span class="gm-app-title"><img src="/assets/portfolio/deal-vector-icon.png" width="48" height="48" alt="" loading="lazy" decoding="async"><b>Deal<br>Vector</b><span>Know the numbers.<br>See the decision.</span></span><img class="gm-app-screen" src="/apps/deal-vector/assets/play-estimated-profit.webp" width="720" height="1280" alt="Deal Vector’s profit screen showing a sample calculation." loading="lazy" decoding="async"><span class="gm-label">App screen / Sample calculation</span></span>
+        <span class="gm-card-meta"><span><span class="gm-eyebrow">App / Product design</span><strong>Deal Vector</strong></span><span class="gm-plus-sign" aria-hidden="true">+</span></span>
+        <span class="gm-card-say">A focused app I designed and built to help people understand a deal.</span>
+      </a>
+      <a class="gm-card" href="#worksite" data-project="worksite" data-category="systems">
+        <span class="gm-visual gm-cover-system"><span class="gm-cover-label">GhostHeart / Worksite</span><span class="gm-cover-word">The system<br>behind<br>the studio.</span><span class="gm-cover-foot">Tools + Knowledge + Workflows</span><span class="gm-label">Private project / Overview</span></span>
+        <span class="gm-card-meta"><span><span class="gm-eyebrow">Workspace / Connected tools</span><strong>The GhostHeart worksite</strong></span><span class="gm-plus-sign" aria-hidden="true">+</span></span>
+        <span class="gm-card-say">The business workspace I designed around my own way of working.</span>
+      </a>
+      <a class="gm-card" href="#playbooks" data-project="playbooks" data-category="systems">
+        <span class="gm-visual gm-cover-playbook"><span class="gm-cover-word">Playbooks<br>built for<br>the work.</span><span class="gm-cover-side">GhostHeart / Working knowledge</span><span class="gm-label">Private project / Overview</span></span>
+        <span class="gm-card-meta"><span><span class="gm-eyebrow">Documentation / Workflow design</span><strong>The GhostHeart playbooks</strong></span><span class="gm-plus-sign" aria-hidden="true">+</span></span>
+        <span class="gm-card-say">Instructions and repeatable processes I designed for the work I do.</span>
+      </a>
+      <a class="gm-card" href="#video" data-project="video" data-category="media">
+        <span class="gm-visual gm-visual-video"><img src="/assets/portfolio/deal-vector-walkthrough-thumbnail.jpg" width="1280" height="720" alt="Thumbnail of an early Deal Vector walkthrough video." loading="lazy" decoding="async"><span class="gm-label">Early walkthrough / Video thumbnail</span></span>
+        <span class="gm-card-meta"><span><span class="gm-eyebrow">Video / Creative direction</span><strong>Video &amp; visual storytelling</strong></span><span class="gm-plus-sign" aria-hidden="true">+</span></span>
+        <span class="gm-card-say">Product walkthroughs and music videos from my video work.</span>
+      </a>
+      <a class="gm-card" href="#music" data-project="music" data-category="media">
+        <span class="gm-visual gm-visual-music"><img src="/assets/protector/wdyc-cover.jpg" width="640" height="640" alt="Why Didn’t You Call song cover." loading="lazy" decoding="async"><span class="gm-label">Original lyrics / Music developed with Suno</span></span>
+        <span class="gm-card-meta"><span><span class="gm-eyebrow">Original lyrics / Music creation</span><strong>Original lyrics &amp; songs</strong></span><span class="gm-plus-sign" aria-hidden="true">+</span></span>
+        <span class="gm-card-say">My words and creative direction, with songs developed using Suno.</span>
+      </a>
+      <a class="gm-card" href="#identity" data-project="identity" data-category="brand">
+        <span class="gm-visual gm-visual-brand"><img src="/assets/protector/merch-cracked-heart.jpg" width="640" height="640" alt="The crimson GhostHeart cracked-heart design." loading="lazy" decoding="async"><span class="gm-label">GhostHeart artwork</span></span>
+        <span class="gm-card-meta"><span><span class="gm-eyebrow">Identity / Creative direction</span><strong>The GhostHeart identity</strong></span><span class="gm-plus-sign" aria-hidden="true">+</span></span>
+        <span class="gm-card-say">The visual world that connects the projects under one name.</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="gm-cases gm-wrap" id="cases">
+    <article class="gm-case" id="website" data-case>
+      <header class="gm-case-intro"><p class="gm-eyebrow">Built · GhostHeart’s own website</p><h2 id="website-title" tabindex="-1">myghostheart.com</h2><p class="gm-large">One place for GhostHeart’s identity, creative work and products.</p></header>
+      <figure class="gm-case-media gm-media-photo"><img src="/assets/wake-v3/img/heart-engine.webp" width="2172" height="724" alt="Wake the Heart campaign artwork in crimson and steel." loading="lazy" decoding="async"><figcaption>Wake the Heart artwork from myghostheart.com.</figcaption></figure>
+      <div class="gm-case-body">
+        <div><h3>The purpose</h3><p>Bring the different parts of GhostHeart into a recognizable public experience and help people find the work that matters to them.</p></div>
+        <div><h3>My contribution</h3><p>Website concept, page design, brand direction, content decisions and the build.</p></div>
+        <div><h3>What I built</h3><ul><li>The website’s visual direction and page experience.</li><li>A connected home for apps, music and the wider GhostHeart world.</li><li>A structure that can grow alongside the work.</li></ul></div>
+        <div><h3>The design thinking</h3><p>The design brings together the GhostHeart identity, original project content and the practical needs of the business.</p></div>
+        <div class="gm-case-actions gm-row"><a class="gm-btn" href="/">Visit the home page</a><a class="gm-btn gm-btn-ghost" href="/here-to-help/?brief=0#ask">Build something like this</a></div>
       </div>
-      <figure class="folio-mural">
-        <a href="/assets/versions/core/core-versions-seven-voices-graffiti-banner-web-v1.jpg" aria-label="Open the full Seven Voices mural">
-          <img src="/assets/versions/core/core-versions-seven-voices-graffiti-banner-web-v1.jpg" width="1913" height="637" fetchpriority="high" decoding="async" alt="Seven silhouetted figures joined by a crimson line through a heart.">
-        </a>
-        <figcaption><strong>Seven Voices</strong><span>GhostHeart character artwork</span></figcaption>
+    </article>
+
+    <article class="gm-case" id="axiomara" data-case>
+      <header class="gm-case-intro"><p class="gm-eyebrow">Built · On Google Play</p><h2 id="axiomara-title" tabindex="-1">Axiomara</h2><p class="gm-large">Axiomara brings my product design and app development work into a usable experience.</p></header>
+      <figure class="gm-case-media gm-media-screens"><img src="/apps/axiomara/assets/play-today.webp" width="720" height="1280" alt="Axiomara’s Today screen." loading="lazy" decoding="async"><img src="/apps/axiomara/assets/play-schedule.webp" width="720" height="1280" alt="Axiomara’s Schedule screen with a task on the calendar." loading="lazy" decoding="async"><figcaption>Axiomara’s Today and Schedule screens.</figcaption></figure>
+      <div class="gm-case-body">
+        <div><h3>The purpose</h3><p>When a plan falls apart, choose a task that fits the time and energy you have left. Axiomara lets you see what moving it would change before you commit.</p></div>
+        <div><h3>My contribution</h3><p>Product concept, feature decisions, screen design and the app build.</p></div>
+        <div><h3>What I built</h3><ul><li>The app’s product direction and user experience.</li><li>Screen flows and the application behind them.</li><li>A product page for people discovering the app.</li></ul></div>
+        <div><h3>The design thinking</h3><p>The Today and Schedule screens show the interface decisions, information structure and visual design.</p></div>
+        <div class="gm-case-actions gm-row"><a class="gm-btn" href="/apps/axiomara/">Inside Axiomara</a><a class="gm-btn gm-btn-ghost" href="https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark" aria-label="Get Axiomara on Google Play">Google Play</a><a class="gm-btn gm-btn-ghost" href="/here-to-help/?brief=1#ask">Build something like this</a></div>
+      </div>
+    </article>
+
+    <article class="gm-case" id="deal-vector" data-case>
+      <header class="gm-case-intro"><p class="gm-eyebrow">Built · On Google Play</p><h2 id="deal-vector-title" tabindex="-1">Deal Vector</h2><p class="gm-large">A calculator that brings the costs and estimated profit of a deal together.</p></header>
+      <figure class="gm-case-media gm-media-screens"><img src="/apps/deal-vector/assets/play-estimated-profit.webp" width="720" height="1280" alt="Deal Vector’s profit calculation shows $41.45 after costs and fees." loading="lazy" decoding="async"><figcaption>Deal Vector’s profit screen. The $41.45 shown is a sample calculation.</figcaption></figure>
+      <div class="gm-case-body">
+        <div><h3>The purpose</h3><p>Make it easier to work through a purchase price, expected sale price, fees and optional costs before making a decision.</p></div>
+        <div><h3>My contribution</h3><p>App concept, calculator experience, screen design and development.</p></div>
+        <div><h3>What I built</h3><ul><li>A focused product built around the deal calculation.</li><li>The app’s visual language and calculator interface.</li><li>The explanation and presentation of the result.</li></ul></div>
+        <div><h3>The design thinking</h3><p>The product screen connects the inputs to an estimated result and explains which costs are being considered.</p></div>
+        <div class="gm-case-actions gm-row"><a class="gm-btn" href="/apps/deal-vector/">Inside Deal Vector</a><a class="gm-btn gm-btn-ghost" href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath" aria-label="Get Deal Vector on Google Play">Google Play</a><a class="gm-btn gm-btn-ghost" href="/here-to-help/?brief=1#ask">Build something like this</a></div>
+      </div>
+    </article>
+
+    <article class="gm-case" id="worksite" data-case>
+      <header class="gm-case-intro"><p class="gm-eyebrow">Built · Private business workspace</p><h2 id="worksite-title" tabindex="-1">The GhostHeart worksite</h2><p class="gm-large">A connected workspace for the tools, knowledge and workflows behind GhostHeart.</p></header>
+      <figure class="gm-case-media gm-case-cover"><span class="gm-cover-system"><span class="gm-cover-label">GhostHeart / Worksite</span><span class="gm-cover-word">The system<br>behind<br>the studio.</span><span class="gm-cover-foot">Tools + Knowledge + Workflows</span></span><figcaption>Title cover. The working system is private.</figcaption></figure>
+      <div class="gm-case-body">
+        <div><h3>The purpose</h3><p>Give the business a place to manage its work and connect the Microsoft apps, connectors and instructions it relies on.</p></div>
+        <div><h3>My contribution</h3><p>Workspace design, tool selection, integration decisions, information organization and workflow planning.</p></div>
+        <div><h3>What I built</h3><ul><li>The worksite’s structure and organization.</li><li>The use of Microsoft apps and connectors within that system.</li><li>A home for operating knowledge and repeatable work.</li></ul></div>
+        <div><h3>The design thinking</h3><p>What matters here is how the system is organized and how its connected parts support the work.</p></div>
+        <div class="gm-case-actions gm-row"><a class="gm-btn" href="/here-to-help/?brief=2#ask">Build something like this</a></div>
+      </div>
+    </article>
+
+    <article class="gm-case" id="playbooks" data-case>
+      <header class="gm-case-intro"><p class="gm-eyebrow">In use · Private working documents</p><h2 id="playbooks-title" tabindex="-1">The GhostHeart playbooks</h2><p class="gm-large">The playbooks turn decisions, knowledge and working methods into something that can be followed.</p></header>
+      <figure class="gm-case-media gm-case-cover"><span class="gm-cover-playbook"><span class="gm-cover-word">Playbooks<br>built for<br>the work.</span><span class="gm-cover-side">GhostHeart / Working knowledge</span></span><figcaption>Title cover. The playbooks themselves are private.</figcaption></figure>
+      <div class="gm-case-body">
+        <div><h3>The purpose</h3><p>Make recurring work clearer by documenting the steps, expectations and information needed to carry it out.</p></div>
+        <div><h3>My contribution</h3><p>Playbook structure, writing, process design and ongoing refinement.</p></div>
+        <div><h3>What I built</h3><ul><li>Playbooks used in the GhostHeart business.</li><li>Written guidance around the work and how it should happen.</li><li>A foundation for consistent instructions and handoffs.</li></ul></div>
+        <div><h3>The design thinking</h3><p>The playbooks are private working documents, so this page shows a title cover in place of the pages themselves.</p></div>
+        <div class="gm-case-actions gm-row"><a class="gm-btn" href="/here-to-help/?brief=2#ask">Build something like this</a></div>
+      </div>
+    </article>
+
+    <article class="gm-case" id="video" data-case>
+      <header class="gm-case-intro"><p class="gm-eyebrow">Created · Walkthroughs and music videos</p><h2 id="video-title" tabindex="-1">Video &amp; visual storytelling</h2><p class="gm-large">A real product walkthrough from an earlier stage of Deal Vector, and the music videos behind the songs.</p></header>
+      <figure class="gm-case-media gm-media-photo"><img src="/assets/portfolio/deal-vector-walkthrough-thumbnail.jpg" width="1280" height="720" alt="Thumbnail of the earlier Deal Vector walkthrough, labeled as in development." loading="lazy" decoding="async"><figcaption>Thumbnail from the earlier Deal Vector walkthrough. Its “In development” label belongs to that earlier version.</figcaption></figure>
+      <div class="gm-case-body">
+        <div><h3>The purpose</h3><p>Translate a project into something people can watch and understand, from a product walkthrough to a visual story.</p></div>
+        <div><h3>My contribution</h3><p>Video concepts, visual design, scene direction and production decisions.</p></div>
+        <div><h3>What I built</h3><ul><li>Videos developed around GhostHeart’s projects.</li><li>Visual concepts and production choices shaped around the message.</li><li>App walkthroughs that introduce the product experience.</li></ul></div>
+        <div><h3>The design thinking</h3><p>The early walkthrough shows the video work at that stage of the app. Its development label and example calculation belong to that earlier version.</p></div>
+        <section class="gm-case-wide" aria-labelledby="pf-music-title">
+          <h3 id="pf-music-title">Music videos on YouTube</h3>
+          <div class="gm-film-list">
+            <a href="https://www.youtube.com/watch?v=drIAlxNMWTo">Why Didn’t You Call</a>
+            <a href="https://www.youtube.com/watch?v=z00btt9OHWg">When It Isn’t Your Kitchen</a>
+            <a href="https://www.youtube.com/watch?v=XfF_B-_ZNxM">The Parts You Hide</a>
+            <a href="https://www.youtube.com/watch?v=l_ftyUginiA">The Man Beneath the Moon</a>
+            <a href="https://www.youtube.com/watch?v=-ZtyZCxKBM8">Too Small</a>
+            <a href="https://www.youtube.com/watch?v=8PYTYS6cwPA" data-from="2026-12-06T16:00:00Z" hidden>Freedom Belongs to Everyone</a>
+          </div>
+        </section>
+        <div class="gm-case-actions gm-row"><a class="gm-btn" href="https://www.youtube.com/watch?v=nPHu7humCKg">Watch the early walkthrough</a><a class="gm-btn gm-btn-ghost" href="/here-to-help/?brief=3#ask">Build something like this</a></div>
+      </div>
+    </article>
+
+    <article class="gm-case" id="music" data-case>
+      <header class="gm-case-intro"><p class="gm-eyebrow">Written &amp; produced · GhostHeart music</p><h2 id="music-title" tabindex="-1">Original lyrics &amp; songs</h2><p class="gm-large">Original lyric writing is part of the story behind GhostHeart.</p></header>
+      <figure class="gm-case-media gm-media-cover"><img src="/assets/protector/wdyc-cover.jpg" width="640" height="640" alt="Why Didn’t You Call song cover." loading="lazy" decoding="async"><figcaption>Why Didn’t You Call cover artwork.</figcaption></figure>
+      <div class="gm-case-body">
+        <div><h3>The purpose</h3><p>Turn personal ideas and stories into songs with a clear voice and emotional direction.</p></div>
+        <div><h3>My contribution</h3><p>Original lyrics, song concepts, creative direction and developing the songs with Suno.</p></div>
+        <div><h3>What I built</h3><ul><li>Original lyrics written by GhostHeart.</li><li>Song concepts and creative decisions.</li><li>Music developed using Suno as part of the production process.</li></ul></div>
+        <div><h3>The design thinking</h3><p>Why Didn’t You Call is one example from the body of work. Its artwork and music video make the project tangible.</p></div>
+        <div class="gm-case-actions gm-row"><a class="gm-btn" href="/#vault">Listen in the Vault</a><button class="gm-btn gm-btn-ghost" type="button" data-close>Back to the portfolio</button></div>
+      </div>
+    </article>
+
+    <article class="gm-case" id="identity" data-case>
+      <header class="gm-case-intro"><p class="gm-eyebrow">Established · GhostHeart’s own identity</p><h2 id="identity-title" tabindex="-1">The GhostHeart identity</h2><p class="gm-large">The colors, symbols and creative direction that make the work feel like GhostHeart.</p></header>
+      <figure class="gm-case-media gm-media-art">
+        <span class="gm-art-row">
+          <img src="/assets/protector/merch-cracked-heart.jpg" width="640" height="640" alt="Scarlet light breaks through a fractured heart." loading="lazy" decoding="async">
+          <img src="/assets/portfolio/trans-heart-design.jpg" width="280" height="280" alt="A split heart painted in pink, white and blue with dripping edges." loading="lazy" decoding="async">
+          <img src="/assets/protector/merch-call-me.jpg" width="640" height="640" alt="Three lettering treatments of Call Me, I Will Answer in violet." loading="lazy" decoding="async">
+          <img src="/assets/protector/merch-freedom.jpg" width="640" height="640" alt="Red, white and blue lettering for Freedom Belongs to Everyone." loading="lazy" decoding="async">
+        </span>
+        <figcaption>GhostHeart artwork: The Cracked Heart, Trans Heart, Call Me, I Will Answer and Freedom Belongs to Everyone.</figcaption>
       </figure>
-    </header>
-
-    <nav class="folio-index" aria-label="Browse the portfolio">
-      <a href="#pf-apps-title">Apps</a><a href="#pf-design-title">Artwork</a><a href="#pf-next-title">Books</a><a href="#pf-projects-title">Studio projects</a><a href="#pf-music-title">Music videos</a>
-    </nav>
-
-    <section class="folio-spread folio-products" aria-labelledby="pf-apps-title">
-      <div class="folio-app-rail">
-        <h2 id="pf-apps-title">Apps</h2>
-        <nav class="folio-app-menu" aria-label="Choose an app">
-          <a id="tab-axiomara" href="#axiomara"><img src="/apps/axiomara/assets/app-icon.webp" width="42" height="42" alt=""><span>Axiomara<small>Google Play</small></span></a>
-          <a id="tab-deal-vector" href="#deal-vector"><img src="/assets/portfolio/deal-vector-icon.png" width="42" height="42" alt=""><span>Deal Vector<small>Google Play</small></span></a>
-          <a id="tab-shadow-fire" href="#shadow-fire"><img src="/assets/portfolio/shadowfire-mark.svg" width="42" height="42" alt=""><span>ShadowFire<small>In development</small></span></a>
-        </nav>
+      <div class="gm-case-body">
+        <div><h3>The purpose</h3><p>Create a recognizable visual language that can carry across a website, a product, a video or a song.</p></div>
+        <div><h3>My contribution</h3><p>Brand direction, visual decisions and shaping a connected identity across the work.</p></div>
+        <div><h3>What I built</h3><ul><li>A GhostHeart visual direction centered on black, crimson and silver.</li><li>A recurring cracked-heart symbol.</li><li>A shared identity carried through the projects.</li></ul></div>
+        <div><h3>The design thinking</h3><p>The cracked heart is the recurring symbol. Other designs take their own colors when the piece calls for it.</p></div>
+        <div class="gm-case-actions gm-row"><a class="gm-btn" href="/here-to-help/?brief=0#ask">Build something like this</a></div>
       </div>
-      <div class="folio-apps">
-        <article class="folio-app" id="axiomara">
-          <div class="folio-app-copy">
-            <p class="folio-kicker">Android daily planner</p>
-            <h3>Axiomara</h3>
-            <p>When a plan falls apart, choose a task that fits the time and energy you have left. Axiomara lets you see what moving it would change before you commit.</p>
-            <div class="folio-links"><a class="folio-primary" href="/apps/axiomara/">Inside Axiomara</a><a href="https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark" aria-label="Get Axiomara on Google Play">Google Play</a></div>
-          </div>
-          <a class="folio-screen" href="/apps/axiomara/assets/play-schedule.webp" aria-label="Enlarge Axiomara's Schedule screen">
-            <img src="/apps/axiomara/assets/play-schedule.webp" alt="Axiomara's Schedule screen with a task on the calendar." width="720" height="1280" decoding="async">
-            <span>Schedule screen</span>
-          </a>
-        </article>
-        <article class="folio-app" id="deal-vector">
-          <div class="folio-app-copy">
-            <p class="folio-kicker">Android resale calculator</p>
-            <h3>Deal Vector</h3>
-            <p>Would you pay $40 for a lamp you could sell for $100? Enter your costs, shipping and selling fees to see the profit and the price you need to break even.</p>
-            <div class="folio-links"><a class="folio-primary" href="/apps/deal-vector/">Inside Deal Vector</a><a href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath" aria-label="Get Deal Vector on Google Play">Google Play</a></div>
-          </div>
-          <a class="folio-screen" href="/apps/deal-vector/assets/play-estimated-profit.webp" aria-label="Enlarge Deal Vector's profit screen">
-            <img src="/apps/deal-vector/assets/play-estimated-profit.webp" alt="Deal Vector's profit calculation shows $41.45 after costs and fees." width="720" height="1280" decoding="async">
-            <span>Profit calculation</span>
-          </a>
-        </article>
-        <article class="folio-app" id="shadow-fire">
-          <div class="folio-app-copy">
-            <p class="folio-kicker">In development</p>
-            <h3>ShadowFire</h3>
-            <p>A private writing and reflection app. Write a journal entry, choose which pages to keep in your Life Book, and review your records in the Vault.</p>
-          </div>
-          <div class="folio-mark"><img src="/assets/portfolio/shadowfire-mark.svg" alt="ShadowFire's split phoenix mark." width="132" height="132"></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="folio-spread" aria-labelledby="pf-design-title">
-      <div class="folio-section-head"><h2 id="pf-design-title">Original artwork</h2><p>Select a piece to open the original.</p></div>
-      <div class="folio-art">
-        <a href="/assets/protector/merch-cracked-heart.jpg"><figure><img src="/assets/protector/merch-cracked-heart.jpg" alt="Scarlet light breaks through a fractured heart." width="640" height="640" loading="lazy" decoding="async"><figcaption>The Cracked Heart</figcaption></figure></a>
-        <a href="/assets/portfolio/trans-heart-design.jpg"><figure><img src="/assets/portfolio/trans-heart-design.jpg" alt="A split heart painted in pink, white and blue with dripping edges." width="280" height="280" loading="lazy" decoding="async"><figcaption>Trans Heart</figcaption></figure></a>
-        <a href="/assets/protector/merch-call-me.jpg"><figure><img src="/assets/protector/merch-call-me.jpg" alt="Three lettering treatments of Call Me, I Will Answer in violet." width="640" height="640" loading="lazy" decoding="async"><figcaption>Call Me, I Will Answer</figcaption></figure></a>
-        <a href="/assets/protector/merch-freedom.jpg"><figure><img src="/assets/protector/merch-freedom.jpg" alt="Red, white and blue lettering for Freedom Belongs to Everyone." width="640" height="576" loading="lazy" decoding="async"><figcaption>Freedom Belongs to Everyone</figcaption></figure></a>
-      </div>
-    </section>
-
-    <section class="folio-spread" id="np-measure-title" aria-labelledby="pf-next-title">
-      <div class="folio-section-head"><h2 id="pf-next-title">Books in the works</h2></div>
-      <div class="folio-books">
-        <article><h3>Behind the Scars</h3><p>The story of the person behind GhostHeart. The opening is published, and the full book is planned.</p><a class="folio-text-link" href="/GhostHeart_Story.html#behind-the-scars">Read the opening</a></article>
-        <article><h3>Words from the Heart</h3><p>A planned book bringing GhostHeart's picture quotes together in one collection.</p></article>
-      </div>
-    </section>
-
-    <section class="folio-spread" id="np-more-title" aria-labelledby="pf-projects-title">
-      <div class="folio-section-head"><h2 id="pf-projects-title">Studio projects</h2></div>
-      <article class="folio-campaign">
-        <img src="/assets/wake-v3/img/heart-engine.webp" alt="Wake the Heart campaign artwork in crimson and steel." loading="lazy" decoding="async" width="1500" height="500">
-        <div><p class="folio-kicker">Music campaign</p><h3>Wake the Heart</h3><p>A song and its story every week for 24 weeks.</p><a class="folio-text-link" href="/wake-the-heart/">Explore the 24 weeks</a></div>
-      </article>
-      <h3 class="folio-explorations" id="np-next-title">In exploration</h3>
-      <dl class="folio-project-list">
-        <div><dt>Music Studio</dt><dd>A space for making and shaping sound.</dd></div>
-        <div><dt>Games</dt><dd>Interactive stories shaped by a player's choices.</dd></div>
-        <div><dt>Brands</dt><dd>Visual identities built around a story.</dd></div>
-      </dl>
-    </section>
-
-    <section class="folio-spread" aria-labelledby="pf-music-title">
-      <div class="folio-section-head"><h2 id="pf-music-title">Music videos</h2><p>Watch on YouTube</p></div>
-      <div class="folio-film-list">
-        <a href="https://www.youtube.com/watch?v=drIAlxNMWTo">Why Didn't You Call</a>
-        <a href="https://www.youtube.com/watch?v=z00btt9OHWg">When It Isn't Your Kitchen</a>
-        <a href="https://www.youtube.com/watch?v=XfF_B-_ZNxM">The Parts You Hide</a>
-        <a href="https://www.youtube.com/watch?v=l_ftyUginiA">The Man Beneath the Moon</a>
-        <a href="https://www.youtube.com/watch?v=-ZtyZCxKBM8">Too Small</a>
-        <a href="https://www.youtube.com/watch?v=8PYTYS6cwPA" data-from="2026-12-06T16:00:00Z" hidden>Freedom Belongs to Everyone</a>
-      </div>
-      <a class="folio-text-link folio-listen" href="/#vault">Listen in the Vault</a>
-    </section>
-
-    <p class="folio-credit">GhostHeart Studios designed and built this website.</p>
+    </article>
   </div>
-</div>
-<script>
-(() => {
-  const gallery = document.querySelector('.folio-products');
-  const menu = gallery.querySelector('.folio-app-menu');
-  const tabs = Array.from(menu.querySelectorAll('a'));
-  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
-  function select(index) {
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('aria-selected', String(i === index));
-      tab.tabIndex = i === index ? 0 : -1;
-      panels[i].hidden = i !== index;
-    });
-  }
-  function fromAddress() {
-    const index = tabs.findIndex(tab => tab.hash === location.hash);
-    if (index >= 0) select(index);
-  }
-  menu.setAttribute('role', 'tablist');
-  tabs.forEach((tab, i) => {
-    const panel = panels[i];
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', panel.id);
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', tab.id);
-    tab.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      select(i);
-      history.replaceState(null, '', tab.hash);
-    });
-    tab.addEventListener('keydown', event => {
-      const count = tabs.length;
-      const keys = {ArrowRight: (i + 1) % count, ArrowLeft: (i + count - 1) % count,
-                    ArrowDown: (i + 1) % count, ArrowUp: (i + count - 1) % count,
-                    Home: 0, End: count - 1};
-      if (!(event.key in keys)) return;
-      event.preventDefault();
-      const next = tabs[keys[event.key]];
-      next.focus();
-      next.click();
-    });
-  });
-  select(0);
-  fromAddress();
-  window.addEventListener('hashchange', fromAddress);
 
-  const film = document.querySelector('.folio [data-from]');
-  const release = Date.parse(film.dataset.from);
-  const reveal = () => { film.hidden = Date.now() < release; };
-  reveal();
-  const remaining = release - Date.now();
-  if (remaining > 0 && remaining < 2147483647) setTimeout(reveal, remaining + 1000);
-})();
-</script>
+  <section class="gm-sec gm-wrap gm-next" aria-labelledby="np-next-title">
+    <div class="gm-head">
+      <div><p class="gm-eyebrow">The next chapter</p><h2 id="np-next-title">Still building.<br>Still becoming.</h2></div>
+      <p>The work keeps growing. These are the projects and goals ahead, each at its own stage.</p>
+    </div>
+    <div class="gm-future">
+      <article><span class="gm-stage">In progress</span><h3>My story, in a book.</h3><p>Writing the story behind the person and the work. The opening of Behind the Scars is published.</p><a class="gm-link" href="/GhostHeart_Story.html#behind-the-scars">Read the opening</a></article>
+      <article><span class="gm-stage gm-stage-muted">Planned</span><h3>More apps. My own games.</h3><p>Expanding the things I design and build. ShadowFire, a private writing and reflection app, is in development.</p></article>
+      <article><span class="gm-stage gm-stage-muted">Long-term goal</span><h3>A studio of my own.</h3><p>Building toward my own production space and further qualifications.</p></article>
+    </div>
+  </section>
+
+  <section class="gm-cta gm-wrap" aria-label="Start a project">
+    <p>See something that connects with your idea?</p>
+    <a class="gm-btn" href="/here-to-help/#ask">Let’s talk about the build</a>
+  </section>
+
+  <dialog id="gm-project" class="gm-dialog gm-dialog-project">
+    <button class="gm-close" type="button" data-close aria-label="Close project details">Close <span aria-hidden="true">×</span></button>
+    <div id="gm-project-body"></div>
+  </dialog>
+</div>
+<script defer src="/assets/new-look/studio-make.js"></script>
 </div>
 </main>
 <footer>

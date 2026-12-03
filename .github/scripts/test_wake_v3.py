@@ -102,7 +102,9 @@ for relative, path in PAGES.items():
         assert form.select_one('input[name=b_a7ab330423f3b936c48b8d8ba_880e8056a6][tabindex="-1"]'), relative
     forms = doc.select('form')
     if relative == 'here-to-help/index.html':
-        assert [f.get('id') for f in forms] == ['help-form']  # Dom, Dec 3 2026: no custom songs
+        # Dom, Dec 3 2026: no custom songs. The project brief form stays on the page and sends nothing.
+        assert [f.get('id') for f in forms] == ['help-form', 'brief-form']
+        assert not doc.select_one('#brief-form[action], #brief-form [name=email]')
     elif relative == 'vault/index.html':
         assert not forms
     else:
@@ -187,7 +189,14 @@ assert help_form.select_one('fieldset[data-help-fields][disabled]') and help_for
 for name in ('name', 'email', 'service', 'details', 'when', 'website'):
     assert help_form.select_one(f'[name={name}]'), name
 allowed = {'data_entry', 'word', 'resume', 'powerpoint', 'excel', 'writing', 'proofreading'}  # story-orders.review.sql
-assert {o['value'] for o in help_form.select('select[name=service] option') if o['value']} <= allowed | {'web_design', 'web_care'}
+# Dom, Dec 3 2026 (Work With + Portfolio blueprint): the choices are the four service groups, in the same order
+# as the project brief. help-form.js saves each one under a service name the order database allows.
+services = [o['value'] for o in help_form.select('select[name=service] option')]
+assert services == ['', 'web_design', 'app_design', 'work_system', 'video_creative', 'other'], services
+assert [o['value'] for o in work.select('#brief-service option')] == services[1:]
+help_js = (ROOT / 'assets/help/help-form.js').read_text(encoding='utf-8')
+saved_as = dict(re.findall(r"(\w+): '(\w+)'", re.search(r'var savedAs = \{([^}]*)\}', help_js).group(1)))
+assert set(services[1:]) <= set(saved_as) and set(saved_as.values()) <= allowed, saved_as
 # Dom, Dec 3 2026: GhostHeart does not sell custom songs and shows no document or writing price list.
 assert not work.select_one('#story-form, .nw-song, .song-opt, [data-order-fields]')
 assert not work.select_one('.commission-rates, .tablewrap, table')
@@ -198,32 +207,57 @@ assert work.select_one('a[href="mailto:signal@myghostheart.com"]')
 limits = {'#h-name': 100, '#h-email': 254, '#h-about': 3600, '#h-when': 100}
 for sel, n in limits.items():
     assert work.select_one(sel)['maxlength'] == str(n), sel
-assert len('Help with: Put a presentation together\nName: \nNeeded by: \n\n') + 100 + 100 + 3600 <= 4000
+assert len('Help with: A connected workspace or playbook\nName: \nNeeded by: \n\n') + 100 + 100 + 3600 <= 4000
+# A brief added to the request form must fit the request box (studio-make.js cuts it at 3600 as well).
+brief_room = sum(int(work.select_one(sel)['maxlength']) for sel in ('#brief-name', '#brief-goal', '#brief-have'))
+assert brief_room + len('Project: \n\nWhat it should help someone do:\n\n\nWhat I already have:\n') <= 3600
 
-# Check that the final build keeps hiring separate from original studio projects.
+# Dom, Dec 3 2026 ("GhostHeart: Work With + Portfolio Blueprint"): "MAKE IT REAL." with four service groups,
+# each tied to real work in the Portfolio. No custom songs, no documents and writing offer, no price list.
 assert not work.select_one('[href*="/work-samples/"], [src*="/work-samples/"]')
-for proof in ('/wake-the-heart/', '/GhostHeart_Story.html#behind-the-scars'):
-    assert work.select_one(f'main a[href="{proof}"]'), proof
+assert work.select_one('h1').get_text(' ', strip=True) == 'Make it real.'
+service_names = [s.get_text(strip=True) for s in work.select('details.gm-service .gm-service-name')]
+assert service_names == ['Websites & digital experiences', 'Apps & product design',
+                         'Connected workspaces & playbooks', 'Video & launch creative'], service_names
+portfolio = page('GhostHeart_Projects.html').select_one('main')
+for service in work.select('details.gm-service'):
+    proofs = service.select('a[href^="/GhostHeart_Projects.html#"]')
+    assert proofs and service.select_one('a[data-brief][href="#ask"]'), service.get_text()[:40]
+    assert all(portfolio.select_one('article[data-case]#' + a['href'].split('#')[1]) for a in proofs)
+assert not re.search(r'documents? (&|and) writing|résumé|resume|proofread|data entry', work.get_text(), re.I)
 assert not work.select_one('[hidden] [data-order-status]')
 assert not page('GhostHeart_Projects.html').select_one('#kitchen-strip-js')
-portfolio = page('GhostHeart_Projects.html').select_one('main')
+
+# Portfolio: "THE WORK. THE HEART." Eight projects, each a card that opens its own story.
+assert portfolio.select_one('h1').get_text(' ', strip=True) == 'The work. The heart.'
+PROJECTS = ['website', 'axiomara', 'deal-vector', 'worksite', 'playbooks', 'video', 'music', 'identity']
+assert [c['data-project'] for c in portfolio.select('#gm-grid a.gm-card')] == PROJECTS
+assert [a['id'] for a in portfolio.select('#cases article[data-case]')] == PROJECTS
+filters = {b['data-filter'] for b in portfolio.select('[data-filter]')}
+for card in portfolio.select('#gm-grid a.gm-card'):
+    story = portfolio.select_one('article[data-case]#' + card['data-project'])
+    assert card['href'] == '#' + card['data-project'] and card['data-category'] in filters, card['data-project']
+    assert story.select_one('h2#' + card['data-project'] + '-title') and len(story.select('.gm-case-body h3')) >= 4
 for pid, package in (('axiomara', 'com.ghostheart5.chronospark'), ('deal-vector', 'com.ghostheart.flipmath')):
     project = portfolio.select_one(f'#{pid}')
     assert project.select_one('img[alt]') and project.select_one(f'a[href="/apps/{pid}/"]'), pid
     assert project.select_one(f'a[href="https://play.google.com/store/apps/details?id={package}"]'), pid
+# Music is creative work in the portfolio, not a service: no brief link, no shop link, no form.
+assert not portfolio.select_one('#music a[href^="/here-to-help/"]')
 assert not portfolio.select_one('a[href="/#merch"], img[src$="studio-merch-page.webp"], form')
 for filename in ('merch-cracked-heart.jpg', 'trans-heart-design.jpg', 'merch-call-me.jpg', 'merch-freedom.jpg'):
-    link = portfolio.select_one(f'a[href$="/{filename}"]')
-    assert link and link.select_one(f'img[src$="/{filename}"][alt]'), filename
-apps_section = portfolio.select_one('section[aria-labelledby="pf-apps-title"]')
-assert all(name in apps_section.get_text(' ', strip=True) for name in ('Axiomara', 'Deal Vector', 'ShadowFire'))
-assert all(name in portfolio.get_text(' ', strip=True) for name in
-           ('Wake the Heart', 'Music Studio', 'Games', 'Brands', 'Words from the Heart', 'Behind the Scars'))
+    assert portfolio.select_one(f'#identity img[src$="/{filename}"][alt]'), filename
+assert all(name in portfolio.get_text(' ', strip=True) for name in ('ShadowFire', 'Behind the Scars', 'Suno'))
+# The app pages and Home still link to "Portfolio / Apps"; that address now shows the app projects.
+assert portfolio.select_one('#pf-apps-title')
 assert page('index.html').select_one('.gh-commercial-links a[href="/GhostHeart_Projects.html#pf-apps-title"]')
-films = {a['href'] for a in portfolio.select('a[href^="https://www.youtube.com/watch?v="]')}
-film_links = portfolio.select('a[href^="https://www.youtube.com/watch?v="]')
-music_section = portfolio.select_one('section[aria-labelledby="pf-music-title"]')
-assert len(film_links) == len(films) and all(link in music_section.descendants for link in film_links)
+# The music videos are listed in the video project; the one other YouTube link is the early Deal Vector walkthrough.
+music_section = portfolio.select_one('#video section[aria-labelledby="pf-music-title"]')
+film_links = music_section.select('a[href^="https://www.youtube.com/watch?v="]')
+films = {a['href'] for a in film_links}
+others = [a['href'] for a in portfolio.select('a[href^="https://www.youtube.com/"]') if a not in film_links]
+assert len(film_links) == len(films) and others == ['https://www.youtube.com/watch?v=nPHu7humCKg'], others
+assert music_section.select_one('a[href$="8PYTYS6cwPA"][data-from="2026-12-06T16:00:00Z"][hidden]')
 assert films == {f'https://www.youtube.com/watch?v={video}' for video in
                  ('XfF_B-_ZNxM', 'l_ftyUginiA', 'z00btt9OHWg', '-ZtyZCxKBM8', 'drIAlxNMWTo', '8PYTYS6cwPA')}
 
