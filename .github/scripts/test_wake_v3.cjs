@@ -255,6 +255,8 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.equal(await portfolioPremiere.isVisible(), true);
   await page.keyboard.press('Escape');
   await page.locator('#gm-project').waitFor({state: 'hidden'});
+  // The dialog's close event lands a moment after the box is hidden, so give it a short while.
+  for (let i = 0; i < 50 && new URL(page.url()).hash !== ''; i++) await new Promise(r => setTimeout(r, 100));
   assert.equal(new URL(page.url()).hash, '');
   assert.ok(await page.evaluate(() => document.activeElement.matches('.gm-card[data-project="video"]')));
   await page.close();
