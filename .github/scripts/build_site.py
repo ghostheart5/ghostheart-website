@@ -74,6 +74,8 @@ runpy.run_path(str(ROOT/'.github/scripts/apply_app_discovery.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_portfolio_dec2.py'))
 # Home: today's line on top, Why Didn't You Call cover, New section (Dom, Dec 2, 5:20 PM).
 runpy.run_path(str(ROOT/'.github/scripts/apply_home_new_dec2.py'))
+# Home: Dom's new Protector picture in the creator section (Dom, Dec 3, 8:53 PM).
+runpy.run_path(str(ROOT/'.github/scripts/apply_home_protector_dec3.py'))
 # The Vault: every album song links to its video (Dom, Dec 2, 2026).
 runpy.run_path(str(ROOT/'.github/scripts/apply_vault_watch_dec2.py'))
 # Whole-site audit, Dec 3, 2026: the Heart Dial only offers time choices that have picks.
