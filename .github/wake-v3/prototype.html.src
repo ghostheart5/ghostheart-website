@@ -406,6 +406,8 @@ details.more table{font-size:14px}
 @media(max-width:900px){.proj{grid-template-columns:1fr}.next-up .help-kinds{grid-template-columns:1fr}}
 .films{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:16px}
 .film{padding:0;overflow:hidden;display:flex;flex-direction:column}
+/* Audit Dec 3 (GH-01): a film card that is waiting for its date stays hidden, whatever its layout rule says. */
+.film[hidden],[data-from][hidden]{display:none!important}
 .film .th{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
 .film .th img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88;transition:opacity .2s}
 .film .th span{position:absolute;inset:auto auto 10px 10px;width:40px;height:40px;display:grid;place-items:center;background:var(--red);color:#fff;font-size:14px}
