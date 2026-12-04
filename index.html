@@ -902,23 +902,9 @@ html body #v-home .studio-entry img.studio-portrait:not(#_) {
 
   <!-- NEW PROTECTOR PICTURE (Dom, Dec 3, 2026) -->
 <style>
-@media (min-width:701px) {
-  html body #v-home .studio-entry .studio-grid:has(img.tall) { grid-template-rows: 1fr auto auto 1fr; }
-  html body #v-home .studio-entry .studio-grid:has(img.tall) > .stack:first-child { grid-row: 2; }
-  html body #v-home .studio-entry .studio-grid:has(img.tall) > .every { grid-row: 3; }
-  html body #v-home .studio-entry .studio-grid img.studio-portrait.tall:not(#_) { grid-row: 1 / 5; }
-}
-html body #v-home .studio-entry img.studio-portrait.tall:not(#_) {
-  max-height: 340px; height: 340px; object-fit: contain; object-position: 50% 50%;
-  mask-image: linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),
-              linear-gradient(0deg,transparent,#000 9%,#000 97%,transparent);
-  mask-composite: intersect;
-}
+html body #v-home .studio-entry img.studio-portrait.tall:not(#_) { object-position: 50% 24%; }
 @media (max-width:700px) {
-  html body #v-home .studio-entry img.studio-portrait.tall:not(#_) {
-    grid-row: 1 / 4; width: 100%; height: 250px; max-height: 250px; object-fit: contain;
-    mask-image: linear-gradient(0deg,transparent,#000 12%,#000 97%,transparent);
-  }
+  html body #v-home .studio-entry img.studio-portrait.tall:not(#_) { object-position: 50% 26%; }
 }
 </style>
 <section class="studio lit studio-entry" id="wall">
