@@ -118,6 +118,7 @@
       <div class="gm-form">
         <p class="gm-brief-added" id="gm-brief-added" role="status" hidden></p>
         <!-- HELP_FORM -->
+        <p class="gm-note">How your request is handled: <a href="/GhostHeart_Privacy.html#requests">Privacy</a>.</p>
       </div>
     </div>
   </section>

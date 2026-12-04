@@ -78,6 +78,8 @@ runpy.run_path(str(ROOT/'.github/scripts/apply_home_new_dec2.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_vault_watch_dec2.py'))
 # Whole-site audit, Dec 3, 2026: the Heart Dial only offers time choices that have picks.
 runpy.run_path(str(ROOT/'.github/scripts/apply_audit_dec3.py'))
+# Dom's answers to that audit: Sunday 10 AM weeks, no Discord or Substack, one email list name, privacy for requests.
+runpy.run_path(str(ROOT/'.github/scripts/apply_audit_answers_dec3.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_void_meta.py'))
 runpy.run_path(str(ROOT/'.github/scripts/build_sitemap.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_sitemap_dates.py'))
