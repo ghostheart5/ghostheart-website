@@ -189,7 +189,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
     await checkResults('No results found.', 0, 0, 0);
     await vaultPage.clock.fastForward(62_000);
     await checkResults('1 video found.', 0, 1, 0);
-    assert.equal(await vaultPage.locator('#nv-vidlist li:visible .ti').innerText(), 'Freedom Belongs to Everyone');
+    assert.equal(await vaultPage.locator('#nv-vidlist li:visible .ti').textContent(), 'Freedom Belongs to Everyone');
     await search.fill('');
     await checkResults('11 songs, 6 videos, 17 quotes in the Vault.', 11, 6, 17);
     await vaultPage.close();
