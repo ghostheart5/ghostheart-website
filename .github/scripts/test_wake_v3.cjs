@@ -193,6 +193,21 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   await page.locator('.dial-out a.btn').waitFor();
   const href = await page.locator('.dial-out a.btn').getAttribute('href');
   assert.ok(/^https:\/\//.test(href) || PAGES.includes(href.split('#')[0]), href);
+  // Audit Dec 3 2026 (GH-02): every time choice on show gives a pick, for every feeling. No choice that always comes back empty.
+  const dialChoices = await page.locator('.dial-how .chip').evaluateAll(list => list.map(c => c.dataset.h));
+  assert.ok(dialChoices.includes('') && dialChoices.includes('line'), String(dialChoices));
+  for (const feeling of await page.locator('.dial-m').all()) for (const choice of dialChoices) {
+    await feeling.click(); await page.click(`.dial-how .chip[data-h="${choice}"]`);
+    assert.equal(await page.locator('.dial-out a.btn').count(), 1, 'Heart Dial has a pick for time choice "' + choice + '"');
+  }
+  await page.close();
+
+  // Audit Dec 3 2026 (GH-01): on Films, a video waiting for its date is not on show, and comes on show at its time.
+  page = await open('/GhostHeart_Videos.html', '2026-12-06T15:59:55Z', 1280);
+  assert.equal(await page.locator('#film-freedom-belongs-to-everyone').isVisible(), false);
+  assert.equal(await page.locator('a[href*="8PYTYS6cwPA"]:visible').count(), 0);
+  await page.clock.fastForward(7000);
+  assert.equal(await page.locator('#film-freedom-belongs-to-everyone').isVisible(), true);
   await page.close();
 
   // Old deep links still land on the right card.
@@ -219,7 +234,8 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.equal(await page.locator('.nh-wake').count(), 0);   // Dom, Dec 2 2026: the big Scars banner is off the home page
   await page.click('.gh-commercial-links a[href="#merch"]');
   assert.equal(await page.locator('#v-merch .m-card').count(), 5);
-  assert.equal(await page.locator('#v-merch .m-list b').count(), 23);   // Dec 2: Freedom mugs and the veterans tribute design
+  assert.equal(await page.locator('#v-merch .m-list b').count(), 22);   // Dec 2: Freedom mugs and the veterans tribute design. Dec 3: the Cracked Heart beanie the shop no longer has is off
+  assert.equal(await page.locator('a[href*="cracked-heart-cuffed-beanie"]').count(), 0);
   assert.ok((await page.locator('#v-merch .m-list b').allTextContents()).every(x=>x==='View price'));
   await page.close();
   page = await open('/here-to-help/', null, 390);
