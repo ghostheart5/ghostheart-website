@@ -47,7 +47,7 @@
   function wkName(i){return "Week "+(i+1)}
   // featured = the newest week that is up; before launch, week 1 is shown as "goes up Sunday night"
   function nowCT(){try{var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return p.year+"-"+p.month+"-"+p.day+" "+p.hour+":"+p.minute}catch(e){return new Date().toISOString().slice(0,16).replace("T"," ")}}
-  var NOW=nowCT(),live=-1;WEEKS.forEach(function(w,i){if(NOW>=(w.at||w.up+" 19:00"))live=i});
+  var NOW=nowCT(),live=-1;WEEKS.forEach(function(w,i){if(NOW>=(w.at||w.up+(w.up>"2026-12-06"?" 10:00":" 19:00")))live=i});
   var feat=live>=0?live:0, isUp=live>=0;
   var left=WEEKS.length-1-feat;
 
@@ -62,7 +62,7 @@
       '<div class="row" style="margin-top:16px"><a class="btn red" href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7" target="_blank" rel="noopener">Spotify ↗</a><a class="btn ghost" href="https://www.youtube.com/@GhostHeart-M95RTK" target="_blank" rel="noopener">YouTube ↗</a></div></div>';
     el.querySelector("h3").textContent=w.nm;return el}
   function locked(){var el=document.createElement("a");el.className="locked panel";el.href="/#thread";
-    el.innerHTML='<b class="chrome">+'+left+'</b><span><strong>'+left+' more weeks.</strong> They open one Sunday night at a time.</span><em class="mono">Add your thread ↓</em>';return el}
+    el.innerHTML='<b class="chrome">+'+left+'</b><span><strong>'+left+' more weeks.</strong> They open one Sunday morning at a time.</span><em class="mono">Add your thread ↓</em>';return el}
   // Journey tracker: one slot per week; open weeks can be revisited, future weeks stay numbered until revealed
   function showWeek(i){var box=document.getElementById("featured-wake");box.innerHTML="";box.appendChild(card(i,isUp&&i<=live));
     document.querySelectorAll("#track button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.i===i?"true":"false")})}
@@ -72,7 +72,7 @@
       var st=cur?(isUp?"This week":"Opens Sun night"):open?"Revisit":"Opens "+short(w.up);
       b.innerHTML='<span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(open?'<span class="t">'+w.nm+'</span>':'<span class="sr">Week '+(i+1)+'</span>')+'<span class="s">'+st+'</span>';
       if(open)b.addEventListener("click",function(){showWeek(i)});li.appendChild(b);tr.appendChild(li)});
-    var nx=WEEKS[feat+1];document.getElementById("j-next").innerHTML=nx?'Next week opens <b class="red">Sunday, '+short(nx.up)+'</b>, at '+(function(h){h=+h;return (h%12||12)+(h<12?" AM":" PM")})((nx.at||"x 19:00").split(" ")[1].split(":")[0])+' Central':"All "+WEEKS.length+" weeks are open";
+    var nx=WEEKS[feat+1];document.getElementById("j-next").innerHTML=nx?'Next week opens <b class="red">Sunday, '+short(nx.up)+'</b>, at '+(function(h){h=+h;return (h%12||12)+(h<12?" AM":" PM")})((nx.at||(nx.up>"2026-12-06"?"x 10:00":"x 19:00")).split(" ")[1].split(":")[0])+' Central':"All "+WEEKS.length+" weeks are open";
   })();
   (function(){var al=document.getElementById("album-songs");if(!al)return;var h="";for(var k=0;k<=live;k++)(WEEKS[k].songs||[]).forEach(function(x){if(AUDIO[x])h+=songLi(x)});al.innerHTML=h})();
   ["featured-home","featured-wake"].forEach(function(id){var box=document.getElementById(id);if(!box)return;
