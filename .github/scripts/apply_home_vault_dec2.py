@@ -59,7 +59,7 @@ if MARK not in t:
     a = t.index('<ol class="nv-list" id="nv-vidlist">')
     b = t.index('</ol>', a)
     items = ''.join(
-        '\n      <li' + (f' data-from="{f}"' if f else '') + f'><a class="nv-vid" href="{u}" target="_blank" rel="noopener">'
+        '\n      <li' + (f' data-from="{f}" hidden' if f else '') + f'><a class="nv-vid" href="{u}" target="_blank" rel="noopener">'
         f'<span class="no">{n}</span><span><span class="ti">{ti}</span><span class="why">{why}</span></span><span class="go">Watch ↗</span></a></li>'
         for n, (ti, u, why, f) in enumerate(VIDEOS, 1))
     t = t[:a] + '<ol class="nv-list" id="nv-vidlist">' + items + '\n    ' + t[b:]

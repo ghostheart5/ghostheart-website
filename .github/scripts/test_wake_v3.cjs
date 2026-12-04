@@ -62,7 +62,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.equal(await page.locator('#albums [data-album="awakening"] .trk').count(), 7);
   assert.equal(await page.locator('#albums [data-album="youre-not-god"] .trk').count(), 3);
   assert.equal(await page.locator('#albums .trk').count(), 11);
-  assert.match(await page.locator('#vcount').innerText(), /^11 songs in the Vault\.$/);
+  assert.equal(await page.locator('#vcount').innerText(), '11 songs, 5 videos, 17 quotes in the Vault.');
   assert.ok(!(await page.locator('#v-vault').innerText()).toLowerCase().includes(Buffer.from('VG8gVGhvc2UgV2hvIFNlcnZlZA==', 'base64').toString().toLowerCase()));
   assert.equal(await page.locator('#v-vault a[href="https://www.youtube.com/watch?v=-ZtyZCxKBM8"]').count(), 1, 'Too Small, public video');
   // Dom, Nov 26 2026 (grade fix 4): Lives are off the site, no Live tab.
@@ -153,6 +153,46 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
     assert.equal(await page.locator('#nv-vidlist li:visible').count(), n, when);
     assert.equal(await page.locator('#nv-lines blockquote').count(), 17, when);   // Dom, Dec 2 2026: the lines are in the Vault
     await page.close();
+  }
+  // The live message counts the rows a visitor can see, including a premiere while a search is open.
+  {
+    const vaultPage = await open('/#vault', '2026-12-06T15:59:00Z', 1280);
+    const search = vaultPage.locator('#vq');
+    const checkResults = async (message, songs, videos, quotes) => {
+      assert.equal(await vaultPage.locator('#vcount').innerText(), message);
+      assert.equal(await vaultPage.locator('#albums .trk:visible').count(), songs, message);
+      assert.equal(await vaultPage.locator('#nv-vidlist li:visible').count(), videos, message);
+      assert.equal(await vaultPage.locator('#nv-lines blockquote:visible').count(), quotes, message);
+      assert.equal(await vaultPage.locator('#nv-vids').isVisible(), videos > 0, message);
+      assert.equal(await vaultPage.locator('#nv-lines').isVisible(), quotes > 0, message);
+      assert.equal(await vaultPage.locator('#vempty').isVisible(), songs + videos + quotes === 0, message);
+    };
+    await vaultPage.locator('#v-vault').waitFor();
+    await checkResults('11 songs, 5 videos, 17 quotes in the Vault.', 11, 5, 17);
+    await search.fill('Awakening');
+    await checkResults('7 songs found.', 7, 0, 0);
+    await search.fill("Why Didn't You Call");
+    await checkResults('1 video found.', 0, 1, 0);
+    await search.fill("can't fight");
+    await checkResults('1 quote found.', 0, 0, 1);
+    await search.fill('  TOO  ');
+    await checkResults('1 song, 1 video found.', 1, 1, 0);
+    await search.fill('door');
+    await checkResults('1 song, 1 quote found.', 1, 0, 1);
+    await search.fill('not-a-vault-entry');
+    await checkResults('No results found.', 0, 0, 0);
+    await search.fill('');
+    await vaultPage.getByRole('button', {name: 'I’m thinking about love'}).click();
+    await checkResults('3 songs found.', 3, 0, 0);
+    await search.fill('Freedom Belongs to Everyone');
+    await vaultPage.getByRole('button', {name: 'Everything', exact: true}).click();
+    await checkResults('No results found.', 0, 0, 0);
+    await vaultPage.clock.fastForward(62_000);
+    await checkResults('1 video found.', 0, 1, 0);
+    assert.equal(await vaultPage.locator('#nv-vidlist li:visible .ti').innerText(), 'Freedom Belongs to Everyone');
+    await search.fill('');
+    await checkResults('11 songs, 6 videos, 17 quotes in the Vault.', 11, 6, 17);
+    await vaultPage.close();
   }
   page = await open('/#thread');
   assert.equal(await page.locator('#v-home').isVisible(), true, 'old /#thread links land on the home page');
