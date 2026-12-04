@@ -565,7 +565,7 @@ section.fire2{padding-block:clamp(18px,2.4vw,28px)!important}
     <h2 class="bigtitle" style="font-size:clamp(2.8rem,7.5vw,5.6rem)"><span class="chrome">The Vault</span></h2>
     <span class="tag" data-drip style="font-size:clamp(1.5rem,2.8vw,2.3rem)">every song, as each week opens.</span>
     <div class="search" style="width:100%;margin-top:6px">
-      <label for="vq" class="mono">Find a song or album</label>
+      <label for="vq" class="mono">Find a song, album, video or quote</label>
       <input id="vq" type="search" placeholder="Search the Vault" autocomplete="off">
       <span class="scrawl" style="margin-top:10px">or tell me how your heart is ↓</span>
       <div class="chips" id="moods"></div>
@@ -690,19 +690,66 @@ var box=$("#albums");
 box.innerHTML=ALBUMS.map(function(a,n){
   return '<div class="album" data-album="'+a.id+'"><div class="poster '+(n%2?"":"l ")+'cover '+a.cls+'">'+(a.img?'<img src="'+a.img+'" alt="'+esc(a.title)+' album cover">':esc(a.title))+'</div><div><p class="mono"><b>Album</b> · <span class="cnt"></span></p><h2 class="chrome" style="margin:8px 0 10px">'+esc(a.title)+'</h2><p style="color:var(--silver);max-width:52ch">'+esc(a.desc)+'</p><ol class="tracks">'+
   a.tracks.map(function(t,k){return '<li data-i="'+t.i+'"><button class="trk" type="button" data-i="'+t.i+'"><span class="no">'+String(k+1).padStart(2,"0")+'</span><span><span class="ti">'+esc(t.t)+'</span><span class="why">'+esc(t.why)+'</span></span><span class="go">▶ Play</span></button></li>'}).join("")+
-  '</ol></div></div>'}).join("")+'<p class="empty" id="vempty" hidden>No songs match that. Try another word or feeling.</p>';
+  '</ol></div></div>'}).join("")+'<p class="empty" id="vempty" hidden>Try another word or feeling.</p>';
 var mood="";
 $("#moods").innerHTML=MOODS.map(function(m){return '<button class="chip" type="button" data-m="'+m[0]+'" aria-pressed="'+(m[0]===""?"true":"false")+'">'+m[1]+'</button>'}).join("");
-function filter(){var q=$("#vq").value.trim().toLowerCase().replace(/’/g,"'"),n=0;
-  ALBUMS.forEach(function(a){var shown=0,el=box.querySelector('[data-album="'+a.id+'"]');
-    a.tracks.forEach(function(t){var ok=(!mood||t.m.indexOf(mood)>=0)&&(!q||(t.t+" "+a.title+" "+t.why).toLowerCase().replace(/’/g,"'").indexOf(q)>=0);
-      el.querySelector('li[data-i="'+t.i+'"]').hidden=!ok;if(ok)shown++});
-    el.hidden=!shown;el.querySelector(".cnt").textContent=a.tracks.length+" songs";n+=shown});
-  $("#vempty").hidden=n>0;$("#vcount").textContent=n+(n===1?" song":" songs")+" on The Heart Wakes so far"+((mood||q)?" match.":".")}
+var videoRows=document.querySelectorAll("#nv-vidlist li");
+var quoteRows=document.querySelectorAll("#nv-lines li");
+function searchText(text) {
+  return text.trim().toLowerCase().replace(/[‘’]/g,"'");
+}
+function filter() {
+  var query=searchText($("#vq").value);
+  var counts={song:0, video:0, quote:0};
+  ALBUMS.forEach(function(album) {
+    var section=box.querySelector('[data-album="'+album.id+'"]');
+    var shown=0;
+    album.tracks.forEach(function(track) {
+      var matches=(!mood || track.m.includes(mood)) &&
+        searchText(track.t+" "+album.title+" "+track.why).includes(query);
+      section.querySelector('li[data-i="'+track.i+'"]').hidden=!matches;
+      if(matches) shown++;
+    });
+    section.hidden=shown===0;
+    section.querySelector(".cnt").textContent=album.tracks.length+(album.tracks.length===1?" song":" songs");
+    counts.song+=shown;
+  });
+  videoRows.forEach(function(row) {
+    var released=!row.dataset.from || Date.now()>=Date.parse(row.dataset.from);
+    var text=row.querySelector(".ti").textContent+" "+row.querySelector(".why").textContent;
+    row.hidden=!!mood || !released || !searchText(text).includes(query);
+    if(!row.hidden) row.querySelector(".no").textContent=++counts.video;
+  });
+  quoteRows.forEach(function(row) {
+    row.hidden=!!mood || !searchText(row.textContent).includes(query);
+    if(!row.hidden) counts.quote++;
+  });
+  if($("#nv-vids")) $("#nv-vids").hidden=counts.video===0;
+  if($("#nv-lines")) $("#nv-lines").hidden=counts.quote===0;
+  var summary=[];
+  Object.keys(counts).forEach(function(kind) {
+    var count=counts[kind];
+    if(count) summary.push(count+" "+kind+(count===1?"":"s"));
+  });
+  $("#vempty").hidden=summary.length>0;
+  $("#vcount").textContent=summary.length
+    ? summary.join(", ")+(query||mood?" found.":" in the Vault.")
+    : "No results found.";
+}
 $("#vq").addEventListener("input",filter);
 $("#moods").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;mood=b.dataset.m;
   this.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});filter()});
 filter();
+videoRows.forEach(function(row) {
+  if(!row.dataset.from) return;
+  var release=Date.parse(row.dataset.from);
+  function refreshAtRelease() {
+    var wait=release-Date.now();
+    if(wait>0) setTimeout(refreshAtRelease,Math.min(wait,2147483647));
+    else filter();
+  }
+  if(release>Date.now()) refreshAtRelease();
+});
 
 document.querySelectorAll("[data-lyrics]").forEach(function(p){p.textContent=LYRICS[p.dataset.lyrics]||""});
 

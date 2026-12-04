@@ -26,8 +26,6 @@ ALBUMS = '''m:["love"]}]},
   {f:"youre-not-god-02-hey-preacher-man",t:"Hey Preacher Man",why:"An answer to the judgment that tried to define a life from the outside.",m:[]},
   {f:"youre-not-god-03-that-aint-holy",t:"That Ain’t Holy",why:"Mercy should not check your pockets at the door.",m:[]}]}];
 var MOODS='''
-OLD_COUNT = '" songs")+" on The Heart Wakes so far"+'
-NEW_COUNT = '" songs")+" in the Vault"+'
 
 
 def main():
@@ -36,8 +34,6 @@ def main():
     if MARK not in s:
         assert s.count(ANCHOR) == 1, 'ALBUMS anchor'
         s = s.replace(ANCHOR, ALBUMS, 1)
-        assert s.count(OLD_COUNT) == 1, 'count line'
-        s = s.replace(OLD_COUNT, NEW_COUNT, 1)
         path.write_text(s, encoding='utf-8')
     for f in ('awakening-01-cruel', 'awakening-02-im-not-staying-silent', 'awakening-04-she-got-to-me',
               'awakening-05-this-is-ghostheart', 'awakening-06-ghosthearts-oath',
