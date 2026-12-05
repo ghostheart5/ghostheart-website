@@ -230,7 +230,13 @@ html body.newlook.gh-refresh[data-page="support"] .gh-support #resources .resour
   .gh-refresh #v-vault .gh-vault-banner { flex-wrap: wrap; }
   .gh-refresh #v-vault .gh-vault-banner img { width: min(100%,440px); }
   .gh-refresh #v-vault #nv-vidlist .gh-campaign-actions { grid-column: 2; }
-  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-refresh #v-story.gh-founder-story .ng-open { grid-template-columns: minmax(0,1fr); }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-refresh #v-story.gh-founder-story .ng-open {
+    grid-template-columns: minmax(0,1fr); gap: 12px; padding: 18px 0 12px !important;
+  }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-refresh #v-story.gh-founder-story .ng-scars {
+    padding-block: 14px !important;
+  }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-refresh #v-story .gh-why-now { margin-top: 10px; padding-block: 12px !important; }
   html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-features { grid-template-columns: minmax(0,1fr); }
   html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero:not(#_) { grid-template-columns: minmax(0,1fr); }
   html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero-art img { aspect-ratio: 16/9; max-height: 200px !important; }

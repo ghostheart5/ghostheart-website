@@ -1,9 +1,12 @@
 /* One visual system over the actual GhostHeart pages. No replacement page layouts. */
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600 800;font-display:swap;src:url('/assets/redesign/fonts/barlow-condensed.ttf') format('truetype')}
+@font-face{font-family:'GhostHeart Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/redesign/fonts/space-grotesk-regular.ttf') format('truetype')}
+@font-face{font-family:'GhostHeart Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/redesign/fonts/space-grotesk-medium.ttf') format('truetype')}
+@font-face{font-family:'GhostHeart Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/redesign/fonts/space-grotesk-bold.ttf') format('truetype')}
 html:root{
  --gh-bg:#080a0f;--gh-panel:#10151d;--gh-panel-2:#151b24;--gh-line:#303844;
  --gh-red:#c61336;--gh-hot:#ff3457;--gh-text:#e9edf2;--gh-muted:#a8b2c2;--gh-max:1120px;
- --gh-body:'Space Grotesk',system-ui,sans-serif;--gh-display:'Barlow Condensed','Arial Narrow',sans-serif;
+ --gh-body:'GhostHeart Space Grotesk','Space Grotesk',system-ui,sans-serif;--gh-display:'Barlow Condensed','Arial Narrow',sans-serif;
  --wall:var(--gh-bg);--gun:var(--gh-panel);--gun2:var(--gh-panel-2);--white:var(--gh-text);--silver:var(--gh-muted);
  --red:var(--gh-red);--hot:var(--gh-hot);--line:var(--gh-line);--body:var(--gh-body);--display:var(--gh-display);
  --nh-body:var(--gh-body);--nh-title:var(--gh-display);--nh-white:var(--gh-text);--nh-silver:var(--gh-muted);--nh-red:var(--gh-red);
