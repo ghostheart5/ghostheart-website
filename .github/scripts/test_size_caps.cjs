@@ -51,8 +51,8 @@ const SIZES = [
         await page.goto(base + p);
         await page.reload({waitUntil: 'load'});
       }
-      await page.evaluate(() => document.fonts.ready.then(() => undefined));
       await page.waitForTimeout(400);
+      await page.waitForFunction(() => document.fonts.status === 'loaded');
       const found = await page.evaluate(() => {
         const shown = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none'; };
         const label = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
