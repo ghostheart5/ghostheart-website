@@ -85,3 +85,5 @@ runpy.run_path(str(ROOT/'.github/scripts/apply_audit_answers_dec3.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_void_meta.py'))
 runpy.run_path(str(ROOT/'.github/scripts/build_sitemap.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_sitemap_dates.py'))
+
+runpy.run_path(str(ROOT/'.github/scripts/apply_protector_design.py'),run_name='__main__')

@@ -26,12 +26,8 @@ PRODUCT_PAGES = {
 }
 # Dom, Nov 26 2026 (site grade fixes, apply_grade_fixes.py): Lives are off the site.
 # Dom, Dec 2 2026: "PORTOFILIO INSTEAD OF PROJECTS" (apply_portfolio_dec2.py); the address stays GhostHeart_Projects.html.
-NAV = ['Home', 'Wake the Heart', 'Music', 'Enter My World', 'Work with GhostHeart', 'Portfolio',
-       'Merch ↗', 'Stay Connected', 'Find Support']
 # Dom, Nov 22 2026: "fix the tabs so about is next to home, name about something else" ... "just GhostHeart" (apply_new_home.py).
 PROTECTOR_NAV = ['Home', 'GhostHeart', 'The Vault', 'Work with GhostHeart', 'Portfolio', 'Merch', 'Find Support']
-NEW_LOOK = {'here-to-help/index.html', 'GhostHeart_Projects.html', 'GhostHeart_Resources.html', 'GhostHeart_Privacy.html',
-            'vault/index.html'}
 
 
 # Dom, Nov 26 2026: the veterans song is off the site, and its name is not written in the repo either (grade fix 1).
@@ -67,9 +63,7 @@ for relative, path in PAGES.items():
         assert [a.get_text(' ', strip=True) for a in nav] == PROTECTOR_NAV, [a.get_text() for a in nav]
     else:
         nav = doc.select('header.top nav#menu a')
-        # Dom, Nov 22 2026 ("make it real"): the pages rebuilt in the new look carry Home's eight tabs (apply_new_pages.py).
-        expected = PROTECTOR_NAV if relative in NEW_LOOK else NAV
-        assert [a.get_text(' ', strip=True) for a in nav] == expected, (relative, [a.get_text() for a in nav])
+        assert [a.get_text(' ', strip=True) for a in nav] == PROTECTOR_NAV, (relative, [a.get_text() for a in nav])
         current = [a['href'] for a in nav if a.get('aria-current') == 'page']
         lit = {'/vault/': '/#vault'}.get(path, path)   # How's Your Heart? lights The Vault tab
         in_menu = lit in [a['href'] for a in nav]
@@ -81,7 +75,7 @@ for relative, path in PAGES.items():
             continue
         target = urlsplit(url).path
         asset = target.startswith(('/assets/', '/apps/axiomara/assets/', '/apps/deal-vector/assets/'))
-        assert target in PAGES.values() or target in PRODUCT_PAGES or asset or target in ('/favicon.ico', '/site.webmanifest'), (relative, url)
+        assert target in PAGES.values() or target in PRODUCT_PAGES or asset or target in ('/favicon.ico', '/site.webmanifest', '/GhostHeart_Version_Mission.html', '/woman-behind-the-scenes/', '/GhostHeart_Quotes.html'), (relative, url)
         if target in PRODUCT_PAGES:
             product = page(PRODUCT_PAGES[target])
             assert product.select_one('link[rel=canonical]')['href'] == 'https://www.myghostheart.com' + target, (relative, url)
@@ -115,7 +109,8 @@ for word in ('prototype', 'Prototype'):
 home = page('index.html')
 # Protected by GhostHeart home (Dom, Nov 11 2026): one form, the Silver Thread signup. Nov 19 2026: the fire box is gone; the Sunday Live is Words From the Heart.
 assert [f.get('id') for f in home.select('form')] == ['join'] and home.select_one('#thread form.js-thread')
-assert home.select_one('#q-text') and home.select_one('canvas#living') and not home.select_one('#fire-in')
+assert home.select_one('#q-text') and home.select_one('#thread #gh-notes-title').get_text(strip=True) == 'Studio Notes'
+assert not home.select_one('#fire-in')
 assert home.select_one('#join-the-signal') and home.select_one('#home')  # old links still land on the home page
 for view in ('v-home', 'v-vault', 'v-story', 'v-live', 'v-merch'):
     assert home.select_one('#' + view), view
@@ -123,7 +118,7 @@ for view in ('v-home', 'v-vault', 'v-story', 'v-live', 'v-merch'):
 assert not home.select('section.feat2[data-week="1"]') and 'Veterans Day' not in home.get_text()
 assert '24 weeks · Nov 9 to Apr 19' in home.get_text() and '14 weeks' not in home.get_text() and 'Feb 8' not in home.get_text()  # Dom, Nov 26 2026: the final plan runs to Apr 19
 # Dec 2 2026: the veterans tribute design's Merch card is the one place the name is written (see _TRIBUTE above).
-_merch_tribute = home.select('#v-merch article.m-card h2')
+_merch_tribute = home.select('#v-merch article.gh-merch-collection h2')
 assert sum(SONG == h.get_text().lower() for h in _merch_tribute) == 1
 assert SONG not in BeautifulSoup(_TRIBUTE.sub('', _home), 'html.parser').get_text().lower()
 assert 'Sunday Live' not in home.get_text()  # grade fixes 1 and 4
@@ -244,7 +239,7 @@ for pid, package in (('axiomara', 'com.ghostheart5.chronospark'), ('deal-vector'
     assert project.select_one(f'a[href="https://play.google.com/store/apps/details?id={package}"]'), pid
 # Music is creative work in the portfolio, not a service: no brief link, no shop link, no form.
 assert not portfolio.select_one('#music a[href^="/here-to-help/"]')
-assert not portfolio.select_one('a[href="/#merch"], img[src$="studio-merch-page.webp"], form')
+assert not portfolio.select_one('main a[href="/#merch"], main img[src$="studio-merch-page.webp"], main form')
 for filename in ('merch-cracked-heart.jpg', 'trans-heart-design.jpg', 'merch-call-me.jpg', 'merch-freedom.jpg'):
     assert portfolio.select_one(f'#identity img[src$="/{filename}"][alt]'), filename
 assert all(name in portfolio.get_text(' ', strip=True) for name in ('ShadowFire', 'Behind the Scars', 'Suno'))

@@ -23,10 +23,18 @@ nav = ["Home", "Music", "Enter My World", "Work with GhostHeart", "Merch"]  # re
 # Dom, Dec 2 2026: Projects is now the Portfolio (apply_portfolio_dec2.py).
 explore = {"Behind the Scars", "The Woman Behind the Scenes", "The Vault", "Portfolio"}
 checks = 0
+refreshed = 0
 for path in ROOT.rglob("*.html"):
     if ".git" in path.parts or ".github" in path.parts:
         continue
     soup = page(path.relative_to(ROOT))
+    current = soup.select_one('header.gh-top nav[aria-label="Main"]')
+    if current:
+        assert [link.get_text(" ", strip=True) for link in current.select("a")] == [
+            "Home", "GhostHeart", "The Vault", "Work with GhostHeart", "Portfolio", "Merch", "Find Support"
+        ], path
+        assert soup.select_one('.gh-footer a[href="/GhostHeart_Privacy.html"]'), path
+        refreshed += 1
     primary = soup.select_one('header.ghx-header nav[aria-label="Main navigation"]')
     if primary:
         actual = [link.get_text(" ", strip=True) for link in primary.select("a")]
@@ -53,7 +61,7 @@ for path in ROOT.rglob("*.html"):
 # Dom, Nov 8 2026: the old Wake the Heart Week post forwards to the Notebook (apply_week1_songs_only.py), one fewer.
 # Dom, Nov 8 2026: the old Awakening page now forwards to Music (apply_no_awakening.py), one fewer.
 # Dom, Nov 8 2026: older songs are off the site; their song notes, Passages and album pages now forward (apply_week1_songs_only.py).
-assert checks >= 17, checks
+assert checks >= 14 and refreshed == 18, (checks, refreshed)
 
 missing_page = page("404.html")
 for element in missing_page.select("[href], [src]"):
@@ -111,4 +119,4 @@ for slug in ("ghosthearts-oath", "this-is-ghostheart", "youre-not-god"):
 urls = [loc.text for loc in ET.parse(ROOT / "sitemap.xml").iter()
         if loc.tag.endswith("}loc")]
 assert len(urls) == len(set(urls)), "Duplicate sitemap URLs"
-print(f"PASS reviewed site: {checks} navigation shells, 11 MP3s, My Promise unpublished, 16 resources, 6 Journal entries in the source; older song notes forward to the Blog")
+print(f"PASS reviewed site: {checks} original navigation shells and {refreshed} refreshed pages, 11 MP3s, My Promise unpublished, 16 resources, 6 Journal entries in the source; older song notes forward to the Blog")
