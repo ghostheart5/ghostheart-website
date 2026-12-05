@@ -1,0 +1,411 @@
+/* One restrained Protector treatment over the existing live page layouts.
+   Contents, order, controls, data attributes, and native hidden states stay intact. */
+
+/* The original page families inherit the same palette and type. */
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm,
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app main.app,
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook,
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).ghx-site,
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).loud-skin {
+  --gm-black: var(--gh-bg); --gm-panel: var(--gh-panel);
+  --gm-white: var(--gh-text); --gm-muted: var(--gh-muted);
+  --gm-line: var(--gh-line); --gm-red: var(--gh-red); --gm-hot: var(--gh-hot);
+  --gm-body: var(--gh-body); --gm-display: var(--gh-display);
+  --nh-black: var(--gh-bg); --nh-panel: var(--gh-panel); --nh-line: var(--gh-line);
+  --nh-red: var(--gh-red); --nh-hot: var(--gh-hot);
+  --nh-white: var(--gh-text); --nh-silver: var(--gh-muted);
+  --nh-body: var(--gh-body); --nh-title: var(--gh-display); --nh-wrap: var(--gh-max);
+  --app-text: var(--gh-text); --app-secondary: var(--gh-muted);
+  --app-rule: var(--gh-line); --app-highlight: var(--gh-hot);
+  --bone: var(--gh-text); --void: var(--gh-bg); --blood: var(--gh-red);
+}
+
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) :is(.gm-wrap, .g-wrap, .ghx-wrap) {
+  width: min(var(--gh-max), calc(100% - 40px)) !important;
+  max-width: var(--gh-max) !important;
+  margin-inline: auto;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm :is(.gm-wrap, .gm-dialog) * { min-width: 0; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm :is(.gm-sec, .gm-intro, .gm-hero, .gm-collection, .gm-cases, .gm-cta) {
+  padding-block: 24px !important;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm :is(.gm-head, .gm-filter-row) { gap: 16px; margin-bottom: 16px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-head { align-items: end; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm :is(.gm-eyebrow, .gm-signoff, .gm-label, .gm-cover-label, .gm-cover-foot) {
+  color: var(--gh-muted); font-family: var(--gh-body); font-size: 13px;
+  letter-spacing: .08em; text-shadow: none;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm :is(.gm-btn, .gm-link, .gm-filters button, .gm-close) {
+  min-height: 44px; font-family: var(--gh-body); font-size: 14px;
+  border-radius: 2px; letter-spacing: .01em; text-transform: none;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-btn { padding: 10px 16px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm :is(.gm-row, .gm-service-links) { gap: 8px 16px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-redline,
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-steps li::before { background: var(--gh-red); }
+
+/* Work: the original hero, service disclosures, evidence and project brief. */
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero:not(#_) {
+  grid-template-columns: minmax(0,1.5fr) minmax(0,.65fr);
+  gap: 24px; align-items: center;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero-art {
+  position: relative; inset: auto; width: min(100%,220px); opacity: 1;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero-art img {
+  display: block; max-height: 205px !important; width: 100%; object-fit: contain;
+  border: 1px solid var(--gh-line); mix-blend-mode: normal;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-art-caption { font-size: 12px; margin-top: 8px; gap: 5px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero .gm-eyebrow { margin-bottom: 8px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero-lead { font-size: 18px; line-height: 1.35; margin-top: 10px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero-say { font-size: 16px; line-height: 1.55; max-width: 60ch; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero .gm-row { margin-top: 14px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-signoff { margin-top: 8px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-strip { background: var(--gh-panel); border-block: 1px solid var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-strip ul { padding-block: 9px; gap: 10px 28px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-strip li { font-size: 14px; letter-spacing: .06em; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service { border-color: var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service summary { padding: 13px 0; gap: 14px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service-name { font: 600 20px/1.25 var(--gh-display); letter-spacing: .015em; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service-tag { font-size: 12px; letter-spacing: .06em; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service-body { gap: 18px; padding-bottom: 18px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service-body :is(p, li) { font-size: 16px; line-height: 1.55; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service-links { align-content: start; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-features { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature-media {
+  height: 170px; border-color: var(--gh-line); background: var(--gh-panel);
+  box-shadow: inset 0 1px 0 #ffffff0c;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature-media img { max-height: 170px !important; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-media-photo img { object-fit: cover; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-media-apps { gap: 10px; padding: 10px 16px 0; background: var(--gh-panel); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-media-apps img:not(#_) { width: auto; max-width: 43%; height: 158px; object-fit: contain; border-radius: 4px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature-meta { gap: 4px; padding-top: 10px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature-meta strong { font: 600 21px/1.2 var(--gh-display); letter-spacing: .01em; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature-meta > span:not(.gm-eyebrow):not(.gm-open) { font-size: 16px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-open { margin-top: 7px; font-size: 14px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-about { gap: 24px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-steps { gap: 20px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-steps li::before { margin-bottom: 10px; height: 2px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-steps p { margin-top: 7px; font-size: 16px; line-height: 1.55; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-process-next { margin-top: 16px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-contact-grid { gap: 24px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-contact-card {
+  padding: 20px; background: var(--gh-panel-2); border: 1px solid var(--gh-line);
+  border-top: 2px solid var(--gh-red); box-shadow: inset 0 1px 0 #ffffff0c;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-contact-card::after { display: none; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-contact-card p:not(.gm-eyebrow) { color: var(--gh-muted); margin-top: 10px; }
+
+/* Portfolio keeps all eight projects and their real case studies. */
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-intro:not(#_) { gap: 24px; align-items: start; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-intro .gm-eyebrow { margin-bottom: 8px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-intro-copy > p + p { margin-top: 8px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 18px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-visual { height: 175px !important; min-height: 0 !important; border: 1px solid var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-visual > img { max-height: 175px !important; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-visual-app { padding: 12px 22px 0; gap: 16px; background: var(--gh-panel); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-app-title { margin-top: 0; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-app-title img { width: 34px; height: 34px; margin-bottom: 8px; border-radius: 5px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-app-title b { font: 600 24px/1.1 var(--gh-display); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-app-title span { margin-top: 6px; font-size: 14px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-app-screen:not(#_) {
+  width: auto; height: 166px; max-width: 43%; object-fit: contain; transform: none;
+  border-radius: 4px; box-shadow: none;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm :is(.gm-cover-system, .gm-cover-playbook, .gm-cover-music, .gm-cover-identity) {
+  background: linear-gradient(135deg,#1b222e,var(--gh-panel));
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-cover-word { font: 600 28px/1.05 var(--gh-display); letter-spacing: .02em; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-visual:is(.gm-cover-system,.gm-cover-playbook) { padding: 14px 20px 16px 16px; gap: 8px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm :is(.gm-visual,.gm-case-cover) .gm-cover-word { font: 600 27px/1.05 var(--gh-display); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-visual-music img:not(#_) { width: 150px; height: 150px; object-fit: contain; transform: none; box-shadow: none; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-card-meta { padding-top: 10px; gap: 10px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-card-meta strong { font: 600 22px/1.2 var(--gh-display); letter-spacing: .01em; margin-top: 4px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-card-say { max-width: 100%; margin-top: 5px; font-size: 16px; line-height: 1.5; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-media { margin-top: 16px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-media.gm-media-photo img:not(#_) { height: 220px; max-height: 220px !important; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-media.gm-media-screens { gap: 12px; padding: 14px; background: var(--gh-panel); border-color: var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-media.gm-media-screens img:not(#_) { height: 220px; max-height: 220px !important; border-radius: 4px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-media.gm-media-cover img:not(#_) { height: 210px; max-height: 210px !important; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-cover > span { min-height: 160px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-body { margin-top: 18px; gap: 20px 24px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-body :is(p,li) { font-size: 16px; line-height: 1.65; color: var(--gh-muted); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-actions { padding-top: 14px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-film-list { gap: 0 20px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-film-list a::after { content: none; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-dialog { background: var(--gh-bg); border-color: var(--gh-line); border-top: 2px solid var(--gh-red); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-dialog-project .gm-case { padding: 28px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-brief-intro { padding: 24px 24px 16px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm :is(#brief-form,#brief-result) { padding-inline: 24px; }
+
+/* Actual app screens: useful thumbnails, no enormous phone mockups. */
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app main.app { width: min(var(--gh-max),calc(100% - 40px)); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-crumb { padding-block: 12px; font-size: 14px; border-color: var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-hero { gap: 26px; padding-block: 24px; align-items: start; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-icon { float: left; width: 42px; height: 42px; margin: 0 12px 10px 0; border-radius: 7px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-lead h1 { min-height: 42px; display: flex; align-items: center; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-subtitle { clear: both; max-width: none; font-size: 18px; line-height: 1.35; margin: 10px 0; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app :is(.app-meta,.note,figcaption) { font-size: 13px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-button { margin-top: 14px; padding: 10px 14px; min-height: 44px; font-size: 14px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app main.app #app-screens {
+  padding: 14px; background: var(--gh-panel); border: 1px solid var(--gh-line);
+  border-top: 2px solid var(--gh-red); box-shadow: inset 0 1px 0 #ffffff0c;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-gallery-pair { gap: 12px; margin-top: 12px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-gallery-pair figure { text-align: center; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-gallery-pair img { max-height: 215px !important; width: auto; height: auto; object-fit: contain; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-inline-screen img { max-height: 200px !important; object-fit: contain; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app :is(.app-spread,.app-close) { padding-block: 24px !important; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-section-head { margin-bottom: 16px; gap: 12px 24px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-workflow { gap: 24px; grid-template-columns: minmax(160px,.65fr) minmax(0,1.35fr); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-inline-screen { padding: 12px; background: var(--gh-panel); border: 1px solid var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-steps > div { gap: 8px 18px; padding-block: 12px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-close { gap: 24px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-links { gap: 8px; font-size: 16px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .dv-tool { gap: 18px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app :is(.dv-fields,.dv-result) { padding: 18px; background: var(--gh-panel); border-color: var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .dv-profit { font-size: 30px !important; line-height: 1.15; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .dv-input-grid { gap: 12px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .dv-input-grid input { min-height: 44px; font-size: 16px; }
+
+/* Support is readable and direct; phone numbers never become poster headlines. */
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .pagehead { gap: 24px; margin-bottom: 18px; align-items: start; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .pagehead p { font-size: 16px; line-height: 1.55; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .crisis { gap: 12px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .crisis .panel { padding: 16px; background: var(--gh-panel); border-top: 2px solid var(--gh-red); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .crisis b:not(#_):not(#__):not(#___) {
+  font-size: 26px !important; font-family: var(--gh-display); line-height: 1.15;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .crisis b.chrome:not(#_):not(#__):not(#___) { font-size: 23px !important; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .crisis p { font-size: 16px; line-height: 1.55; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .res-dir { margin-top: 20px; border-top: 1px solid var(--gh-line); box-shadow: none; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .res-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .resource {
+  padding: 16px; background: var(--gh-panel); border: 1px solid var(--gh-line);
+  border-top: 2px solid var(--gh-red); border-left-width: 1px;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .resource h3 { font-size: 20px; line-height: 1.2; margin-block: 5px 8px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .resource > p:not(.card-kicker) { font-size: 16px; line-height: 1.55; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .resource .button {
+  min-height: 44px; padding: 9px 12px; font: 500 14px/1.4 var(--gh-body);
+  letter-spacing: 0; text-transform: none; border-color: var(--gh-line);
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .res-privacy { gap: 16px; margin-block: 22px 12px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .res-privacy .panel { padding: 16px; background: var(--gh-panel); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .res-privacy p:not(.mono):not(.note) { font-size: 16px; line-height: 1.6; }
+
+/* Reading, policy and mission pages retain their prose and page order. */
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="story"] .read { max-width: 780px; margin-top: 18px; padding: 20px; background: var(--gh-panel); border: 1px solid var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="story"] .read p { font-size: 16px; line-height: 1.7; max-width: 70ch; margin-bottom: 12px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="story"] .read .pull { font: 600 21px/1.35 var(--gh-display); color: var(--gh-text); border-color: var(--gh-red); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="privacy"] .legal { display: block; max-width: 780px !important; padding-bottom: 24px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="privacy"] .legal h2 { margin-top: 20px; padding-top: 14px; border-color: var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="privacy"] .legal :is(p,li) { font-size: 16px; line-height: 1.7; color: var(--gh-muted); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).loud-skin > main:not([id]) { width: min(780px,calc(100% - 40px)); margin: 24px auto; padding: 24px; background: var(--gh-panel); border: 1px solid var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).loud-skin > main:not([id]) h2 { margin: 24px 0 8px; padding-top: 14px; border-top: 1px solid var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).loud-skin > main:not([id]) p { color: var(--gh-muted); font-size: 16px; line-height: 1.7; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .g-section { padding-block: 24px !important; background: transparent; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .g-page-top { border-bottom: 1px solid var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .g-two { gap: 28px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .g-lead { max-width: 66ch; font-size: 17px; line-height: 1.55; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .g-paths { gap: 10px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .g-paths .g-link { padding: 14px; background: var(--gh-panel); border: 1px solid var(--gh-line); font-size: 16px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .g-follow { border-top: 1px solid var(--gh-line); background: var(--gh-panel); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .g-follow .g-form { padding: 0; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .world-hero { min-height: 0 !important; padding-block: 24px !important; background: none !important; border-bottom: 1px solid var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .love-hero-inner { padding: 0; min-height: 0; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .world-lead { font-size: 18px; line-height: 1.5; margin-top: 10px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .world-prose { padding-block: 24px !important; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .world-section-label { font-size: 13px; margin-bottom: 16px; color: var(--gh-muted); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .world-prose-grid { gap: 0; grid-template-columns: 1fr; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .world-reading { width: 100%; max-width: 880px; margin-inline: auto; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .reading-opening { gap: 24px; align-items: start; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .world-approved-art { margin: 0; border: 1px solid var(--gh-line); background: var(--gh-panel); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .world-approved-art img { display: block; max-height: 240px !important; width: 100%; object-fit: contain; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .reading-body p { font-size: 16px; line-height: 1.75; margin-bottom: 12px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .reading-continuation { max-width: 72ch; margin-top: 18px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .world-finish { padding-block: 24px !important; gap: 24px; background: transparent; border-top: 1px solid var(--gh-line); }
+
+/* Campaign, recordings, videos and channels keep their existing working controls. */
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] :is(.wake-top,.journey,.thread) { padding-block: 24px !important; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] .wk-head { gap: 18px; align-items: center; margin-bottom: 14px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] .why { padding: 0; margin-top: 12px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] .why-lead { max-width: 88ch; font-size: 16px; line-height: 1.65; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] .track { grid-template-columns: repeat(8,minmax(0,1fr)); gap: 8px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] .track :is(button,a) { min-height: 44px; background-color: var(--gh-panel); border-color: var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] .featured { gap: 12px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] .featured img { max-width: 160px; max-height: 160px !important; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] .thread-box { padding: 18px; gap: 22px; background: var(--gh-panel); border-color: var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .album { grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 26px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .album .cv { max-width: 260px; padding: 10px; transform: none; background: var(--gh-panel); border-color: var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .album .cv img { max-height: 240px !important; object-fit: contain; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .album-songs { margin-top: 14px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .album-songs .player { padding: 14px; background: var(--gh-panel); border: 1px solid var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="films"] .films,
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .films { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) :is([data-view="films"],[data-view="music"]) .film { background: var(--gh-panel); border: 1px solid var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .films .film .th { max-height: 170px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .films .film .th img { max-height: 170px !important; object-fit: cover; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .films .film > div { padding: 14px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .films .film p { font-size: 16px; line-height: 1.5; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .films .film .k { font-size: 13px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="connect"] .grid3 { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="connect"] .grid3 > * { padding: 16px; background: var(--gh-panel); border: 1px solid var(--gh-line); }
+
+/* Quote deck: preserve navigation/shuffle/copy without a fullscreen poster. */
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content:has(#stage) { width: min(var(--gh-max),calc(100% - 40px)); margin-inline: auto; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage.stage {
+  min-height: 0 !important; height: auto !important; margin: 24px 0 0; padding: 20px !important;
+  background: var(--gh-panel) !important; color: var(--gh-text); border: 1px solid var(--gh-line);
+  border-top: 2px solid var(--gh-red); isolation: isolate;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage .big-no { position: absolute; right: 16px; top: 16px; font-size: 50px; opacity: .12; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage > .top { position: static; gap: 16px; padding: 0; background: none; box-shadow: none; border: 0; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage .qh1:not(#_):not(#__):not(#___) { font-size: 20px !important; line-height: 1.25; max-width: 72%; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage #quote { margin: 20px 0 12px; max-width: 38ch; font: 600 clamp(24px,3vw,32px)/1.25 var(--gh-display) !important; text-shadow: none; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage .sig { font: 400 14px/1.4 var(--gh-body); color: var(--gh-muted); transform: none; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage .deck { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage .deck button { min-height: 44px; padding: 10px 14px; font: 500 14px/1.4 var(--gh-body); border: 1px solid var(--gh-line); background: var(--gh-panel-2); color: var(--gh-text); transform: none; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage .deck button.primary { background: var(--gh-red); border-color: var(--gh-red); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content .all { padding-block: 24px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content .qgrid { display: grid; columns: auto; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content .qgrid > * { min-height: 0; padding: 16px; margin: 0; background: var(--gh-panel); color: var(--gh-text); border: 1px solid var(--gh-line); transform: none; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content .qgrid :is(p,blockquote,span) { font: 500 19px/1.4 var(--gh-display); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content .qgrid small { font: 400 13px/1.4 var(--gh-body); color: var(--gh-muted); margin-bottom: 8px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content .qgrid button:is(:hover,.on) { border-color: var(--gh-red); background: var(--gh-panel-2); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content .qgrid button:is(:hover,.on) small { color: var(--gh-hot); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content:has(#stage) > section:last-child { padding: 22px !important; background: var(--gh-panel) !important; color: var(--gh-text) !important; border-top: 1px solid var(--gh-line); text-align: left !important; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content:has(#stage) > section:last-child .ctas { justify-content: flex-start !important; margin-top: 14px !important; }
+
+/* The existing heart chooser uses its six options, scaled to normal controls. */
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="vault"] .alt-b { gap: 24px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="vault"] .dial-ring:not(#_) { gap: 10px; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="vault"] .dial-heart:not(#_) { width: 80px; margin-bottom: 6px; filter: none; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="vault"] .dial-m:not(#_) {
+  min-height: 52px; padding: 10px 14px; font: 500 16px/1.4 var(--gh-body);
+  text-transform: none; letter-spacing: 0; background: var(--gh-panel);
+  border: 1px solid var(--gh-line); border-left: 2px solid var(--gh-red); box-shadow: none;
+}
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="vault"] .dial-m.on:not(#_) { background: var(--gh-red); border-color: var(--gh-red); box-shadow: none; }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="vault"] .dial-out:not(#_) { margin-top: 16px; padding: 16px; background: var(--gh-panel); border: 1px solid var(--gh-line); border-left: 2px solid var(--gh-red); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="vault"] .dial-out b:not(#_) { font: 600 24px/1.25 var(--gh-display); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="vault"] .dial-how:not(#_) { gap: 8px; margin-top: 16px; padding-top: 12px; border-color: var(--gh-line); }
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="vault"] .dial-how .chip:not(#_) { min-height: 44px; font: 500 14px/1.4 var(--gh-body); text-transform: none; letter-spacing: 0; }
+
+/* Responsive rules reflow actual content; none of the reading is clipped. */
+@media (max-width: 900px) {
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-features { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature-media { height: 150px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature-media img { max-height: 150px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service-body { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .res-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="films"] .films,
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .films,
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="connect"] .grid3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-hero { gap: 20px; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-gallery-pair img { max-height: 180px !important; }
+}
+@media (max-width: 700px) {
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) :is(.gm-wrap,.g-wrap,.ghx-wrap) { width: calc(100% - 32px) !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm :is(.gm-sec,.gm-intro,.gm-hero,.gm-collection,.gm-cases,.gm-cta),
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app :is(.app-spread,.app-close),
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) :is(.g-section,.world-page .world-hero,.world-page .world-prose,.world-page .world-finish) { padding-block: 18px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero:not(#_) { display: grid; grid-template-columns: minmax(0,1fr) 125px; gap: 16px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero-art { width: 125px; position: static; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero-art img { max-height: 125px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-art-caption { display: block; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-art-caption span { display: block; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero-say { max-width: none; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-head { align-items: start; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-head > p { max-width: none; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service-tag { display: none; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service-body { grid-template-columns: 1fr; gap: 12px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-service-links { grid-column: auto; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-intro:not(#_),
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-contact-grid,
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-about { grid-template-columns: 1fr; gap: 16px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-grid { gap: 20px 14px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-visual { height: 150px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-visual > img { max-height: 150px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-visual-app { padding: 10px; gap: 10px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-app-title b { font-size: 20px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-app-title img { width: 28px; height: 28px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-app-title span { display: none; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-app-screen:not(#_) { height: 142px; max-width: 46%; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-cover-word { font-size: 25px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm :is(.gm-visual,.gm-case-cover) .gm-cover-word { font-size: 23px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-visual:is(.gm-cover-system,.gm-cover-playbook) { padding: 12px 16px; gap: 5px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-features { grid-template-columns: 1fr; gap: 18px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 14px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature-media { height: 140px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature-meta { padding-top: 0; align-content: start; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature .gm-cover-word { font-size: 19px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature .gm-cover-label,
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-feature .gm-cover-foot { font-size: 10px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-media-apps { padding: 8px; gap: 5px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-media-apps img:not(#_) { height: 125px; max-width: 48%; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-body { grid-template-columns: 1fr; gap: 18px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-dialog-project .gm-case { padding: 55px 18px 22px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-media.gm-media-screens img:not(#_) { max-height: 180px !important; height: 180px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-case-media.gm-media-photo img:not(#_) { height: 180px; max-height: 180px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app main.app { width: calc(100% - 32px); }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-hero { grid-template-columns: 1fr; gap: 18px; padding-block: 18px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-gallery-pair { max-width: 360px; margin-inline: auto; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-gallery-pair img { max-height: 190px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-section-head,
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-close { grid-template-columns: 1fr; gap: 12px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-workflow { grid-template-columns: minmax(110px,.55fr) minmax(0,1fr); gap: 16px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app-steps > div { grid-template-columns: 1fr; gap: 4px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-inline-screen { display: block; padding: 8px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-inline-screen img { max-height: 180px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .pagehead { grid-template-columns: 1fr; gap: 10px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .crisis { grid-template-columns: 1fr; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .crisis .panel { display: grid; grid-template-columns: 150px minmax(0,1fr); align-items: start; gap: 14px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .crisis p { margin-top: 0; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .res-privacy { grid-template-columns: 1fr; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] .track { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] .wk-head { align-items: start; flex-direction: column; gap: 10px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="wake"] .thread-box { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .album { grid-template-columns: 170px minmax(0,1fr); gap: 18px; align-items: start; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .album .cv img { max-height: 160px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .reading-opening { grid-template-columns: 1fr; gap: 16px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .world-approved-art { max-width: 340px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) .world-page .world-approved-art img { max-height: 220px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content:has(#stage) { width: calc(100% - 32px); }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content .qgrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage.stage { padding: 16px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage #quote { font-size: 26px !important; margin-top: 16px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).loud-skin > main:not([id]) { width: calc(100% - 32px); padding: 18px; margin-block: 18px; }
+}
+@media (max-width: 480px) {
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero:not(#_) { grid-template-columns: 1fr; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero-art { width: 118px; justify-self: start; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-art-caption { display: none; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-grid { grid-template-columns: 1fr; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-visual { height: 170px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-visual > img { max-height: 170px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-app-title span { display: block; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-app-screen:not(#_) { height: 158px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-steps { gap: 16px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-contact-card { padding: 16px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-workflow { grid-template-columns: 1fr; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).gh-app .app .app-inline-screen { display: grid; grid-template-columns: 120px minmax(0,1fr); align-items: center; gap: 12px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .crisis .panel { display: block; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .crisis p { margin-top: 8px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c).newlook[data-page="support"] .res-grid { grid-template-columns: 1fr; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="films"] .films,
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .films,
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="connect"] .grid3 { grid-template-columns: 1fr; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .album { grid-template-columns: 1fr; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c)[data-page="music"] .album .cv { max-width: 180px; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #main-content .qgrid { grid-template-columns: 1fr; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage .qh1:not(#_):not(#__):not(#___) { max-width: 100%; font-size: 18px !important; }
+  html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #stage .top { align-items: start; flex-direction: column; gap: 8px; }
+}
+
+/* Preserve original conditional visibility even where layout rules use display. */
+html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) :is(.resource,.film,.gm-card,.gm-case,.app-gallery,.dial-out,.dial-how)[hidden] { display: none !important; }

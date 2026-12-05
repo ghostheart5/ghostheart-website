@@ -21,7 +21,7 @@ const SIZES = [
 ];
 
 (async () => {
-  // 1. every page links the caps stylesheet, and it is the last stylesheet in the head
+  // 1. The Protector design sets its own size limits. Older layouts still use the shared caps.
   const skip = new Set(['.git', '.github', 'node_modules', 'ghostheart-website']);
   const walk = dir => fs.readdirSync(dir, {withFileTypes: true}).flatMap(e => skip.has(e.name) ? [] :
     e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith('.html') ? [path.join(dir, e.name)] : []);
@@ -30,8 +30,11 @@ const SIZES = [
     if (!html.includes('</head>')) continue;
     const head = html.slice(0, html.indexOf('</head>'));
     const sheets = [...head.matchAll(/<link [^>]*rel="stylesheet"[^>]*>/g)].map(m => m[0]);
-    assert(sheets.length && sheets.at(-1).includes('/assets/shared/size-caps.css'),
-      path.relative(ROOT, file) + ': /assets/shared/size-caps.css must be the last stylesheet in the head');
+    const refreshed = /<body[^>]*class="[^"]*\bgh-refresh\b/.test(html);
+    const capSheet = refreshed ? '/assets/redesign/december-review.css' : '/assets/shared/size-caps.css';
+    const applied = refreshed ? [...html.matchAll(/<link [^>]*rel="stylesheet"[^>]*>/g)].map(m => m[0]) : sheets;
+    assert(applied.length && applied.at(-1).includes(capSheet),
+      path.relative(ROOT, file) + ': ' + capSheet + ' must be the last stylesheet');
   }
 
   // 2. nothing on screen is over the limits

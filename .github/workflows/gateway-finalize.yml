@@ -31,7 +31,7 @@ jobs:
           ref: codex/ghostheart-batch1-batch2-repairs-20260824
       - name: Install fixed build dependencies
         run: |
-          python3 -m pip install --disable-pip-version-check Pillow==11.3.0 beautifulsoup4==4.13.5
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0 beautifulsoup4==4.13.5 lxml==6.1.1
           npm install --prefix /tmp/gh-browser --no-audit --no-fund playwright@1.55.1
           /tmp/gh-browser/node_modules/.bin/playwright install --with-deps chromium
       - name: Generate completed public site

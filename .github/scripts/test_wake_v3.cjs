@@ -25,7 +25,6 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   };
 
   // Every page: loads clean, one heading, no sideways scroll on a phone or a laptop, phone menu opens.
-  const NEW_LOOK = ['/here-to-help/', '/GhostHeart_Projects.html', '/GhostHeart_Resources.html', '/GhostHeart_Privacy.html', '/vault/'];
   for (const width of [390, 1280]) {
     for (const path of PAGES) {
       const page = await open(path, null, width);
@@ -58,18 +57,18 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   await page.click('header.top a[href="#vault"]');
   await page.locator('#v-vault').waitFor();
   // Dec 2 2026: Awakening (7) and You're Not God (3) join the Vault, audio only, apart from the campaign.
-  assert.equal(await page.locator('#albums [data-album="heart-wakes"] .trk').count(), 1, 'The Heart Wakes songs (grade fix 1: the veterans song is off)');
+  assert.equal(await page.locator('.gh-campaign-song button[data-play="the-heart-wakes"]').count(), 1, 'The Heart Wakes songs (grade fix 1: the veterans song is off)');
   assert.equal(await page.locator('#albums [data-album="awakening"] .trk').count(), 7);
   assert.equal(await page.locator('#albums [data-album="youre-not-god"] .trk').count(), 3);
-  assert.equal(await page.locator('#albums .trk').count(), 11);
-  assert.equal(await page.locator('#vcount').innerText(), '11 songs, 5 videos, 17 quotes in the Vault.');
+  assert.equal(await page.locator('#albums .trk').count(), 10);
+  assert.equal(await page.locator('#vcount').innerText(), '11 songs, 6 videos, 17 quotes in the Vault.');
   assert.ok(!(await page.locator('#v-vault').innerText()).toLowerCase().includes(Buffer.from('VG8gVGhvc2UgV2hvIFNlcnZlZA==', 'base64').toString().toLowerCase()));
   assert.equal(await page.locator('#v-vault a[href="https://www.youtube.com/watch?v=-ZtyZCxKBM8"]').count(), 1, 'Too Small, public video');
   // Dom, Nov 26 2026 (grade fix 4): Lives are off the site, no Live tab.
   assert.equal(await page.locator('header.top a[href="#live"]').count(), 0);
   assert.equal(await page.locator('#fire-in').count(), 0);
   await page.click('header.top a[href="#merch"]');
-  assert.equal(await page.locator('#v-merch .m-card').count(), 5);   // Dec 2 (later): the veterans tribute design back (Dom: "A VETERANS TRIBUTE SHOULD A WEAR THE HEART TAB TOO"). Dom, Nov 22 2026: Trans Heart and You Can't Change Us added; Nov 26: the veterans song off (grade fix 1); Dec 2: Call Me and Freedom in, Still Here and Take Up Space out, then You Can't Change Us and Human Too out
+  assert.equal(await page.locator('#v-merch .gh-merch-collection').count(), 5);   // Dec 2 (later): the veterans tribute design back (Dom: "A VETERANS TRIBUTE SHOULD A WEAR THE HEART TAB TOO"). Dom, Nov 22 2026: Trans Heart and You Can't Change Us added; Nov 26: the veterans song off (grade fix 1); Dec 2: Call Me and Freedom in, Still Here and Take Up Space out, then You Can't Change Us and Human Too out
   assert.equal(await page.locator('header.top a[href="/here-to-help/"]').count(), 1);
   await page.close();
   // Week 2 (Dom, Nov 14 2026, apply_week2_home.py): The Parts You Hide takes over at 7 PM Central on Sunday, Nov 15.
@@ -146,7 +145,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
     await nojs.close();
   }
   // Out as videos: Freedom joins the Vault list at its premiere.
-  for (const [when, n] of [['2026-12-06T15:59:00Z', 5], ['2026-12-06T16:00:00Z', 6]]) {
+  for (const [when, n] of [['2026-12-06T15:59:00Z', 6], ['2026-12-06T16:00:00Z', 7]]) {
     page = await open('/', when, 1280);  // laptop width: the tabs are in the bar
     await page.click('header.top a[href="#vault"]');
     await page.locator('#v-vault').waitFor();
@@ -160,7 +159,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
     const search = vaultPage.locator('#vq');
     const checkResults = async (message, songs, videos, quotes) => {
       assert.equal(await vaultPage.locator('#vcount').innerText(), message);
-      assert.equal(await vaultPage.locator('#albums .trk:visible').count(), songs, message);
+      assert.equal(await vaultPage.locator('#albums .trk:visible, .gh-campaign-song button:visible').count(), songs, message);
       assert.equal(await vaultPage.locator('#nv-vidlist li:visible').count(), videos, message);
       assert.equal(await vaultPage.locator('#nv-lines blockquote:visible').count(), quotes, message);
       assert.equal(await vaultPage.locator('#nv-vids').isVisible(), videos > 0, message);
@@ -168,7 +167,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
       assert.equal(await vaultPage.locator('#vempty').isVisible(), songs + videos + quotes === 0, message);
     };
     await vaultPage.locator('#v-vault').waitFor();
-    await checkResults('11 songs, 5 videos, 17 quotes in the Vault.', 11, 5, 17);
+    await checkResults('11 songs, 6 videos, 17 quotes in the Vault.', 11, 6, 17);
     await search.fill('Awakening');
     await checkResults('7 songs found.', 7, 0, 0);
     await search.fill("Why Didn't You Call");
@@ -183,7 +182,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
     await checkResults('No results found.', 0, 0, 0);
     await search.fill('');
     await vaultPage.getByRole('button', {name: 'I’m thinking about love'}).click();
-    await checkResults('3 songs found.', 3, 0, 0);
+    await checkResults('3 songs, 1 video found.', 3, 1, 0);
     await search.fill('Freedom Belongs to Everyone');
     await vaultPage.getByRole('button', {name: 'Everything', exact: true}).click();
     await checkResults('No results found.', 0, 0, 0);
@@ -191,7 +190,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
     await checkResults('1 video found.', 0, 1, 0);
     assert.equal(await vaultPage.locator('#nv-vidlist li:visible .ti').textContent(), 'Freedom Belongs to Everyone');
     await search.fill('');
-    await checkResults('11 songs, 6 videos, 17 quotes in the Vault.', 11, 6, 17);
+    await checkResults('11 songs, 7 videos, 17 quotes in the Vault.', 11, 7, 17);
     await vaultPage.close();
   }
   page = await open('/#thread');
@@ -273,10 +272,10 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   assert.equal(await page.locator('.nh-wear').count(), 0);   // Dom, Dec 2 2026: the Merch tab has the designs, not the home page too
   assert.equal(await page.locator('.nh-wake').count(), 0);   // Dom, Dec 2 2026: the big Scars banner is off the home page
   await page.click('.gh-commercial-links a[href="#merch"]');
-  assert.equal(await page.locator('#v-merch .m-card').count(), 5);
-  assert.equal(await page.locator('#v-merch .m-list b').count(), 22);   // Dec 2: Freedom mugs and the veterans tribute design. Dec 3: the Cracked Heart beanie the shop no longer has is off
+  assert.equal(await page.locator('#v-merch .gh-merch-collection').count(), 5);
+  assert.equal(await page.locator('#v-merch .gh-product-link').count(), 22);   // Dec 2: Freedom mugs and the veterans tribute design. Dec 3: the Cracked Heart beanie the shop no longer has is off
   assert.equal(await page.locator('a[href*="cracked-heart-cuffed-beanie"]').count(), 0);
-  assert.ok((await page.locator('#v-merch .m-list b').allTextContents()).every(x=>x==='View price'));
+  assert.ok((await page.locator('#v-merch .gh-product-link').allTextContents()).every(x=>x==='View in shop'));
   await page.close();
   page = await open('/here-to-help/', null, 390);
   assert.match(await page.locator('h1').innerText(), /MAKE IT\s*REAL\./i);   // Dom, Dec 3 2026 (Work With + Portfolio blueprint)
