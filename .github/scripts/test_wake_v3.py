@@ -218,15 +218,14 @@ portfolio = page('GhostHeart_Projects.html').select_one('main')
 for service in work.select('details.gm-service'):
     proofs = service.select('a[href^="/GhostHeart_Projects.html#"]')
     assert proofs and service.select_one('a[data-brief][href="#ask"]'), service.get_text()[:40]
-    assert all(portfolio.select_one('article[data-case]#' + a['href'].split('#')[1]) or portfolio.select_one('article[data-case] #' + a['href'].split('#')[1]) for a in proofs)
+    assert all(portfolio.select_one('article[data-case]#' + a['href'].split('#')[1]) for a in proofs)
 assert not re.search(r'documents? (&|and) writing|résumé|resume|proofread|data entry', work.get_text(), re.I)
 assert not work.select_one('[hidden] [data-order-status]')
 assert not page('GhostHeart_Projects.html').select_one('#kitchen-strip-js')
 
-# Portfolio: "THE WORK. THE HEART." Seven projects (worksite + playbooks are one system, Dom Dec 7 2026), each a card that opens its own story.
+# Portfolio: "THE WORK. THE HEART." Eight projects, each a card that opens its own story.
 assert portfolio.select_one('h1').get_text(' ', strip=True) == 'The work. The heart.'
-PROJECTS = ['website', 'worksite', 'axiomara', 'deal-vector', 'video', 'music', 'identity']
-assert portfolio.select_one('#worksite section#playbooks h3#playbooks-title')
+PROJECTS = ['website', 'axiomara', 'deal-vector', 'worksite', 'playbooks', 'video', 'music', 'identity']
 assert [c['data-project'] for c in portfolio.select('#gm-grid a.gm-card')] == PROJECTS
 assert [a['id'] for a in portfolio.select('#cases article[data-case]')] == PROJECTS
 filters = {b['data-filter'] for b in portfolio.select('[data-filter]')}
@@ -253,9 +252,9 @@ film_links = music_section.select('a[href^="https://www.youtube.com/watch?v="]')
 films = {a['href'] for a in film_links}
 others = [a['href'] for a in portfolio.select('a[href^="https://www.youtube.com/"]') if a not in film_links]
 assert len(film_links) == len(films) and others == ['https://www.youtube.com/watch?v=nPHu7humCKg'], others
-assert music_section.select_one('a[href$="8PYTYS6cwPA"][data-from="2026-12-06T16:00:00Z"][hidden]')
+assert music_section.select_one('a[href$="9OXkrmGihLk"][data-from="2026-12-06T16:00:00Z"][hidden]')
 assert films == {f'https://www.youtube.com/watch?v={video}' for video in
-                 ('XfF_B-_ZNxM', 'l_ftyUginiA', 'z00btt9OHWg', '-ZtyZCxKBM8', 'drIAlxNMWTo', '8PYTYS6cwPA')}
+                 ('XfF_B-_ZNxM', 'l_ftyUginiA', 'z00btt9OHWg', '-ZtyZCxKBM8', 'drIAlxNMWTo', '9OXkrmGihLk')}
 
 support = page('GhostHeart_Resources.html')
 assert len(support.select('.res-grid .resource')) == 16

@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / '.github/new-home'
 CHANNEL = 'https://www.youtube.com/@GhostHeart-M95RTK'
 WDYC = 'https://www.youtube.com/watch?v=drIAlxNMWTo'
-FREEDOM = 'https://www.youtube.com/watch?v=8PYTYS6cwPA'
+FREEDOM = 'https://www.youtube.com/watch?v=9OXkrmGihLk'
 FREEDOM_AT = '2026-12-06 10:00'              # Central
 FREEDOM_FROM = '2026-12-06T16:00:00Z'        # the same moment, for the lists
 WDYC_AT = '2026-11-30 16:00'                 # Central

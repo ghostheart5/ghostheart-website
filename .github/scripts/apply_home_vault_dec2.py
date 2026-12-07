@@ -31,7 +31,7 @@ VIDEOS = [
     ('Too Small', 'https://www.youtube.com/watch?v=-ZtyZCxKBM8', 'Told through the eyes of a little boy in a house that does not feel safe.', ''),
     ('Why Didn’t You Call', 'https://www.youtube.com/watch?v=drIAlxNMWTo',
      'Released for Grief Awareness Week. For the friend who was hurting, and for everyone still carrying the question.', ''),
-    ('Freedom Belongs to Everyone', 'https://www.youtube.com/watch?v=8PYTYS6cwPA',
+    ('Freedom Belongs to Everyone', 'https://www.youtube.com/watch?v=9OXkrmGihLk',
      'For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.', FREEDOM_FROM),
 ]
 FILM_IDS = ['film-the-parts-you-hide', 'film-the-man-beneath-the-moon', 'film-kitchen', 'film-too-small',
