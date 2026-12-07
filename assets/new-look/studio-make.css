@@ -350,3 +350,26 @@ html.gm-js #gm .gm-cases { display: none; }
   #gm :is(.gm-btn, .gm-link, .gm-visual, .gm-feature-media, .gm-filters button) { transition: background .18s, border-color .18s, color .18s; }
   #gm .gm-plus::after { transition: transform .2s; }
 }
+
+/* Worksite + playbooks: real workflow and playbook excerpt (Dec 7 2026) */
+#gm .gm-flow, #gm .gm-excerpt { padding: 20px; border: 1px solid #3b333f; background: radial-gradient(ellipse at center top, #34202d, #121116); }
+#gm .gm-flow-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+#gm .gm-flow-steps li { position: relative; padding: 14px 12px; border: 1px solid #58515e; border-top: 4px solid var(--gm-red); background: #17151b; }
+#gm .gm-flow-steps b { display: block; margin-bottom: 6px; color: #fff; font-size: 14px; letter-spacing: .02em; }
+#gm .gm-flow-steps span { display: block; color: #d6d2da; font-size: 13px; line-height: 1.5; }
+#gm .gm-excerpt-page { max-width: 640px; margin: 0 auto; padding: 22px 24px; border: 1px solid #58515e; border-left: 6px solid #a62b45; background: #151417; color: #e6e2ea; font-size: 14px; line-height: 1.6; }
+#gm .gm-excerpt-head { margin: 0 0 10px; color: #a39ba9; font: 600 12px/1.4 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+#gm .gm-excerpt-week { margin: 14px 0 6px; color: #fff; font-weight: 700; }
+#gm .gm-excerpt-page ul { margin: 0; padding-left: 18px; }
+#gm .gm-excerpt-page b { color: #fff; }
+#gm .gm-excerpt-key, #gm .gm-excerpt-rule { margin: 0; }
+#gm .gm-excerpt-rule { margin-top: 12px; padding-top: 10px; border-top: 1px solid #3b333f; }
+#gm .gm-flow figcaption, #gm .gm-excerpt figcaption { margin: 16px -20px -20px; padding: 10px 14px; border-top: 1px solid #3b333f; background: var(--gm-black); }
+@media (max-width: 760px) {
+  #gm .gm-flow-steps { grid-template-columns: 1fr; }
+  #gm .gm-flow, #gm .gm-excerpt { padding: 14px; }
+  #gm .gm-excerpt-page { padding: 16px; font-size: 13px; }
+  #gm .gm-flow figcaption, #gm .gm-excerpt figcaption { margin: 14px -14px -14px; }
+}
+#gm .gm-case-media.gm-shot img:not(#_) { display: block; width: 100%; height: auto; border: 1px solid #3b333f; }
+#gm .gm-shot + .gm-flow { margin-top: 14px; }
