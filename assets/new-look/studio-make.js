@@ -71,8 +71,12 @@
       shown = null;
     };
     var openProject = function (id, remember) {
-      var story = id && document.getElementById(id);
-      if (!story || !story.hasAttribute('data-case') || !canDialog) return false;
+      var target = id && document.getElementById(id);
+      // A part inside a project (e.g. #playbooks inside the worksite) opens its project, then scrolls to the part.
+      var story = target && (target.hasAttribute('data-case') ? target : target.closest('[data-case]'));
+      if (!story || !canDialog) return false;
+      var part = story !== target ? target : null;
+      id = story.id;
       if (shown !== story) {
         putBack();
         slot.appendChild(story);
@@ -81,7 +85,8 @@
       projectDialog.setAttribute('aria-labelledby', id + '-title');
       openDialog(projectDialog);
       var title = document.getElementById(id + '-title');
-      if (title) title.focus({ preventScroll: true });
+      if (part) { part.focus({ preventScroll: true }); part.scrollIntoView(); }
+      else if (title) title.focus({ preventScroll: true });
       if (remember) history.replaceState(null, '', '#' + id);
       return true;
     };
