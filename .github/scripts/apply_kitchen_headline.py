@@ -21,7 +21,7 @@ SHOW = True
 # (start in Central time, title, YouTube video id), oldest first. Ids, not links: page checks count watch links. Freedom's video is private until its premiere, Sun Dec 6, 10 AM Central.
 STEPS = [
     ('2026-11-30 16:00', 'Why Didn\u2019t You Call', 'drIAlxNMWTo'),
-    ('2026-12-06 10:00', 'Freedom Belongs to Everyone', '8PYTYS6cwPA'),
+    ('2026-12-06 10:00', 'Freedom Belongs to Everyone', '9OXkrmGihLk'),
 ]
 UNTIL = '2026-12-14 00:00'
 
