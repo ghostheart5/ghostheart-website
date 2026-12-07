@@ -75,11 +75,11 @@
       <figure class="gm-case-media gm-shot"><img src="/assets/portfolio/work-hq-homepage.webp" width="1217" height="697" alt="The Work HQ home page: a side menu with Home, Decisions, Inbox, My Playbook, Story Studio, Social and Numbers, a Work HQ command deck reading The dark stays outside, and shortcut cards for Review decisions, My Playbook, Social and Numbers, Scan and fix, Campaign and Flow and instructions." loading="lazy" decoding="async"><figcaption>The Work HQ home page I designed. Account details and private activity are cropped out.</figcaption></figure>
       <figure class="gm-case-media gm-flow" aria-labelledby="ws-flow-cap">
         <ol class="gm-flow-steps">
-          <li><b>1 · My Playbook</b><span>I write the post: caption, hashtags and media, in my own private writing space.</span></li>
-          <li><b>2 · Grading</b><span>I send it to an independent checker. One grade out of 100. It passes only at 90 or above, with no critical problem and every required check verified.</span></li>
-          <li><b>3 · Revise</b><span>Under 90 comes back with feedback. I fix my draft and send it again.</span></li>
-          <li><b>4 · Approve</b><span>For a passing version I approve the exact account, the date and time (Central) and how it goes out.</span></li>
-          <li><b>5 · Campaign</b><span>The schedule shows what is confirmed and what is done. Nothing posts without my yes.</span></li>
+          <li><b>My Playbook</b> <span>I write the post: caption, hashtags and media, in my own private writing space.</span></li>
+          <li><b>Grading</b> <span>I send it to an independent checker. One grade out of 100. It passes only at 90 or above, with no critical problem and every required check verified.</span></li>
+          <li><b>Revise</b> <span>Under 90 comes back with feedback. I fix my draft and send it again.</span></li>
+          <li><b>Approve</b> <span>For a passing version I approve the exact account, the date and time (Central) and how it goes out.</span></li>
+          <li><b>Campaign</b> <span>The schedule shows what is confirmed and what is done. Nothing posts without my yes.</span></li>
         </ol>
         <figcaption id="ws-flow-cap">How a scheduled post moves through review and grading in my Work HQ. Drawn from the worksite’s real workflow; the worksite itself is private.</figcaption>
       </figure>
