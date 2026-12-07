@@ -291,9 +291,13 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   page = await open('/GhostHeart_Projects.html', '2026-12-06T15:59:55Z', 390);
   assert.equal(await page.locator('a[href="/apps/axiomara/"]').count(), 1);
   assert.equal(await page.locator('a[href="/apps/deal-vector/"]').count(), 1);
-  // Dom, Dec 3 2026 (Work With + Portfolio blueprint): eight projects, filters, and each project's story in a dialog.
+  // The combined Worksite and Playbooks project follows the website.
   assert.match(await page.locator('h1').innerText(), /THE WORK\.\s*THE HEART\./i);
-  assert.equal(await page.locator('#gm-grid .gm-card:visible').count(), 8);
+  assert.deepEqual(
+    await page.locator('#gm-grid .gm-card:visible').evaluateAll(cards => cards.map(card => card.dataset.project)),
+    ['website', 'worksite', 'axiomara', 'deal-vector', 'video', 'music', 'identity']
+  );
+  assert.equal(await page.locator('#gm-count').innerText(), '7 projects');
   await page.click('[data-filter="apps"]');
   assert.equal(await page.locator('#gm-grid .gm-card:visible').count(), 2);
   assert.equal(await page.locator('#gm-count').innerText(), '2 projects');
