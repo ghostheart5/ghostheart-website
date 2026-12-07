@@ -218,14 +218,15 @@ portfolio = page('GhostHeart_Projects.html').select_one('main')
 for service in work.select('details.gm-service'):
     proofs = service.select('a[href^="/GhostHeart_Projects.html#"]')
     assert proofs and service.select_one('a[data-brief][href="#ask"]'), service.get_text()[:40]
-    assert all(portfolio.select_one('article[data-case]#' + a['href'].split('#')[1]) for a in proofs)
+    assert all(portfolio.select_one('article[data-case]#' + a['href'].split('#')[1]) or portfolio.select_one('article[data-case] #' + a['href'].split('#')[1]) for a in proofs)
 assert not re.search(r'documents? (&|and) writing|résumé|resume|proofread|data entry', work.get_text(), re.I)
 assert not work.select_one('[hidden] [data-order-status]')
 assert not page('GhostHeart_Projects.html').select_one('#kitchen-strip-js')
 
-# Portfolio: "THE WORK. THE HEART." Eight projects, each a card that opens its own story.
+# Portfolio: "THE WORK. THE HEART." Seven projects (worksite + playbooks are one system, Dom Dec 7 2026), each a card that opens its own story.
 assert portfolio.select_one('h1').get_text(' ', strip=True) == 'The work. The heart.'
-PROJECTS = ['website', 'axiomara', 'deal-vector', 'worksite', 'playbooks', 'video', 'music', 'identity']
+PROJECTS = ['website', 'worksite', 'axiomara', 'deal-vector', 'video', 'music', 'identity']
+assert portfolio.select_one('#worksite section#playbooks h3#playbooks-title')
 assert [c['data-project'] for c in portfolio.select('#gm-grid a.gm-card')] == PROJECTS
 assert [a['id'] for a in portfolio.select('#cases article[data-case]')] == PROJECTS
 filters = {b['data-filter'] for b in portfolio.select('[data-filter]')}
