@@ -130,7 +130,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
     page = await open('/', when);
     assert.equal(await page.locator('.feat2:visible').count(), 1, when);
     assert.match(await page.locator('.feat2:visible .deck h3').innerText(), /Freedom Belongs to Everyone/i, when);
-    assert.equal(await page.locator('.feat2:visible [data-week5-video]').getAttribute('href'), 'https://www.youtube.com/watch?v=8PYTYS6cwPA', when);
+    assert.equal(await page.locator('.feat2:visible [data-week5-video]').getAttribute('href'), 'https://www.youtube.com/watch?v=9OXkrmGihLk', when);
     assert.match(await page.locator('.feat2:visible').innerText(), /Human Rights Day is Thursday, Dec 10/i, when);
     await page.close();
   }
@@ -203,7 +203,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   page = await open('/music/', '2026-11-09T18:00:00Z');
   assert.equal(await page.locator('#album-songs audio').count(), 1);
   assert.equal(await page.locator('#music-videos a[href^="https://www.youtube.com/watch?v="]').count(), 6, 'Music lists the songs out as videos');
-  assert.equal(await page.locator('#music-videos a[href="https://www.youtube.com/watch?v=8PYTYS6cwPA"]').isVisible(), false, 'Freedom waits for its premiere');
+  assert.equal(await page.locator('#music-videos a[href="https://www.youtube.com/watch?v=9OXkrmGihLk"]').isVisible(), false, 'Freedom waits for its premiere');
   await page.close();
   // Dom, Nov 8 2026: the campaign page is on again (confirmed prototype).
   page = await open('/wake-the-heart/');
@@ -244,7 +244,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   // Audit Dec 3 2026 (GH-01): on Films, a video waiting for its date is not on show, and comes on show at its time.
   page = await open('/GhostHeart_Videos.html', '2026-12-06T15:59:55Z', 1280);
   assert.equal(await page.locator('#film-freedom-belongs-to-everyone').isVisible(), false);
-  assert.equal(await page.locator('a[href*="8PYTYS6cwPA"]:visible').count(), 0);
+  assert.equal(await page.locator('a[href*="9OXkrmGihLk"]:visible').count(), 0);
   await page.clock.fastForward(7000);
   assert.equal(await page.locator('#film-freedom-belongs-to-everyone').isVisible(), true);
   await page.close();
@@ -307,7 +307,7 @@ const PAGES = ['/', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/
   await page.locator('#gm-project').waitFor({state: 'visible'});
   assert.equal(new URL(page.url()).hash, '#video');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'video-title');
-  const portfolioPremiere = page.locator('main a[href*="8PYTYS6cwPA"]');
+  const portfolioPremiere = page.locator('main a[href*="9OXkrmGihLk"]');
   assert.equal(await portfolioPremiere.count(), 1);
   assert.equal(await portfolioPremiere.isVisible(), false);
   await page.clock.fastForward(7000);

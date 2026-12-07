@@ -371,3 +371,5 @@ html.gm-js #gm .gm-cases { display: none; }
   #gm .gm-excerpt-page { padding: 16px; font-size: 13px; }
   #gm .gm-flow figcaption, #gm .gm-excerpt figcaption { margin: 14px -14px -14px; }
 }
+#gm .gm-case-media.gm-shot img:not(#_) { display: block; width: 100%; height: auto; border: 1px solid #3b333f; }
+#gm .gm-shot + .gm-flow { margin-top: 14px; }
