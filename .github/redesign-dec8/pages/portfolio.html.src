@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Portfolio | GhostHeart Studios</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ===== GhostHeart design tokens (same as every page) ===== */
+:root{
+  --black:#060708; --steel-1:#1b1e21; --steel-2:#0c0e10; --edge:#5d6266; --edge-hi:#8b9095;
+  --crimson:#d3231d; --crimson-hi:#ff3b2f; --silver:#e9e9e9; --text:#d7d5d2; --muted:#a9a6a2;
+  --serif:"Cinzel",Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{background:var(--black);scroll-padding-top:16px}
+body{margin:0;color:var(--text);font:500 18px/1.4 var(--body);background:var(--noise),radial-gradient(ellipse at 50% 0,#202326 0,#0a0b0d 45%,#040505 100%)}
+a{color:inherit} img{display:block;max-width:100%}
+.wrap{max-width:1024px;margin:0 auto;padding:0 24px}
+.metal{background:linear-gradient(180deg,#fff 0%,#d9d9d9 38%,#8e9193 52%,#e6e6e6 70%,#b9bbbd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;text-decoration:none;font:600 12px/1 var(--serif);letter-spacing:.14em;color:#fff;border:1px solid #ff6a5f;
+  background:linear-gradient(180deg,#c51e17,#7a0c08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 12px rgba(211,35,29,.45);transition:.15s;
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.btn::after{content:"›";font-size:1.25em;line-height:.6}
+.btn:hover{background:linear-gradient(180deg,#e2291f,#8e0f0a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 20px rgba(255,59,47,.7)}
+.btn.ghost{background:rgba(0,0,0,.45);border-color:#c9c9c9;box-shadow:none}
+.btn.ghost:hover{border-color:#fff}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--crimson-hi);outline-offset:3px}
+.sec-head{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:6px 16px;background:linear-gradient(90deg,#1c1f22,#0d0f11);border-top:1px solid var(--edge);border-bottom:1px solid #000}
+.sec-head::before{content:"";width:34px;height:12px;flex:none;background:repeating-linear-gradient(115deg,var(--crimson-hi) 0 5px,transparent 5px 10px);filter:drop-shadow(0 0 4px var(--crimson))}
+.sec-head h2{margin:0;font:600 clamp(17px,2.3vw,24px)/1 var(--serif);letter-spacing:.28em;color:var(--silver)}
+.sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-hi),transparent)}
+
+/* ===== header / nav ===== */
+.site-head{border-bottom:1px solid #2a2d30;background:linear-gradient(180deg,#101214,#08090a)}
+.site-head .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;padding-right:26px;border-right:1px solid #3d4145}
+.brand img{width:46px;height:auto;mix-blend-mode:lighten}
+.brand b{display:block;font:600 25px/1 var(--serif);letter-spacing:.04em}
+.brand small{display:block;font:500 11px/1 var(--serif);letter-spacing:.55em;color:#c8c8c8;text-align:center;margin-top:3px}
+.nav{display:flex;flex-wrap:wrap}
+.nav a{padding:6px 16px;text-decoration:none;font:500 13px/1 var(--serif);letter-spacing:.18em;color:#d9d9d9;border-left:1px solid #3d4145;position:relative}
+.nav a:first-child{border-left:0}
+.nav a[aria-current]{color:#fff}
+.nav a[aria-current]::after,.nav a:hover::after{content:"";position:absolute;left:14px;right:14px;bottom:-6px;height:2px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson-hi)}
+
+/* ===== hero (design: fortress banner, short like the other pages) ===== */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid #2a2d30;background:#050506 url(img/row-hero.jpg) right center/auto 100% no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060708 0%,#060708 38%,rgba(6,7,8,.7) 50%,rgba(6,7,8,0) 64%)}
+.hero .wrap{position:relative}
+.hero-copy{max-width:470px;padding:18px 0 16px}
+.hero h1{margin:0;font:600 clamp(34px,4.6vw,50px)/1 var(--serif);letter-spacing:.04em}
+.hero .rule{width:90px;height:3px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson);margin:5px 0 8px}
+.hero .kicker{margin:0 0 4px;font:500 14px/1.2 var(--serif);letter-spacing:.16em;color:#eee}
+.hero p{margin:0;font-size:17px;line-height:1.3}
+
+/* ===== project rows (design: Option 2 rows) ===== */
+.rows{display:flex;flex-direction:column;gap:14px;margin:22px 0 26px}
+.row{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px;border:1px solid var(--edge);
+  background:var(--noise),linear-gradient(160deg,var(--steel-1),var(--steel-2) 60%,#111316);
+  box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.9);
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+.row .txt{padding:6px 10px 8px 14px;display:flex;flex-direction:column}
+.row h2{display:flex;align-items:center;gap:14px;margin:0 0 6px;padding:2px 0 4px;font:600 clamp(17px,2.1vw,22px)/1.1 var(--serif);letter-spacing:.14em;color:var(--silver)}
+.row h2::before{content:"";width:30px;height:14px;flex:none;background:repeating-linear-gradient(115deg,var(--crimson-hi) 0 5px,transparent 5px 10px);filter:drop-shadow(0 0 4px var(--crimson))}
+.row h2::after{content:"";flex:1;min-width:20px;height:2px;background:linear-gradient(90deg,var(--crimson),transparent);box-shadow:0 0 6px var(--crimson)}
+.tag{align-self:flex-start;margin:0 0 6px;padding:4px 10px;border:1px solid var(--crimson-hi);font:600 10px/1 var(--serif);letter-spacing:.2em;color:#fff;background:rgba(211,35,29,.15)}
+.row p.lead{margin:0 0 10px;font-size:17px;line-height:1.3;flex:1}
+.row .acts{display:flex;flex-wrap:wrap;gap:10px}
+.art{position:relative;align-self:center;height:180px;border:1px solid var(--edge-hi);overflow:hidden;background:#050607;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.art::after{content:"";position:absolute;right:6px;bottom:6px;width:14px;height:14px;border-right:2px solid var(--crimson-hi);border-bottom:2px solid var(--crimson-hi)}
+.art.shots{display:flex;justify-content:center;align-items:center;gap:12px;padding:10px;background:radial-gradient(ellipse at 50% 60%,#2a0907,#050607 70%)}
+.art.shots img{position:static;width:auto;height:100%;object-fit:contain;border:1px solid #333}
+.art.four{height:auto !important;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:6px;padding:6px}
+.art.four img{position:static;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+
+/* fold-open details */
+.more{grid-column:1/-1;border-top:1px solid #33373a;margin:0 6px}
+.more summary{cursor:pointer;list-style:none;padding:8px 8px 4px;font:600 11px/1 var(--serif);letter-spacing:.2em;color:var(--crimson-hi)}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:" ›"}
+.more[open] summary::after{content:" ⌃"}
+.more .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;padding:6px 8px 12px}
+.more h3{margin:0 0 3px;font:600 12px/1.2 var(--serif);letter-spacing:.14em;color:#fff}
+.more p,.more li{margin:0;font-size:16px;line-height:1.3}
+.more ul,.more ol{margin:0;padding-left:18px}
+.more .wide{grid-column:1/-1}
+.more .vids{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.more .vids a{padding:5px 9px;font:600 10px/1 var(--serif);letter-spacing:.1em;text-decoration:none;border:1px solid #6b7075}
+.more .vids a:hover{border-color:var(--crimson-hi)}
+.cap{font-style:italic;color:var(--muted);font-size:15px}
+
+/* ===== next chapter ===== */
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 30px}
+.card{position:relative;padding:14px 16px 16px;border:1px solid var(--edge-hi);background:#0b0c0e;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.card::after{content:"";position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-right:2px solid var(--crimson);border-bottom:2px solid var(--crimson)}
+.card .st{font:600 10px/1 var(--serif);letter-spacing:.22em;color:var(--crimson-hi)}
+.card h3{margin:6px 0 6px;font:600 16px/1.2 var(--serif);letter-spacing:.06em;color:var(--silver)}
+.card p{margin:0 0 8px;font-size:16px;line-height:1.3}
+.card a{font:600 11px/1 var(--serif);letter-spacing:.16em;color:var(--crimson-hi);text-decoration:none}
+.card a::after{content:" ›"}
+.intro-next{margin:-4px 4px 12px;font-size:17px;color:var(--muted)}
+
+/* ===== footer ===== */
+.foot{background:#070809;border-top:1px solid #222}
+.foot .wrap{max-width:1180px;display:flex;flex-wrap:wrap;align-items:center;gap:22px;min-height:76px}
+.foot .nav{flex:1}
+.foot .nav a{padding:6px 12px}
+.social{display:flex;gap:16px;padding-left:22px;border-left:1px solid #3d4145}
+.social a{font:600 12px/1 var(--serif);letter-spacing:.12em;text-decoration:none;color:#ddd}
+.social a:hover{color:var(--crimson-hi)}
+.legal{width:100%;text-align:center;font-size:14px;color:var(--muted);padding:0 0 16px}
+
+/* ===== phone ===== */
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .site-head .wrap{flex-wrap:wrap;gap:8px;padding:10px 14px}
+  .brand{border-right:0}
+  .hero{background-size:auto 46%;background-position:right bottom}
+  .hero::before{background:linear-gradient(180deg,#060708 0%,#060708 58%,rgba(6,7,8,.35) 100%)}
+  .hero-copy{padding-bottom:92px}
+  .rows{gap:10px}
+  .row{grid-template-columns:1fr}
+  .art{order:-1;height:170px}
+  .row .txt{padding:4px 6px 6px}
+  .row p.lead{font-size:16px}
+  .row .btn{padding:8px 11px;font-size:11px;letter-spacing:.08em}
+  .more .grid{grid-template-columns:1fr}
+  .next{grid-template-columns:1fr;gap:10px}
+  .social{border:0;padding:0}
+}
+</style>
+<link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script></head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Main" class="nav">
+<a href="index.html">HOME</a>
+<a href="music.html">MUSIC</a>
+<a href="apps.html">APPS</a>
+<a aria-current="page" href="work.html">WORK</a>
+<a href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+</div>
+</header>
+<section class="hero">
+<div class="wrap">
+<div class="hero-copy">
+<h1 class="metal">PORTFOLIO</h1>
+<div class="rule"></div>
+<p class="kicker">THE WORK. THE HEART.</p>
+<p>A website. A worksite. Apps. Playbooks. Videos. Songs. Each project explains my role and how the work came together.</p>
+</div>
+</div>
+</section>
+<noscript id="no-script-navigation"><nav aria-label="Navigation without JavaScript" class="l-nojs-nav"><a href="/GhostHeart_Story.html">Story</a><a href="/music/index.html">Music &amp; films</a><a href="/follow/index.html">Follow by email</a><a href="/GhostHeart_Resources.html">Find support</a></nav></noscript><main class="wrap">
+<div class="rows">
+<!-- 1 WEBSITE -->
+<section aria-labelledby="t-website" class="row" id="website">
+<div class="txt">
+<h2 id="t-website">MYGHOSTHEART.COM</h2>
+<span class="tag">WEBSITE / DESIGN &amp; DEVELOPMENT</span>
+<p class="lead">The public home I designed and built for GhostHeart.</p>
+<div class="acts">
+<a class="btn" href="index.html">VISIT THE HOME PAGE</a>
+<a class="btn ghost" href="project.html?brief=0">BUILD SOMETHING LIKE THIS</a>
+</div>
+</div>
+<div class="art"><img alt="Editorial artwork inspired by the GhostHeart website" src="https://www.myghostheart.com/assets/redesign/review/website-faced.webp"/></div>
+<details class="more"><summary>MORE</summary><div class="grid">
+<div><h3>THE PURPOSE</h3><p>Bring the different parts of GhostHeart into a recognizable public experience and help people find the work that matters to them.</p></div>
+<div><h3>MY CONTRIBUTION</h3><p>Website concept, page design, brand direction, content decisions and the build.</p></div>
+<div><h3>WHAT I BUILT</h3><ul><li>The website’s visual direction and page experience.</li><li>A connected home for apps, music and the wider GhostHeart world.</li><li>A structure that can grow alongside the work.</li></ul></div>
+<div><h3>THE DESIGN THINKING</h3><p>The design brings together the GhostHeart identity, original project content and the practical needs of the business.</p></div>
+</div></details>
+</section>
+<!-- 2 WORKSITE + PLAYBOOKS -->
+<section aria-labelledby="t-worksite" class="row" id="worksite">
+<div class="txt">
+<h2 id="t-worksite">WORKSITE + PLAYBOOKS</h2>
+<span class="tag">WORKSPACE / PLAYBOOKS</span>
+<p class="lead">The workspace behind the studio, and the playbooks that make the work repeatable.</p>
+<div class="acts">
+<a class="btn" href="project.html?brief=2">BUILD SOMETHING LIKE THIS</a>
+</div>
+</div>
+<div class="art"><img alt="The Work HQ home page, with account details and private activity cropped out" src="https://www.myghostheart.com/assets/portfolio/work-hq-homepage.webp"/></div>
+<details class="more"><summary>MORE</summary><div class="grid">
+<div><h3>THE PURPOSE</h3><p>One private place to plan, grade, approve and track GhostHeart’s work, so nothing goes out until it has passed a review and I have said yes to the exact post.</p></div>
+<div><h3>MY CONTRIBUTION</h3><p>Workspace design, tool selection, integration decisions, information organization, workflow planning, and the playbooks’ structure, writing and ongoing refinement.</p></div>
+<div><h3>WHAT I BUILT</h3><ul><li>Work HQ, a private web app with a home page, jobs, inbox, drop-off, numbers, playbooks and a posting workspace.</li><li>The posting workflow: write, grade, revise, approve, track.</li><li>Connections to Microsoft 365 (OneDrive and Planner), Metricool for social scheduling and numbers, and GitHub, with every change tested before it goes live.</li></ul></div>
+<div><h3>THE DESIGN THINKING</h3><p>Quality and consent are built into the steps: a post has to earn an A before it can be approved, and only I approve. The playbooks are how the same work repeats every week.</p></div>
+<div class="wide"><h3>HOW A SCHEDULED POST MOVES</h3><ol><li><b>My Playbook:</b> I write the post: caption, hashtags and media, in my own private writing space.</li><li><b>Grading:</b> I send it to an independent checker. One grade out of 100. It passes only at 90 or above, with no critical problem and every required check verified.</li><li><b>Revise:</b> Under 90 comes back with feedback. I fix my draft and send it again.</li><li><b>Approve:</b> For a passing version I approve the exact account, the date and time (Central) and how it goes out.</li><li><b>Campaign:</b> The schedule shows what is confirmed and what is done. Nothing posts without my yes.</li></ol></div>
+<div class="wide" id="playbooks"><h3>THE PLAYBOOKS</h3><p><b>The purpose:</b> Make recurring work clearer by documenting the steps, expectations and information needed to carry it out.</p><p><b>How I use it:</b> Each week of the Wake the Heart campaign has its own block: what is published, scheduled, approved or still waiting on me, in the same status words every time. I read it to see where the week stands, and the team works from it, so everyone tracks the same plan and the same rules.</p></div>
+</div></details>
+</section>
+<!-- 3 AXIOMARA -->
+<section aria-labelledby="t-axiomara" class="row" id="axiomara">
+<div class="txt">
+<h2 id="t-axiomara">AXIOMARA</h2>
+<span class="tag">APP / PRODUCT DESIGN</span>
+<p class="lead">An Android daily planner I designed and built.</p>
+<div class="acts">
+<a class="btn" href="axiomara.html">INSIDE AXIOMARA</a>
+<a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark">GOOGLE PLAY</a>
+</div>
+</div>
+<div class="art shots"><img alt="Axiomara Today screen" src="https://www.myghostheart.com/apps/axiomara/assets/play-today.webp"/><img alt="Axiomara Schedule screen" src="https://www.myghostheart.com/apps/axiomara/assets/play-schedule.webp"/></div>
+<details class="more"><summary>MORE</summary><div class="grid">
+<div><h3>THE PURPOSE</h3><p>When a plan falls apart, choose a task that fits the time and energy you have left. Axiomara lets you see what moving it would change before you commit.</p></div>
+<div><h3>MY CONTRIBUTION</h3><p>Product concept, feature decisions, screen design and the app build.</p></div>
+<div><h3>WHAT I BUILT</h3><ul><li>The app’s product direction and user experience.</li><li>Screen flows and the application behind them.</li><li>A product page for people discovering the app.</li></ul></div>
+<div><h3>THE DESIGN THINKING</h3><p>The Today and Schedule screens show the interface decisions, information structure and visual design.</p></div>
+</div></details>
+</section>
+<!-- 4 DEAL VECTOR -->
+<section aria-labelledby="t-dv" class="row" id="deal-vector">
+<div class="txt">
+<h2 id="t-dv">DEAL VECTOR</h2>
+<span class="tag">APP / PRODUCT DESIGN</span>
+<p class="lead">My resale profit calculator. Available on Google Play.</p>
+<div class="acts">
+<a class="btn" href="deal-vector.html">INSIDE DEAL VECTOR</a>
+<a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">GOOGLE PLAY</a>
+</div>
+</div>
+<div class="art shots"><img alt="Deal Vector profit screen; the $41.45 shown is a sample calculation" src="https://www.myghostheart.com/apps/deal-vector/assets/play-estimated-profit.webp"/></div>
+<details class="more"><summary>MORE</summary><div class="grid">
+<div><h3>THE PURPOSE</h3><p>Make it easier to work through a purchase price, expected sale price, fees and optional costs before making a decision.</p></div>
+<div><h3>MY CONTRIBUTION</h3><p>App concept, calculator experience, screen design and development.</p></div>
+<div><h3>WHAT I BUILT</h3><ul><li>A focused product built around the deal calculation.</li><li>The app’s visual language and calculator interface.</li><li>The explanation and presentation of the result.</li></ul></div>
+<div><h3>THE DESIGN THINKING</h3><p>The product screen connects the inputs to an estimated result and explains which costs are being considered.</p></div>
+<p class="cap wide">The $41.45 shown is a sample calculation.</p>
+</div></details>
+</section>
+<!-- 5 VIDEO -->
+<section aria-labelledby="t-video" class="row" id="video">
+<div class="txt">
+<h2 id="t-video">VIDEO &amp; VISUAL STORYTELLING</h2>
+<span class="tag">VIDEO / CREATIVE DIRECTION</span>
+<p class="lead">Music videos and visual stories from my video work.</p>
+<div class="acts">
+<a class="btn" href="films.html">WATCH FILMS</a>
+<a class="btn ghost" href="project.html?brief=3">BUILD SOMETHING LIKE THIS</a>
+</div>
+</div>
+<div class="art"><img alt="A cinema camera in red studio light" src="https://www.myghostheart.com/assets/redesign/review/production-faced.webp"/></div>
+<details class="more"><summary>MORE</summary><div class="grid">
+<div><h3>THE PURPOSE</h3><p>Translate a project into something people can watch and understand.</p></div>
+<div><h3>MY CONTRIBUTION</h3><p>Video concepts, visual design, scene direction and production decisions.</p></div>
+<div><h3>WHAT I BUILT</h3><ul><li>Videos developed around GhostHeart’s projects.</li><li>Visual concepts and production choices shaped around the message.</li></ul></div>
+<div class="wide"><h3>MUSIC VIDEOS ON YOUTUBE</h3><div class="vids">
+<a href="https://www.youtube.com/watch?v=drIAlxNMWTo">WHY DIDN’T YOU CALL</a>
+<a href="https://www.youtube.com/watch?v=z00btt9OHWg">WHEN IT ISN’T YOUR KITCHEN</a>
+<a href="https://www.youtube.com/watch?v=XfF_B-_ZNxM">THE PARTS YOU HIDE</a>
+<a href="https://www.youtube.com/watch?v=l_ftyUginiA">THE MAN BENEATH THE MOON</a>
+<a href="https://www.youtube.com/watch?v=-ZtyZCxKBM8">TOO SMALL</a>
+<a href="https://www.youtube.com/watch?v=9OXkrmGihLk">FREEDOM BELONGS TO EVERYONE</a>
+</div></div>
+</div></details>
+</section>
+<!-- 6 MUSIC -->
+<section aria-labelledby="t-music" class="row" id="music">
+<div class="txt">
+<h2 id="t-music">ORIGINAL LYRICS &amp; SONGS</h2>
+<span class="tag">ORIGINAL LYRICS / MUSIC CREATION</span>
+<p class="lead">My words and creative direction, with songs developed using Suno.</p>
+<div class="acts">
+<a class="btn" href="music.html">EXPLORE MUSIC</a>
+<a class="btn ghost" href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">LISTEN ON SPOTIFY</a>
+</div>
+</div>
+<div class="art"><img alt="A studio microphone beside a glowing red waveform and the cracked heart" src="img/hero-art.jpg" style="object-position:20% center"/></div>
+<details class="more"><summary>MORE</summary><div class="grid">
+<div><h3>THE PURPOSE</h3><p>Turn personal ideas and stories into songs with a clear voice and emotional direction.</p></div>
+<div><h3>MY CONTRIBUTION</h3><p>Original lyrics, song concepts, creative direction and developing the songs with Suno.</p></div>
+<div><h3>WHAT I BUILT</h3><ul><li>Original lyrics written by GhostHeart.</li><li>Song concepts and creative decisions.</li><li>Music developed using Suno as part of the production process.</li></ul></div>
+<div><h3>THE DESIGN THINKING</h3><p>Why Didn’t You Call is one example from the body of work. Its artwork and music video make the project tangible.</p></div>
+</div></details>
+</section>
+<!-- 7 IDENTITY -->
+<section aria-labelledby="t-identity" class="row" id="identity">
+<div class="txt">
+<h2 id="t-identity">THE GHOSTHEART IDENTITY</h2>
+<span class="tag">IDENTITY / CREATIVE DIRECTION</span>
+<p class="lead">The visual world that connects the projects under one name.</p>
+<div class="acts">
+<a class="btn" href="shop.html">SEE THE DESIGNS</a>
+<a class="btn ghost" href="project.html?brief=0">BUILD SOMETHING LIKE THIS</a>
+</div>
+</div>
+<div class="art four">
+<img alt="The Cracked Heart" src="https://www.myghostheart.com/assets/protector/merch-cracked-heart.jpg"/>
+<img alt="Trans Heart" src="https://www.myghostheart.com/assets/portfolio/trans-heart-design.jpg"/>
+<img alt="Call Me, I Will Answer" src="https://www.myghostheart.com/assets/protector/merch-call-me.jpg"/>
+<img alt="Freedom Belongs to Everyone" src="https://www.myghostheart.com/assets/protector/merch-freedom.jpg"/>
+</div>
+<details class="more"><summary>MORE</summary><div class="grid">
+<div><h3>THE PURPOSE</h3><p>Create a recognizable visual language that can carry across a website, a product, a video or a song.</p></div>
+<div><h3>MY CONTRIBUTION</h3><p>Brand direction, visual decisions and shaping a connected identity across the work.</p></div>
+<div><h3>WHAT I BUILT</h3><ul><li>A GhostHeart visual direction centered on black, crimson and silver.</li><li>A recurring cracked-heart symbol.</li><li>A shared identity carried through the projects.</li></ul></div>
+<div><h3>THE DESIGN THINKING</h3><p>The cracked heart is the recurring symbol. Other designs take their own colors when the piece calls for it.</p></div>
+</div></details>
+</section>
+</div>
+<!-- THE NEXT CHAPTER -->
+<section aria-labelledby="nc">
+<div class="sec-head"><h2 id="nc">THE NEXT CHAPTER</h2></div>
+<p class="intro-next">Still building. Still becoming. The work keeps growing. These are the projects and goals ahead, each at its own stage.</p>
+<div class="next">
+<div class="card"><span class="st">IN PROGRESS</span><h3>My story, in a book.</h3><p>Writing the story behind the person and the work. The opening of Behind the Scars is published.</p><a href="story.html#behind-the-scars">READ THE OPENING</a></div>
+<div class="card"><span class="st">PLANNED</span><h3>More apps. My own games.</h3><p>Expanding the things I design and build. ShadowFire, a private writing and reflection app, is in development.</p><a href="apps.html#build">IN DEVELOPMENT</a></div>
+<div class="card"><span class="st">LONG-TERM GOAL</span><h3>A studio of my own.</h3><p>Building toward my own production space and further qualifications.</p></div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal" style="font-size:21px">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Footer" class="nav">
+<a href="index.html">HOME</a>
+<a href="music.html">MUSIC</a>
+<a href="apps.html">APPS</a>
+<a aria-current="page" href="work.html">WORK</a>
+<a href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+<div class="social">
+<a href="https://www.youtube.com/@GhostHeart-M95RTK">YOUTUBE</a>
+<a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">SPOTIFY</a>
+<a href="https://www.instagram.com/ghostheart131517/">INSTAGRAM</a>
+<a href="https://www.tiktok.com/@ghosthearted1">TIKTOK</a>
+</div>
+<p class="legal">Real stories. Real people. Same heart. © 2026 GhostHeart Studios</p>
+</div>
+</footer>
+<script>
+// A link like portfolio.html#axiomara (or #playbooks) opens that project's details.
+(function(){
+  function openFromHash(){
+    var id=location.hash.slice(1); if(!id) return;
+    var el=document.getElementById(id); if(!el) return;
+    var d=el.closest('.row') && el.closest('.row').querySelector('details.more');
+    if(d){ d.open=true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange',openFromHash); openFromHash();
+})();
+</script>
+</body>
+</html>

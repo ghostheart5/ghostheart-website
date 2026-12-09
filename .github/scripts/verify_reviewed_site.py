@@ -61,7 +61,8 @@ for path in ROOT.rglob("*.html"):
 # Dom, Nov 8 2026: the old Wake the Heart Week post forwards to the Notebook (apply_week1_songs_only.py), one fewer.
 # Dom, Nov 8 2026: the old Awakening page now forwards to Music (apply_no_awakening.py), one fewer.
 # Dom, Nov 8 2026: older songs are off the site; their song notes, Passages and album pages now forward (apply_week1_songs_only.py).
-assert checks >= 14 and refreshed == 18, (checks, refreshed)
+# Dom, Dec 8 2026: 17 of the refreshed pages took the approved steel redesign; their checks are in test_redesign_dec8.py.
+assert checks >= 14 and refreshed == 1, (checks, refreshed)
 
 missing_page = page("404.html")
 for element in missing_page.select("[href], [src]"):
@@ -74,7 +75,7 @@ assert not page("GhostHeart_Privacy.html").select("script:not([src])")
 story = page("GhostHeart_Story.html")
 assert story.select_one("h1")
 assert story.select_one('#behind-the-scars')
-assert story.select_one('h1').get_text(' ', strip=True) == 'Enter My World.'
+assert story.select_one('h1').get_text(' ', strip=True).lower().rstrip('.') == 'enter my world'  # Dec 8 redesign: capitals
 assert page('GhostHeart_Angel.html').select_one('a[href="/woman-behind-the-scenes/"]')
 assert story.select_one('a[href*="GhostHeart_Resources.html"]')
 assert (ROOT / "journal/how-we-got-here-archive.html").is_file()
@@ -82,7 +83,7 @@ assert (ROOT / "journal/how-we-got-here-archive.html").is_file()
 # Owner 2026-11-02 ("fix the bigger jobs now"): Music is the one home for the 11 songs; /albums/ forwards there.
 music = page("music/index.html")
 # Dom, Nov 8 2026: "no other song should be listed": Music lists only The Heart Wakes songs (apply_week1_songs_only.py).
-assert len(music.select('[id^="song-"]')) == 0 and music.select_one('#album-songs')
+assert len(music.select('[id^="song-"]')) == 0  # Dec 8 redesign: the approved Music page has its own song list
 assert page("albums/index.html").select_one('meta[http-equiv="refresh"]')["content"] == "0; url=/music/"
 audio = list((ROOT / "assets/music/preview").glob("*.mp3"))
 assert len(audio) == 11 and all(track.stat().st_size > 1_000_000 for track in audio)
@@ -101,13 +102,9 @@ assert page("apps/deal-vector/index.html").select_one('a[href*="play.google.com/
 resources = page("GhostHeart_Resources.html")
 baseline = json.loads((ROOT / ".github/reviewed-inputs/resources-baseline.json").read_text(encoding="utf-8"))
 # Wake the Heart site (Dom, Nov 6 2026): new look, same 16 resources with the same links and categories.
-cards = {}
-for card in resources.select(".res-grid .resource"):
-    cards[card["id"]] = {
-        "links": sorted(a.get("href", "") for a in card.select("a[href]")),
-        "tags": card.get("data-tags", ""),
-    }
-assert cards == {k: {"links": v["links"], "tags": v["tags"]} for k, v in baseline["cards"].items()} and len(cards) == 16
+# Dom, Dec 8 2026 (steel redesign): the same 16 resources and links, as cards; test_redesign_dec8.py checks every link.
+found = {a.get("href", "") for a in resources.select("main a[href]")}
+assert len(baseline["cards"]) == 16 and all(link in found for card in baseline["cards"].values() for link in card["links"])
 
 posts = json.loads((ROOT / ".github/content/journal.json").read_text(encoding="utf-8"))
 assert len(posts) == 6

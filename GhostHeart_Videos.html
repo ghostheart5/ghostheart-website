@@ -1,53 +1,267 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://tracker.metricool.com https://www.youtube.com https://s.ytimg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://pgqaqqliefpofsktjhjq.supabase.co https://tracker.metricool.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Films | GhostHeart</title>
-<meta name="description" content="GhostHeart music videos and Shorts.">
-<link rel="canonical" href="https://www.myghostheart.com/GhostHeart_Videos.html">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Films | GhostHeart Studios</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ===== GhostHeart design tokens (same as every page) ===== */
+:root{
+  --black:#060708; --steel-1:#1b1e21; --steel-2:#0c0e10; --edge:#5d6266; --edge-hi:#8b9095;
+  --crimson:#d3231d; --crimson-hi:#ff3b2f; --silver:#e9e9e9; --text:#d7d5d2; --muted:#a9a6a2;
+  --serif:"Cinzel",Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{background:var(--black)}
+body{margin:0;color:var(--text);font:500 18px/1.4 var(--body);background:var(--noise),radial-gradient(ellipse at 50% 0,#202326 0,#0a0b0d 45%,#040505 100%)}
+a{color:inherit} img{display:block;max-width:100%}
+.wrap{max-width:1024px;margin:0 auto;padding:0 34px}
+.metal{background:linear-gradient(180deg,#fff 0%,#d9d9d9 38%,#8e9193 52%,#e6e6e6 70%,#b9bbbd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000)}
+.panel{position:relative;background:var(--noise),linear-gradient(160deg,var(--steel-1),var(--steel-2) 60%,#111316);border:1px solid var(--edge);
+  box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.9);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.panel::after{content:"";position:absolute;right:0;bottom:0;width:70px;height:2px;background:var(--crimson);box-shadow:0 0 10px var(--crimson-hi)}
+.sec-head{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:6px 16px;background:linear-gradient(90deg,#1c1f22,#0d0f11);border-top:1px solid var(--edge);border-bottom:1px solid #000}
+.sec-head::before{content:"";width:34px;height:12px;flex:none;background:repeating-linear-gradient(115deg,var(--crimson-hi) 0 5px,transparent 5px 10px);filter:drop-shadow(0 0 4px var(--crimson))}
+.sec-head h2{margin:0;font:600 clamp(17px,2.3vw,24px)/1 var(--serif);letter-spacing:.28em;color:var(--silver)}
+.sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-hi),transparent)}
+section{margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:10px 22px;text-decoration:none;font:600 13px/1 var(--serif);letter-spacing:.18em;color:#fff;border:1px solid #ff6a5f;
+  background:linear-gradient(180deg,#c51e17,#7a0c08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 12px rgba(211,35,29,.45);transition:.15s}
+.btn::after{content:"›";font-size:1.2em;line-height:.6}
+.btn:hover{background:linear-gradient(180deg,#e2291f,#8e0f0a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 20px rgba(255,59,47,.7)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--crimson-hi);outline-offset:3px}
+
+/* ===== header / nav ===== */
+.site-head{border-bottom:1px solid #2a2d30;background:linear-gradient(180deg,#101214,#08090a)}
+.site-head .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;padding-right:26px;border-right:1px solid #3d4145}
+.brand img{width:46px;height:auto;mix-blend-mode:lighten}
+.brand b{display:block;font:600 25px/1 var(--serif);letter-spacing:.04em}
+.brand small{display:block;font:500 11px/1 var(--serif);letter-spacing:.55em;color:#c8c8c8;text-align:center;margin-top:3px}
+.nav{display:flex;flex-wrap:wrap}
+.nav a{padding:6px 16px;text-decoration:none;font:500 13px/1 var(--serif);letter-spacing:.18em;color:#d9d9d9;border-left:1px solid #3d4145;position:relative}
+.nav a:first-child{border-left:0}
+.nav a[aria-current]{color:#fff}
+.nav a[aria-current]::after,.nav a:hover::after{content:"";position:absolute;left:14px;right:14px;bottom:-6px;height:2px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson-hi)}
+
+/* ===== hero (same short height as the other pages) ===== */
+.hero{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:10px;padding:14px 0 14px}
+.hero h1{margin:0;font:600 clamp(34px,4.6vw,50px)/1 var(--serif);letter-spacing:.04em}
+.hero h1+.rule{width:90px;height:3px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson);margin:5px 0 8px}
+.hero .kicker{margin:0 0 3px;font:italic 500 19px/1.2 var(--body);color:#eee}
+.hero p{margin:0;font-size:16px;line-height:1.3}
+.hero-art{border:1px solid var(--edge);clip-path:polygon(4% 0,100% 0,100% 100%,0 100%);box-shadow:0 0 30px #000}
+.hero-art img{width:100%;height:120px;object-fit:cover;object-position:35% 45%}
+
+/* ===== video frame (click to play, so YouTube loads only when asked) ===== */
+.player{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:1px solid var(--edge-hi);background:#000;cursor:pointer;overflow:hidden}
+.player img{width:100%;height:100%;object-fit:cover;filter:brightness(.85);transition:filter .3s,transform .4s}
+.player:hover img{filter:brightness(1);transform:scale(1.03)}
+.player .play{position:absolute;left:50%;top:50%;width:66px;height:46px;transform:translate(-50%,-50%);border-radius:12px;background:var(--crimson);box-shadow:0 0 20px rgba(255,59,47,.6)}
+.player .play::after{content:"";position:absolute;left:27px;top:13px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ===== featured film ===== */
+.feat{display:grid;grid-template-columns:340px 1fr;gap:0;padding:0;overflow:hidden}
+.feat .player{border:0;border-right:1px solid var(--edge)}
+.feat .txt{padding:12px 22px;align-self:center}
+.feat h3{margin:0;font:600 clamp(19px,2.2vw,23px)/1.1 var(--serif);letter-spacing:.05em}
+.chip{display:inline-block;margin:8px 0 10px;padding:5px 12px;border:1px solid var(--crimson-hi);font:600 11px/1 var(--serif);letter-spacing:.22em;color:#fff;background:rgba(211,35,29,.15)}
+.feat p{margin:0 0 10px;font-size:16px;line-height:1.3}
+.feat .chip{margin:6px 0 7px}
+.feat .btn{padding:8px 18px;font-size:12px}
+
+/* ===== all films ===== */
+.films{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.films .film{width:calc((100% - 32px)/3)}
+.film{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--edge-hi);background:#0b0c0e;position:relative;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.film .player{border:0;border-bottom:1px solid var(--edge)}
+.film .player .play{width:48px;height:34px;border-radius:9px}
+.film .player .play::after{left:19px;top:9px;border-left-width:12px;border-top-width:8px;border-bottom-width:8px}
+.film .t{padding:10px 14px 14px;display:flex;flex-direction:column;flex:1}
+.film h3{margin:0;font:600 15px/1.2 var(--serif);letter-spacing:.06em;color:var(--silver)}
+.film h3::after{content:"";display:block;width:40px;height:2px;margin:6px 0 7px;background:var(--crimson-hi)}
+.film p{margin:0 0 8px;font-size:15px;line-height:1.28;flex:1}
+.film a{font:600 11px/1 var(--serif);letter-spacing:.18em;color:var(--crimson-hi);text-decoration:none}
+.film a::after{content:" ↗"}
+.film::after{content:"";position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-right:2px solid var(--crimson);border-bottom:2px solid var(--crimson)}
+
+/* ===== the heart wakes ===== */
+.wakes{position:relative;overflow:hidden;min-height:170px;display:flex;align-items:center;border:1px solid var(--edge);
+  background:#080809 url(/assets/redesign-dec8/img/films-wakes.jpg) right center/cover no-repeat;
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.wakes::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060708 0%,rgba(6,7,8,.92) 38%,rgba(6,7,8,.25) 75%,rgba(6,7,8,0))}
+.wakes .in{position:relative;padding:22px 26px;max-width:470px}
+.wakes .chip{margin-top:0}
+.wakes h3{margin:0 0 6px;font:600 clamp(21px,2.5vw,26px)/1.1 var(--serif);letter-spacing:.05em}
+.wakes p{margin:0 0 14px;font:italic 500 18px/1.3 var(--body);color:#eee}
+
+/* ===== footer ===== */
+.foot{background:#070809;border-top:1px solid #222;margin-top:30px}
+.foot .wrap{max-width:1180px;display:flex;flex-wrap:wrap;align-items:center;gap:22px;min-height:76px}
+.foot .nav{flex:1}
+.foot .nav a{padding:6px 12px}
+.social{display:flex;gap:16px;padding-left:22px;border-left:1px solid #3d4145}
+.social a{font:600 12px/1 var(--serif);letter-spacing:.12em;text-decoration:none;color:#ddd}
+.social a:hover{color:var(--crimson-hi)}
+.legal{width:100%;text-align:center;font-size:14px;color:var(--muted);padding:0 0 16px}
+
+/* ===== tablet / phone ===== */
+@media (max-width:900px){
+  .films .film{width:calc((100% - 16px)/2)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .site-head .wrap{flex-wrap:wrap;gap:8px;padding:10px 14px}
+  .brand{border-right:0}
+  .hero{grid-template-columns:1fr}
+  .hero-art img{height:100px}
+  .feat{grid-template-columns:1fr}
+  .feat .player{border-right:0;border-bottom:1px solid var(--edge)}
+  .feat .txt{padding:14px 16px 18px}
+  .films{gap:10px}
+  .films .film{width:calc((100% - 10px)/2)}
+  .film .t{padding:8px 10px 12px}
+  .film h3{font-size:13px}
+  .film p{font-size:14px}
+  .film a{font-size:10px;letter-spacing:.1em}
+  .wakes::before{background:linear-gradient(90deg,rgba(6,7,8,.95) 0%,rgba(6,7,8,.7) 70%,rgba(6,7,8,.4))}
+  .wakes .in{padding:18px 16px}
+  .social{border:0;padding:0}
+}
+</style>
+<link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script><link rel="canonical" href="https://www.myghostheart.com/GhostHeart_Videos.html">
+<meta content="https://www.myghostheart.com/GhostHeart_Videos.html" property="og:url">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GhostHeart">
 <meta property="og:title" content="Films | GhostHeart">
 <meta property="og:description" content="GhostHeart music videos and Shorts.">
-<meta property="og:url" content="https://www.myghostheart.com/GhostHeart_Videos.html">
 <meta property="og:image" content="https://www.myghostheart.com/assets/story/ghostheart-share-1200x630.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#050505">
-<meta name="p:domain_verify" content="427845c023131887ec264df45999badc">
-<link rel="icon" href="/favicon.ico">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bebas+Neue&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/wake-v3/site.css">
-<script defer id="kitchen-strip-js" src="/assets/shared/kitchen-strip.js?v=2" data-steps="2026-11-30 16:00|Why Didn’t You Call|drIAlxNMWTo;2026-12-06 10:00|Freedom Belongs to Everyone|9OXkrmGihLk" data-until="2026-12-14 00:00"></script><script defer id="ghostheart-ga-loader" src="/assets/shared/ghostheart-ga.js" data-ga-id="G-7TK5DKFS5F"></script><script src="/assets/redesign/site.js?v=73baa1054693"></script></head>
-<body data-page="films" class="gh-refresh">
-<header class="top gh-top"><div class="wrap">
-      <a class="logo" href="/#home" aria-label="GhostHeart Studios home"><img src="/assets/wake-v3/img/logo.png" alt="GhostHeart Studios" width="126" height="46"></a>
-      <button class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false" type="button">Menu</button>
-      <nav class="menu" id="menu" aria-label="Main"><a href="/#home">Home</a><a href="/#story">GhostHeart</a><a href="/#vault">The Vault</a><a href="/here-to-help/">Work with GhostHeart</a><a href="/GhostHeart_Projects.html">Portfolio</a><a href="/#merch">Merch</a><a href="/GhostHeart_Resources.html" class="support">Find Support</a></nav>
-    </div></header><main id="main">
-<div class="view" data-view="films">
-<section>
+<meta name="description" content="GhostHeart music videos and Shorts.">
+<script defer id="ghostheart-ga-loader" src="/assets/shared/ghostheart-ga.js" data-ga-id="G-7TK5DKFS5F"></script>
+<script defer id="ghostheart-metricool-loader" src="/assets/shared/ghostheart-metricool.js"></script>
+<script defer id="gh-commercial-analytics" src="/assets/shared/ghostheart-commercial.js"></script>
+<meta name="ghostheart-design" content="steel-dec8">
+</head>
+<body>
+<header class="site-head">
 <div class="wrap">
-<div class="pagehead proj-head">
-<p class="mono" style="margin:0 0 6px">Music &amp; films / Watch</p>
-<h1><span class="chrome">Stay With</span> <span class="red">the Story.</span></h1>
+<a class="brand" href="/"><img alt="" src="/assets/redesign-dec8/img/logo-heart.jpg"/><span><b class="metal">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Main" class="nav">
+<a href="/">HOME</a>
+<a aria-current="page" href="/music/">MUSIC</a>
+<a href="/apps/">APPS</a>
+<a href="/here-to-help/">WORK</a>
+<a href="/shop/">SHOP</a>
+<a href="/GhostHeart_Resources.html">SUPPORT</a>
+</nav>
+</div>
+</header>
+<noscript id="no-script-navigation"><nav aria-label="Navigation without JavaScript" class="l-nojs-nav"><a href="/GhostHeart_Story.html">Story</a><a href="/music/index.html">Music &amp; films</a><a href="/follow/index.html">Follow by email</a><a href="/GhostHeart_Resources.html">Find support</a></nav></noscript><main class="wrap">
+<div class="hero">
+<div>
+<h1 class="metal">FILMS</h1>
+<div class="rule"></div>
+<p class="kicker">Stay with the story.</p>
 <p>Every GhostHeart music video, with a link straight to it.</p>
 </div>
-<div class="films">
-<article class="film panel" id="film-the-parts-you-hide"><div><p class="mono k">Music video</p><h3>The Parts You Hide</h3><p>A Country and Americana song, released for Trans Awareness Week.</p><div class="row"><a class="btn red" href="https://www.youtube.com/watch?v=XfF_B-_ZNxM" rel="noopener" target="_blank">Watch on YouTube ↗</a></div></div></article><article class="film panel" id="film-the-man-beneath-the-moon"><div><p class="mono k">Music video</p><h3>The Man Beneath the Moon</h3><p>Back as a new music video.</p><div class="row"><a class="btn red" href="https://www.youtube.com/watch?v=l_ftyUginiA" rel="noopener" target="_blank">Watch on YouTube ↗</a></div></div></article><article class="film panel" id="film-kitchen"><div><p class="mono k">Music video</p><h3>When It Isn’t Your Kitchen</h3><p>It follows a mother whose husband is admired all over town.</p><div class="row"><a class="btn red" href="https://www.youtube.com/watch?v=z00btt9OHWg" rel="noopener" target="_blank">Watch on YouTube ↗</a></div></div></article><article class="film panel" id="film-too-small"><div><p class="mono k">Music video</p><h3>Too Small</h3><p>Told through the eyes of a little boy in a house that does not feel safe.</p><div class="row"><a class="btn red" href="https://www.youtube.com/watch?v=-ZtyZCxKBM8" rel="noopener" target="_blank">Watch on YouTube ↗</a></div></div></article><article class="film panel" id="film-why-didnt-you-call"><div><p class="mono k">Music video</p><h3>Why Didn’t You Call</h3><p>Released for Grief Awareness Week. For the friend who was hurting, and for everyone still carrying the question.</p><div class="row"><a class="btn red" href="https://www.youtube.com/watch?v=drIAlxNMWTo" rel="noopener" target="_blank">Watch on YouTube ↗</a></div></div></article><article class="film panel" id="film-freedom-belongs-to-everyone" data-from="2026-12-06T16:00:00Z" hidden><div><p class="mono k">Music video</p><h3>Freedom Belongs to Everyone</h3><p>For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.</p><div class="row"><a class="btn red" href="https://www.youtube.com/watch?v=9OXkrmGihLk" rel="noopener" target="_blank">Watch on YouTube ↗</a></div></div></article><article class="film panel" id="film-the-heart-wakes"><div><p class="mono k">The Heart Wakes · first film</p><h3>The Heart Wakes</h3><p>The first film from the new album premiered Monday, November 9 on YouTube.</p><div class="row"><a class="btn red" href="https://www.youtube.com/@GhostHeart-M95RTK" rel="noopener" target="_blank">GhostHeart on YouTube ↗</a><a class="btn ghost" href="/music/">Music</a></div></div></article><script>(function(){var t=Date.parse("2026-12-06T16:00:00Z");function f(){var on=Date.now()>=t;[].forEach.call(document.querySelectorAll("[data-from=\"2026-12-06T16:00:00Z\"]"),function(e){e.hidden=!on})}f();var w=t-Date.now();if(w>0&&w<2147483647)setTimeout(f,w+1000)})();</script>
+<div class="hero-art"><img alt="" src="/assets/redesign-dec8/img/films-hero.jpg"/></div>
+</div>
+<!-- FEATURED FILM: the newest video (the current Featured Week) -->
+<section aria-labelledby="ff">
+<div class="sec-head"><h2 id="ff">FEATURED FILM</h2></div>
+<div class="panel feat">
+<button aria-label="Play Freedom Belongs to Everyone" class="player" data-yt="9OXkrmGihLk" type="button">
+<img alt="" src="https://i.ytimg.com/vi/9OXkrmGihLk/hqdefault.jpg"/><span class="play"></span>
+</button>
+<div class="txt">
+<h3 class="metal">FREEDOM BELONGS TO EVERYONE</h3>
+<span class="chip">MUSIC VIDEO</span>
+<p>For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.</p>
+<a class="btn" href="https://www.youtube.com/watch?v=9OXkrmGihLk">WATCH ON YOUTUBE</a>
 </div>
 </div>
 </section>
+<!-- ALL FILMS: the other five -->
+<section aria-labelledby="af">
+<div class="sec-head"><h2 id="af">ALL FILMS</h2></div>
+<div class="films">
+<div class="film">
+<button aria-label="Play The Parts You Hide" class="player" data-yt="XfF_B-_ZNxM" type="button"><img alt="" src="https://i.ytimg.com/vi/XfF_B-_ZNxM/hqdefault.jpg"/><span class="play"></span></button>
+<div class="t"><h3>THE PARTS YOU HIDE</h3><p>A Country and Americana song, released for Trans Awareness Week.</p><a href="https://www.youtube.com/watch?v=XfF_B-_ZNxM">WATCH ON YOUTUBE</a></div>
 </div>
+<div class="film">
+<button aria-label="Play The Man Beneath the Moon" class="player" data-yt="l_ftyUginiA" type="button"><img alt="" src="https://i.ytimg.com/vi/l_ftyUginiA/hqdefault.jpg"/><span class="play"></span></button>
+<div class="t"><h3>THE MAN BENEATH THE MOON</h3><p>Back as a new music video.</p><a href="https://www.youtube.com/watch?v=l_ftyUginiA">WATCH ON YOUTUBE</a></div>
+</div>
+<div class="film">
+<button aria-label="Play When It Isn’t Your Kitchen" class="player" data-yt="z00btt9OHWg" type="button"><img alt="" src="https://i.ytimg.com/vi/z00btt9OHWg/hqdefault.jpg"/><span class="play"></span></button>
+<div class="t"><h3>WHEN IT ISN’T YOUR KITCHEN</h3><p>It follows a mother whose husband is admired all over town.</p><a href="https://www.youtube.com/watch?v=z00btt9OHWg">WATCH ON YOUTUBE</a></div>
+</div>
+<div class="film">
+<button aria-label="Play Too Small" class="player" data-yt="-ZtyZCxKBM8" type="button"><img alt="" src="https://i.ytimg.com/vi/-ZtyZCxKBM8/hqdefault.jpg"/><span class="play"></span></button>
+<div class="t"><h3>TOO SMALL</h3><p>Told through the eyes of a little boy in a house that does not feel safe.</p><a href="https://www.youtube.com/watch?v=-ZtyZCxKBM8">WATCH ON YOUTUBE</a></div>
+</div>
+<div class="film">
+<button aria-label="Play Why Didn’t You Call" class="player" data-yt="drIAlxNMWTo" type="button"><img alt="" src="https://i.ytimg.com/vi/drIAlxNMWTo/hqdefault.jpg"/><span class="play"></span></button>
+<div class="t"><h3>WHY DIDN’T YOU CALL</h3><p>Released for Grief Awareness Week. For the friend who was hurting, and for everyone still carrying the question.</p><a href="https://www.youtube.com/watch?v=drIAlxNMWTo">WATCH ON YOUTUBE</a></div>
+</div>
+</div>
+</section>
+<!-- THE HEART WAKES (once) -->
+<section aria-labelledby="hw">
+<div class="sec-head"><h2 id="hw">THE HEART WAKES</h2></div>
+<div class="wakes">
+<div class="in">
+<span class="chip">FIRST FILM · NEW ALBUM</span>
+<h3 class="metal">THE HEART WAKES</h3>
+<p>The first film from the new album premiered Monday, November 9 on YouTube.</p>
+<a class="btn" href="https://www.youtube.com/@GhostHeart-M95RTK">GHOSTHEART ON YOUTUBE</a>
+</div>
+</div>
+</section>
 </main>
-<footer class="gh-footer"><div class="gh-footer-inner">
-      <div class="gh-signature"><img src="/assets/wake-v3/img/logo.png" alt="GhostHeart Studios" width="126" height="46"><p>Real stories. Real people. Same heart.</p><small>© 2026 GhostHeart Studios</small></div>
-      <nav aria-label="Explore"><a href="/#story">GhostHeart</a><a href="/#vault">The Vault</a><a href="/here-to-help/">Work with GhostHeart</a><a href="/GhostHeart_Projects.html">Portfolio</a><a href="/#merch">Merch</a><a href="/GhostHeart_Resources.html">Find Support</a></nav>
-      <nav aria-label="Stories and music"><a href="/wake-the-heart/">Wake the Heart</a><a href="/music/">Music</a><a href="/GhostHeart_Videos.html">Films</a><a href="/GhostHeart_Quotes.html">Quotes</a><a href="/GhostHeart_Version_Mission.html">The Mission</a><a href="/journal/">Behind the Songs</a></nav>
-      <nav aria-label="Follow GhostHeart"><a href="https://www.youtube.com/@GhostHeart-M95RTK">YouTube</a><a href="https://www.tiktok.com/@ghosthearted1">TikTok</a><a href="https://www.instagram.com/ghostheart131517/">Instagram</a><a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">Spotify</a><a href="/follow/">Every channel</a><a href="/GhostHeart_Privacy.html">Privacy</a></nav>
-    </div></footer><script src="/assets/wake-v3/site.js"></script>
-<link rel="stylesheet" href="/assets/redesign/core.css?v=620609bbc3ef"><link rel="stylesheet" href="/assets/redesign/pages.css?v=1541d6dcc5e8"><link rel="stylesheet" href="/assets/redesign/december-review.css?v=49da210e0824"></body>
+<footer class="foot">
+<div class="wrap">
+<a class="brand" href="/"><img alt="" src="/assets/redesign-dec8/img/logo-heart.jpg"/><span><b class="metal" style="font-size:21px">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Footer" class="nav">
+<a href="/">HOME</a>
+<a aria-current="page" href="/music/">MUSIC</a>
+<a href="/apps/">APPS</a>
+<a href="/here-to-help/">WORK</a>
+<a href="/shop/">SHOP</a>
+<a href="/GhostHeart_Resources.html">SUPPORT</a>
+</nav>
+<div class="social">
+<a href="https://www.youtube.com/@GhostHeart-M95RTK">YOUTUBE</a>
+<a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">SPOTIFY</a>
+<a href="https://www.instagram.com/ghostheart131517/">INSTAGRAM</a>
+<a href="https://www.tiktok.com/@ghosthearted1">TIKTOK</a>
+</div>
+<p class="legal">Real stories. Real people. Same heart. © 2026 GhostHeart Studios · <a href="/GhostHeart_Privacy.html">Privacy</a></p>
+</div>
+</footer>
+<script>
+// Click a thumbnail to play it here. YouTube only loads after the click.
+document.querySelectorAll('.player[data-yt]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';
+    f.title=b.getAttribute('aria-label').replace(/^Play /,'');
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;
+    var box=document.createElement('div'); box.className='player'; box.appendChild(f);
+    b.replaceWith(box);
+  });
+});
+</script>
+</body>
 </html>

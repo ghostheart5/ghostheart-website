@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>GhostHeart Studios | Apparel, Apps &amp; Website Design</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ===== GhostHeart design tokens (same as the approved Music page) ===== */
+:root{
+  --black:#060708; --steel-1:#1b1e21; --steel-2:#0c0e10; --edge:#5d6266; --edge-hi:#8b9095;
+  --crimson:#d3231d; --crimson-hi:#ff3b2f; --silver:#e9e9e9; --text:#d7d5d2; --muted:#a9a6a2;
+  --serif:"Cinzel",Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{background:var(--black)}
+body{margin:0;color:var(--text);font:500 18px/1.4 var(--body);background:var(--noise),radial-gradient(ellipse at 50% 0,#202326 0,#0a0b0d 45%,#040505 100%)}
+a{color:inherit} img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.metal{background:linear-gradient(180deg,#fff 0%,#d9d9d9 38%,#8e9193 52%,#e6e6e6 70%,#b9bbbd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000)}
+.panel{position:relative;background:var(--noise),linear-gradient(160deg,var(--steel-1),var(--steel-2) 60%,#111316);border:1px solid var(--edge);
+  box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.9);
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:11px 26px;text-decoration:none;font:600 15px/1 var(--serif);letter-spacing:.2em;color:#fff;border:1px solid #ff6a5f;
+  background:linear-gradient(180deg,#c51e17,#7a0c08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 12px rgba(211,35,29,.45);transition:.15s;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.btn::after{content:"›";font-size:1.2em;line-height:.6}
+.btn:hover{background:linear-gradient(180deg,#e2291f,#8e0f0a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 20px rgba(255,59,47,.7)}
+.btn.ghost{background:rgba(0,0,0,.45);border-color:#c9c9c9;box-shadow:none}
+.btn.ghost:hover{border-color:#fff}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--crimson-hi);outline-offset:3px}
+
+/* ===== header / nav (same as Music page) ===== */
+.site-head{border-bottom:1px solid #2a2d30;background:linear-gradient(180deg,#101214,#08090a)}
+.site-head .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;padding-right:26px;border-right:1px solid #3d4145}
+.brand img{width:46px;height:auto;mix-blend-mode:lighten}
+.brand b{display:block;font:600 25px/1 var(--serif);letter-spacing:.04em}
+.brand small{display:block;font:500 11px/1 var(--serif);letter-spacing:.55em;color:#c8c8c8;text-align:center;margin-top:3px}
+.nav{display:flex;flex-wrap:wrap}
+.nav a{padding:6px 16px;text-decoration:none;font:500 13px/1 var(--serif);letter-spacing:.18em;color:#d9d9d9;border-left:1px solid #3d4145;position:relative}
+.nav a:first-child{border-left:0}
+.nav a[aria-current]{color:#fff}
+.nav a[aria-current]::after,.nav a:hover::after{content:"";position:absolute;left:14px;right:14px;bottom:-6px;height:2px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson-hi)}
+
+/* ===== quick links bar ===== */
+.quick{display:flex;align-items:center;justify-content:center;border-bottom:1px solid #2a2d30;background:linear-gradient(180deg,#0c0d0f,#060708);position:relative}
+.quick::before,.quick::after{content:"";position:absolute;top:50%;width:14%;height:2px;background:linear-gradient(90deg,transparent,var(--crimson-hi));box-shadow:0 0 8px var(--crimson)}
+.quick::before{left:0}.quick::after{right:0;transform:scaleX(-1)}
+.quick a{display:flex;align-items:center;gap:12px;padding:12px 46px;text-decoration:none;font:500 15px/1 var(--serif);letter-spacing:.1em;color:#eee;border-left:1px solid #3d4145}
+.quick a:first-child{border-left:0}
+.quick a:hover{color:#fff;text-shadow:0 0 10px var(--crimson-hi)}
+.quick svg{width:24px;height:24px;stroke:#ddd;fill:none;stroke-width:1.4}
+.quick a::after{content:"›"}
+
+/* ===== hero ===== */
+.hero{position:relative;min-height:240px;display:flex;align-items:center;border-bottom:1px solid #2a2d30;overflow:hidden;
+  background:#050506 url(img/home-fortress.jpg) right center/auto 100% no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060708 0%,#060708 34%,rgba(6,7,8,.75) 48%,rgba(6,7,8,0) 64%)}
+.hero .wrap{position:relative;width:100%}
+.hero-copy{max-width:560px;padding:18px 0 16px}
+.hero h1{margin:0;text-align:center;width:max-content;max-width:100%}
+.hero h1 b{display:block;font:600 clamp(32px,4.2vw,48px)/1 var(--serif);letter-spacing:.03em}
+.hero h1 small{display:flex;align-items:center;gap:12px;justify-content:center;font:500 clamp(13px,1.6vw,18px)/1 var(--serif);letter-spacing:.45em;color:#ddd;margin-top:4px}
+.hero h1 small::before,.hero h1 small::after{content:"";width:54px;height:2px;background:var(--crimson-hi);box-shadow:0 0 6px var(--crimson)}
+.hero .kicker{margin:12px 0 2px;font:500 14px/1.2 var(--serif);letter-spacing:.16em;color:#eee}
+.hero p{margin:0 0 14px;font-size:17px}
+.hero .btn{padding:9px 20px;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:20px}
+.wave{display:block;width:100%;max-width:440px;height:22px;margin-top:12px}
+
+/* ===== info row: featured week / work with / daily quote ===== */
+.info{display:grid;grid-template-columns:1.2fr 1.55fr 1.05fr;gap:18px;align-items:center;margin:30px 0 26px}
+.week{display:grid;grid-template-columns:auto 1fr 78px;gap:12px;align-items:center;padding:16px 0 16px 18px;min-height:122px;text-decoration:none}
+.week svg{width:36px;height:36px;stroke:#ddd;fill:none;stroke-width:1.3}
+.week h2,.quote h2{margin:0 0 6px;font:500 16px/1 var(--serif);letter-spacing:.12em;white-space:nowrap;color:#fff}
+.week p{margin:0;font-size:15px;line-height:1.3}
+.week p b{display:block;color:#fff;font:600 15px/1.25 var(--serif);letter-spacing:.06em;margin-bottom:3px}
+.week img{height:100%;width:78px;object-fit:cover;align-self:stretch}
+.week:hover{border-color:var(--crimson-hi)}
+.work{text-align:center;padding:20px 30px 22px;min-height:150px;
+  clip-path:polygon(32px 0,calc(100% - 32px) 0,100% 32px,100% calc(100% - 32px),calc(100% - 32px) 100%,32px 100%,0 calc(100% - 32px),0 32px);
+  background:var(--noise),linear-gradient(180deg,#2a2e32,#15181b 50%,#0d0f11);border-color:var(--edge-hi)}
+.work::before,.work::after{content:"";position:absolute;bottom:14px;width:60px;height:2px;background:repeating-linear-gradient(90deg,var(--crimson-hi) 0 6px,transparent 6px 10px);transform:rotate(-38deg)}
+.work::before{left:18px}.work::after{right:18px;transform:rotate(38deg)}
+.work h2{margin:0;font:600 clamp(22px,2.6vw,31px)/1 var(--serif);letter-spacing:.12em}
+.work p{margin:8px 0 14px;font-size:17px}
+.quote{padding:18px 22px;min-height:122px;text-align:center}
+.quote h2{display:flex;align-items:center;justify-content:center;gap:14px;padding-bottom:8px;border-bottom:2px solid;border-image:linear-gradient(90deg,transparent,var(--crimson-hi),transparent) 1}
+.quote h2::before{content:"\201C";font:700 40px/.5 Georgia,serif;color:var(--crimson-hi);margin-top:12px}
+.quote blockquote{margin:10px 0 0;font:italic 500 19px/1.3 var(--body);letter-spacing:.04em;color:#eee}
+.quote small{display:block;margin-top:6px;font:500 11px/1 var(--serif);letter-spacing:.2em;color:var(--muted)}
+
+/* ===== four picture tiles ===== */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 34px}
+.tile{position:relative;display:block;text-decoration:none;border:1px solid var(--edge-hi);overflow:hidden;background:#000;
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.tile img{width:100%;aspect-ratio:368/190;object-fit:cover;transition:transform .35s,filter .35s;filter:brightness(.85)}
+.tile:hover img{transform:scale(1.05);filter:brightness(1)}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:30px 0 14px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.85) 60%);
+  font:500 clamp(18px,2vw,25px)/1 var(--serif);letter-spacing:.2em;color:#f1f1f1}
+.tile span em{font-style:normal;color:var(--crimson-hi);font-weight:700}
+.foot .nav a{padding:6px 12px}
+.tile span i{display:block;width:150px;height:2px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--crimson-hi),transparent)}
+
+/* ===== footer (same as Music page) ===== */
+.foot{background:#070809;border-top:1px solid #222}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:22px;min-height:76px}
+.foot .nav{flex:1}
+.social{display:flex;gap:16px;padding-left:22px;border-left:1px solid #3d4145}
+.social a{font:600 12px/1 var(--serif);letter-spacing:.12em;text-decoration:none;color:#ddd}
+.social a:hover{color:var(--crimson-hi)}
+.legal{width:100%;text-align:center;font-size:14px;color:var(--muted);padding:0 0 16px}
+
+/* ===== tablet / phone ===== */
+@media (max-width:980px){
+  .info{grid-template-columns:1fr 1fr}
+  .work{grid-column:1/-1;order:-1}
+  .tiles{grid-template-columns:1fr 1fr}
+  .quick a{padding:12px 20px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .site-head .wrap{flex-wrap:wrap;gap:8px;padding:10px 14px}
+  .brand{border-right:0}
+  .quick{flex-direction:column;align-items:stretch}.quick::before,.quick::after{display:none}
+  .quick a{border-left:0;border-top:1px solid #2a2d30;justify-content:center;padding:10px}
+  .hero{background-size:auto 45%;background-position:right bottom;align-items:flex-start;min-height:0}
+  .hero::before{background:linear-gradient(180deg,#060708 0%,#060708 55%,rgba(6,7,8,.4) 100%)}
+  .hero-copy{padding-bottom:100px}
+  .hero h1{width:auto}
+  .info{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr;gap:10px}
+  .tile span{font-size:15px;letter-spacing:.14em;padding:22px 0 10px}
+  .tile span i{width:80px;margin-top:6px}
+  .social{border:0;padding:0}
+}
+</style>
+<link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script></head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Main" class="nav">
+<a aria-current="page" href="index.html">HOME</a>
+<a href="music.html">MUSIC</a>
+<a href="apps.html">APPS</a>
+<a href="work.html">WORK</a>
+<a href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+</div>
+</header>
+<!-- QUICK LINKS (real: the three buttons on the live homepage) -->
+<nav aria-label="Explore GhostHeart Studios" class="quick" id="merch">
+<a href="shop.html"><svg viewbox="0 0 24 24"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"></path></svg>SHOP APPAREL</a>
+<a href="apps.html"><svg viewbox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></svg>EXPLORE APPS</a>
+<a href="work.html"><svg viewbox="0 0 24 24"><path d="m2 11 4-4 4 2 3-2 3 1 6 3-3 4-6 4-3-2-4-2-4-1z"></path><path d="m10 9 4 4M8 13l3 3"></path></svg>HIRE GHOSTHEART</a>
+  <a href="wake.html"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0"/><path d="M12 6V3M5.6 9.6 3.5 7.5M18.4 9.6l2.1-2.1"/></svg>WAKE THE HEART</a>
+</nav>
+<!-- HERO (design: fortress banner) -->
+<section class="hero" id="home">
+<div class="wrap">
+<div class="hero-copy">
+<h1><b class="metal">GHOSTHEART</b><small>STUDIOS</small></h1>
+<p class="kicker">CREATIVE VISION. TECHNICAL CRAFT.</p>
+<p>Meaningful apparel. Useful apps. Websites built for real people.</p>
+<div class="actions" id="story">
+<a class="btn" href="portfolio.html">EXPLORE OUR WORK</a>
+<a class="btn ghost" href="story.html">MEET THE CREATOR</a>
+</div>
+<svg aria-hidden="true" class="wave" id="wave" preserveaspectratio="none" viewbox="0 0 520 30"></svg>
+</div>
+</div>
+</section>
+<noscript id="no-script-navigation"><nav aria-label="Navigation without JavaScript" class="l-nojs-nav"><a href="/GhostHeart_Story.html">Story</a><a href="/music/index.html">Music &amp; films</a><a href="/follow/">Follow by email</a><a href="/GhostHeart_Resources.html">Find support</a></nav></noscript><main class="wrap">
+<!-- INFO ROW -->
+<div class="info">
+<a class="panel week" href="https://www.youtube.com/watch?v=9OXkrmGihLk" id="week">
+<svg viewbox="0 0 24 24"><rect height="16" rx="1.5" width="18" x="3" y="5"></rect><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"></path></svg>
+<div><h2>FEATURED WEEK</h2><p id="week-text"></p></div>
+<img alt="" src="img/home-week.jpg"/>
+</a>
+<div class="panel work">
+<h2 class="metal">WORK WITH GHOSTHEART</h2>
+<p>Websites. Apps. Systems. Stories. Bring me the idea you want to put into the world.</p>
+<a class="btn" href="work.html">START A PROJECT</a>
+</div>
+<div class="panel quote" id="vault">
+<h2>DAILY QUOTE</h2>
+<blockquote id="quote"></blockquote>
+<small id="quote-no"></small>
+</div>
+</div>
+<!-- FOUR TILES: each one only opens its own page -->
+<nav aria-label="Sections" class="tiles">
+<a class="tile" href="music.html"><img alt="" src="img/home-music.jpg"/><span>MUSIC <em>›</em><i></i></span></a>
+<a class="tile" href="films.html"><img alt="" src="img/home-videos.jpg"/><span>VIDEOS <em>›</em><i></i></span></a>
+<a class="tile" href="apps.html"><img alt="" src="img/home-apps.jpg"/><span>APPS <em>›</em><i></i></span></a>
+<a class="tile" href="portfolio.html"><img alt="" src="img/home-portfolio.jpg"/><span>PORTFOLIO <em>›</em><i></i></span></a>
+</nav>
+</main>
+<footer class="foot">
+<div class="wrap">
+<a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal" style="font-size:21px">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Footer" class="nav">
+<a aria-current="page" href="index.html">HOME</a>
+<a href="music.html">MUSIC</a>
+<a href="apps.html">APPS</a>
+<a href="work.html">WORK</a>
+<a href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+<div class="social" id="join-the-signal">
+<a href="https://www.youtube.com/@GhostHeart-M95RTK">YOUTUBE</a>
+<a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">SPOTIFY</a>
+<a href="https://www.instagram.com/ghostheart131517/">INSTAGRAM</a>
+<a href="https://www.tiktok.com/@ghosthearted1">TIKTOK</a>
+</div>
+<p class="legal">Real stories. Real people. Same heart. © 2026 GhostHeart Studios</p>
+</div>
+</footer>
+<script>
+/* Central time, "YYYY-MM-DD HH:MM", the same clock the live site uses */
+function centralNow(){
+  try{const p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return p.year+"-"+p.month+"-"+p.day+" "+p.hour+":"+p.minute}
+  catch(e){return new Date(Date.now()-6*36e5).toISOString().slice(0,16).replace("T"," ")}
+}
+const now = centralNow();
+
+/* ===== FEATURED WEEK: add one line per new week. The newest week whose start time has passed shows. ===== */
+const WEEKS = [
+  {from:"2026-11-15 19:00", label:"Week 02 · Trans Awareness Week", title:"The Parts You Hide", link:"https://www.youtube.com/watch?v=XfF_B-_ZNxM"},
+  {from:"2026-11-22 19:00", label:"Week 03 · When It Isn’t Your Kitchen", title:"When It Isn’t Your Kitchen", link:"https://www.youtube.com/watch?v=z00btt9OHWg"},
+  {from:"2026-11-29 19:00", label:"Week 04 · Grief Awareness Week", title:"Why Didn’t You Call", link:"https://www.youtube.com/watch?v=drIAlxNMWTo"},
+  {from:"2026-12-06 10:00", label:"Week 05 · Human Rights Day week", title:"Freedom Belongs to Everyone", link:"https://www.youtube.com/watch?v=9OXkrmGihLk"},
+];
+const wk = WEEKS.filter(w => now >= w.from).pop() || WEEKS[0];
+document.getElementById('week-text').innerHTML = `<b></b><span></span>`;
+document.querySelector('#week-text b').textContent = wk.title;
+document.querySelector('#week-text span').textContent = wk.label + " · Watch ›";
+document.getElementById('week').href = wk.link;
+
+/* ===== DAILY QUOTE: your 17 lines from the live site. A new one every day (Central time). ===== */
+const QUOTES = [
+  "Equality isn’t given; it’s reborn in the hearts of those who refuse to let it die.",
+  "You can’t fight what you don’t face.",
+  "When the promise breaks, the heart must carry it.",
+  "They call it rebellion when you love who you want.",
+  "You can’t close a revolving door, but you can get out.",
+  "You can burn every bridge behind you, but ashes don’t rebuild paths.",
+  "When the fire dies, silence becomes the loudest scream.",
+  "I gave my life so yours could live—the heart that glows is the one that gave.",
+  "Some bonds burn brighter... until they consume you.",
+  "Everyone has something to say, but gets real quiet when it’s their turn.",
+  "It doesn’t matter what they say; they couldn’t handle it anyway.",
+  "I can’t draw or sing, but these are my words, and I say what I mean.",
+  "Strength is quiet until it roars.",
+  "Even broken steel remembers first.",
+  "Love doesn’t ask permission to exist.",
+  "Truth dances in silence.",
+  "Reflection is rebellion.",
+];
+/* Day count from Dec 4, 2026, so Dec 8, 2026 shows line 5, matching the live site that day. */
+const day = Math.floor((Date.parse(now.slice(0,10)) - Date.parse("2026-12-04")) / 864e5);
+const qi = ((day % QUOTES.length) + QUOTES.length) % QUOTES.length;
+document.getElementById('quote').textContent = "“" + QUOTES[qi] + "”";
+document.getElementById('quote-no').textContent = String(qi+1).padStart(2,"0") + " / " + QUOTES.length;
+
+/* crimson waveform under the hero buttons */
+(() => { const w = document.getElementById('wave'); let s = `<line x1="0" y1="15" x2="520" y2="15" stroke="#ff3b2f" stroke-width=".7" opacity=".7"/>`;
+  for (let i = 0; i < 130; i++) { const x = i*4, mid = Math.exp(-Math.pow((i-45)/22,2)), h = 2 + mid*24*Math.abs(Math.sin(i*.9)) + Math.abs(Math.sin(i*.31))*4;
+    s += `<rect x="${x}" y="${15-h/2}" width="1.5" height="${h}" fill="#ff3b2f" opacity="${.45+mid*.55}"/>`; }
+  w.innerHTML = s; })();
+</script>
+</body>
+</html>

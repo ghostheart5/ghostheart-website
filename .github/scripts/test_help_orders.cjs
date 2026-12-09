@@ -1,7 +1,8 @@
 // Work with GhostHeart form (Wake the Heart site, Dom Nov 6 2026): "Tell me what you need" (quote request).
 // Dom, Dec 3 2026: GhostHeart does not sell custom songs and shows no price list, so the song order form is gone.
 const {chromium}=require('playwright');const assert=require('assert');(async()=>{const b=await chromium.launch();
-const base=(process.env.GHOSTHEART_TEST_BASE_URL||'http://127.0.0.1:8765')+'/here-to-help/';
+// Dom, Dec 8 2026 (steel redesign): the request form moved to Start a Project; Work With links to it.
+const base=(process.env.GHOSTHEART_TEST_BASE_URL||'http://127.0.0.1:8765')+'/start-a-project/';
 const CFG="window.GHOSTHEART_ORDERS={supabaseUrl:'https://pgqaqqliefpofsktjhjq.supabase.co',supabaseKey:'sb_publishable_test_key_123456',songPayLink:'https://buy.stripe.com/live_abc123'}";
 // 1. No custom song form, no price list, and nothing sent on arrival, even with ?pick=song or ?paid=1.
 let p=await b.newPage(); let sent=0; p.on('request',r=>{if(/supabase|stripe/.test(r.url()))sent++;});
@@ -22,26 +23,8 @@ await p.waitForFunction(()=>/Got it/i.test(document.querySelector('[data-help-st
 assert.equal(posts2[0].payload.kind,'office'); assert.equal(posts2[0].payload.email,'a@b.co');
 assert.equal(posts2[0].payload.details,'Help with: Let’s figure out the scope\nName: Sam\nNeeded by: Friday\n\nHelp me plan a launch video');
 assert.ok(['data_entry','word','resume','powerpoint','excel','writing','proofreading'].includes(posts2[0].payload.service));
-assert.deepEqual(posts2[0].payload.source,{source:'',medium:'',campaign:'',content:'',referrer:'',landing:'/here-to-help/'},'no tags on the address: only the landing page is noted'); console.log('office ok');
-// 4. Project brief (Dom, Dec 3 2026 blueprint): made on the page, sends nothing, and can be added to the request form.
-p=await b.newPage(); await p.route('**/assets/help/orders-config.js',r=>r.fulfill({contentType:'text/javascript',body:CFG}));
-let briefSent=0; await p.route('https://pgqaqqliefpofsktjhjq.supabase.co/**',r=>{briefSent++;r.fulfill({contentType:'application/json',body:'"6b6c7422-b571-4c6c-9923-bbb35058b7b0"',headers:{'access-control-allow-origin':'*'}})});
-await p.goto(base); await p.click('#gh-web-packages [data-brief]'); await p.locator('#gm-brief').waitFor({state:'visible'});
-assert.equal(await p.locator('#brief-service').inputValue(),'web_design');
-await p.click('#brief-form button[type=submit]'); assert.match(await p.locator('#brief-error').innerText(),/project name/i);
-await p.fill('#brief-name','Corner Bakery'); await p.fill('#brief-goal','Help neighbors order bread online'); await p.click('#brief-form button[type=submit]');
-assert.match(await p.locator('#brief-preview').innerText(),/Project: Corner Bakery[\s\S]*Starting point: A website or digital experience[\s\S]*Help neighbors order bread online/);
-assert.match(await p.locator('#brief-status').innerText(),/Nothing has been sent/);
-await p.click('#brief-use'); await p.locator('#gm-brief').waitFor({state:'hidden'});
-assert.equal(await p.locator('#h-kind').inputValue(),'web_design');
-assert.equal(await p.locator('#h-about').inputValue(),'Project: Corner Bakery\n\nWhat it should help someone do:\nHelp neighbors order bread online\n\nWhat I already have:\nTo be discussed.');
-assert.equal(await p.evaluate(()=>document.activeElement.id),'h-email'); assert.match(await p.locator('#gm-brief-added').innerText(),/Nothing has been sent yet/);
-assert.equal(briefSent,0,'a brief sends nothing until the visitor presses Send');
-await p.fill('#h-email','a@b.co'); await p.click('[data-help-submit]');
-await p.waitForFunction(()=>/Got it/i.test(document.querySelector('[data-help-status-title]').textContent)); assert.equal(briefSent,1);
-// A project page's "Build something like this" link opens the brief on the right service.
-await p.goto(base+'?brief=2#ask'); await p.locator('#gm-brief').waitFor({state:'visible'});
-assert.equal(await p.locator('#brief-service').inputValue(),'work_system'); console.log('project brief ok');
+assert.deepEqual(posts2[0].payload.source,{source:'',medium:'',campaign:'',content:'',referrer:'',landing:'/start-a-project/'},'no tags on the address: only the landing page is noted'); console.log('office ok');
+// 4. The project brief builder was not part of the approved redesign (Dec 8 2026); the request form takes the details.
 // 4c. Ready form shows no status/warning box until there is news.
 p=await b.newPage(); await p.goto(base); assert.equal(await p.locator('[data-order-status]').isVisible(),false,'no warning box on a ready form'); console.log('no warning box ok');
 await b.close();})().catch(e=>{console.error(e);process.exit(1)});

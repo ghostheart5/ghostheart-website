@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Shop | GhostHeart Studios</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ===== GhostHeart design tokens (same as Home, Music, Apps, Work) ===== */
+:root{
+  --black:#060708; --steel-1:#1b1e21; --steel-2:#0c0e10; --edge:#5d6266; --edge-hi:#8b9095;
+  --crimson:#d3231d; --crimson-hi:#ff3b2f; --silver:#e9e9e9; --text:#d7d5d2; --muted:#a9a6a2;
+  --serif:"Cinzel",Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{background:var(--black)}
+body{margin:0;color:var(--text);font:500 18px/1.4 var(--body);background:var(--noise),radial-gradient(ellipse at 50% 0,#202326 0,#0a0b0d 45%,#040505 100%)}
+a{color:inherit} img{display:block;max-width:100%}
+.wrap{max-width:1024px;margin:0 auto;padding:0 34px}
+.metal{background:linear-gradient(180deg,#fff 0%,#d9d9d9 38%,#8e9193 52%,#e6e6e6 70%,#b9bbbd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000)}
+.panel{position:relative;background:var(--noise),linear-gradient(160deg,var(--steel-1),var(--steel-2) 60%,#111316);border:1px solid var(--edge);
+  box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.9);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.panel::after{content:"";position:absolute;right:0;bottom:0;width:70px;height:2px;background:var(--crimson);box-shadow:0 0 10px var(--crimson-hi)}
+.sec-head{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:6px 16px;background:linear-gradient(90deg,#1c1f22,#0d0f11);border-top:1px solid var(--edge);border-bottom:1px solid #000}
+.sec-head::before{content:"";width:34px;height:12px;flex:none;background:repeating-linear-gradient(115deg,var(--crimson-hi) 0 5px,transparent 5px 10px);filter:drop-shadow(0 0 4px var(--crimson))}
+.sec-head h2{margin:0;font:600 clamp(17px,2.3vw,24px)/1 var(--serif);letter-spacing:.28em;color:var(--silver)}
+.sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-hi),transparent)}
+section{margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:10px 24px;text-decoration:none;font:600 14px/1 var(--serif);letter-spacing:.2em;color:#fff;border:1px solid #ff6a5f;
+  background:linear-gradient(180deg,#c51e17,#7a0c08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 12px rgba(211,35,29,.45);transition:.15s}
+.btn::after{content:"›";font-size:1.2em;line-height:.6}
+.btn:hover{background:linear-gradient(180deg,#e2291f,#8e0f0a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 20px rgba(255,59,47,.7)}
+.btn.ghost{background:rgba(0,0,0,.35);border-color:#c9c9c9;box-shadow:none}
+.btn.ghost::after{content:none}
+.btn.ghost:hover{border-color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--crimson-hi);outline-offset:3px}
+
+/* ===== header / nav ===== */
+.site-head{border-bottom:1px solid #2a2d30;background:linear-gradient(180deg,#101214,#08090a)}
+.site-head .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;padding-right:26px;border-right:1px solid #3d4145}
+.brand img{width:46px;height:auto;mix-blend-mode:lighten}
+.brand b{display:block;font:600 25px/1 var(--serif);letter-spacing:.04em}
+.brand small{display:block;font:500 11px/1 var(--serif);letter-spacing:.55em;color:#c8c8c8;text-align:center;margin-top:3px}
+.nav{display:flex;flex-wrap:wrap}
+.nav a{padding:6px 16px;text-decoration:none;font:500 13px/1 var(--serif);letter-spacing:.18em;color:#d9d9d9;border-left:1px solid #3d4145;position:relative}
+.nav a:first-child{border-left:0}
+.nav a[aria-current]{color:#fff}
+.nav a[aria-current]::after,.nav a:hover::after{content:"";position:absolute;left:14px;right:14px;bottom:-6px;height:2px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson-hi)}
+
+/* ===== hero (same short height as Music, Apps, Work) ===== */
+.hero{display:grid;grid-template-columns:300px 1fr;align-items:center;gap:10px;padding:14px 0 14px}
+.hero h1{margin:0;font:600 clamp(34px,4.6vw,50px)/1 var(--serif);letter-spacing:.02em}
+.hero h1+.rule{width:90px;height:3px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson);margin:5px 0 8px}
+.hero p{margin:0;font:italic 500 17px/1.3 var(--body)}
+.hero-art{border:1px solid var(--edge);clip-path:polygon(4% 0,100% 0,100% 100%,0 100%);box-shadow:0 0 30px #000}
+.hero-art img{width:100%;height:120px;object-fit:cover}
+
+/* ===== featured drop ===== */
+.drop{display:grid;grid-template-columns:200px 1fr;gap:0;padding:0;overflow:hidden}
+.drop img{width:100%;height:100%;min-height:0;max-height:200px;object-fit:cover}
+.drop .txt{padding:16px 26px;align-self:center}
+.drop h3{margin:0;font:600 clamp(22px,2.6vw,27px)/1.05 var(--serif);letter-spacing:.06em}
+.chip{display:inline-block;margin:7px 0 8px;padding:5px 12px;border:1px solid var(--crimson-hi);font:600 11px/1 var(--serif);letter-spacing:.24em;color:#fff;background:rgba(211,35,29,.15)}
+.drop p{margin:0 0 12px;font-size:16px}
+
+/* ===== product links (pills) ===== */
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;text-decoration:none;font:600 11px/1 var(--serif);letter-spacing:.12em;color:#eee;
+  border:1px solid #6b7075;background:rgba(0,0,0,.4);transition:.15s}
+.pill::after{content:"›";color:var(--crimson-hi);font-size:1.2em;line-height:.6}
+.pill:hover{border-color:var(--crimson-hi);color:#fff;box-shadow:0 0 10px rgba(255,59,47,.35)}
+.pill[hidden]{display:none}
+
+/* ===== filter row ===== */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.filters button{cursor:pointer;padding:7px 12px;font:600 11px/1 var(--serif);letter-spacing:.14em;color:#d9d9d9;background:#0b0c0e;border:1px solid #4a4e52}
+.filters button:hover{border-color:#bbb;color:#fff}
+.filters button[aria-pressed="true"]{color:#fff;border-color:var(--crimson-hi);background:linear-gradient(180deg,#7a0c08,#3d0704);box-shadow:0 0 10px rgba(211,35,29,.4)}
+.filters .count{margin-left:auto;font:italic 500 16px/1 var(--body);color:var(--muted)}
+
+/* ===== collections ===== */
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.col{display:flex;flex-direction:column;border:1px solid var(--edge-hi);background:#0b0c0e;position:relative;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.col[hidden]{display:none}
+.col img{width:100%;height:150px;object-fit:cover}
+.col .t{flex:1;padding:12px 14px 14px;display:flex;flex-direction:column}
+.col h3{margin:0;font:600 15px/1.2 var(--serif);letter-spacing:.08em;color:var(--silver)}
+.col h3::after{content:"";display:block;width:46px;height:2px;margin:7px 0 8px;background:var(--crimson-hi)}
+.col p{margin:0 0 10px;font-size:15px;line-height:1.28;flex:1}
+.col::after{content:"";position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-right:2px solid var(--crimson);border-bottom:2px solid var(--crimson)}
+.shopnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:16px 0 0;font-size:16px;color:var(--muted)}
+
+/* ===== footer ===== */
+.foot{background:#070809;border-top:1px solid #222;margin-top:30px}
+.foot .wrap{max-width:1180px;display:flex;flex-wrap:wrap;align-items:center;gap:22px;min-height:76px}
+.foot .nav{flex:1}
+.foot .nav a{padding:6px 12px}
+.social{display:flex;gap:16px;padding-left:22px;border-left:1px solid #3d4145}
+.social a{font:600 12px/1 var(--serif);letter-spacing:.12em;text-decoration:none;color:#ddd}
+.social a:hover{color:var(--crimson-hi)}
+.legal{width:100%;text-align:center;font-size:14px;color:var(--muted);padding:0 0 16px}
+
+/* ===== tablet / phone ===== */
+@media (max-width:900px){
+  .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .site-head .wrap{flex-wrap:wrap;gap:8px;padding:10px 14px}
+  .brand{border-right:0}
+  .hero{grid-template-columns:1fr}
+  .hero-art img{height:100px}
+  .drop{grid-template-columns:110px 1fr}
+  .drop img{max-height:none}
+  .drop .txt{padding:12px 14px}
+  .drop p{font-size:15px}
+  .cols{gap:10px}
+  .col img{height:110px}
+  .col .t{padding:10px 10px 12px}
+  .col h3{font-size:13px}
+  .col p{font-size:14px}
+  .pill{padding:5px 7px;font-size:10px;letter-spacing:.06em;white-space:nowrap}
+  .filters .count{width:100%;margin:2px 0 0}
+  .social{border:0;padding:0}
+}
+</style>
+<link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script></head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Main" class="nav">
+<a href="index.html">HOME</a>
+<a href="music.html">MUSIC</a>
+<a href="apps.html">APPS</a>
+<a href="work.html">WORK</a>
+<a aria-current="page" href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+</div>
+</header>
+<noscript id="no-script-navigation"><nav aria-label="Navigation without JavaScript" class="l-nojs-nav"><a href="/GhostHeart_Story.html">Story</a><a href="/music/index.html">Music &amp; films</a><a href="/follow/index.html">Follow by email</a><a href="/GhostHeart_Resources.html">Find support</a></nav></noscript><main class="wrap">
+<div class="hero">
+<div>
+<h1 class="metal">SHOP</h1>
+<div class="rule"></div>
+<p>Original GhostHeart designs, grouped by collection.</p>
+</div>
+<div class="hero-art"><img alt="" src="img/shop-hero.jpg"/></div>
+</div>
+<!-- FEATURED DROP: newest collection -->
+<section aria-labelledby="fd">
+<div class="sec-head"><h2 id="fd">FEATURED DROP</h2></div>
+<div class="panel drop">
+<img alt="Call Me, I Will Answer: the Neon and Street lettering in purple on black" src="https://www.myghostheart.com/assets/protector/merch-call-me.jpg"/>
+<div class="txt">
+<h3 class="metal">CALL ME, I WILL ANSWER</h3>
+<span class="chip">NEW DROP</span>
+<p>Purple on black. CALL ME, I WILL ANSWER on the front and #988 on the back, in two looks: Neon and Street.</p>
+<div class="pills">
+<a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-neon-tee">NEON TEE</a>
+<a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-street-tee">STREET TEE</a>
+<a class="pill" data-type="sweat" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-neon-sweatshirt">NEON SWEATSHIRT</a>
+<a class="pill" data-type="sweat" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-street-sweatshirt">STREET SWEATSHIRT</a>
+</div>
+</div>
+</div>
+</section>
+<!-- COLLECTIONS with a slim filter row -->
+<section aria-labelledby="cl">
+<div class="sec-head"><h2 id="cl">THE COLLECTIONS</h2></div>
+<div aria-label="Filter by product type" class="filters" role="group">
+<button aria-pressed="true" data-f="all" type="button">ALL</button>
+<button aria-pressed="false" data-f="tee" type="button">TEES</button>
+<button aria-pressed="false" data-f="sweat" type="button">SWEATSHIRTS &amp; HOODIES</button>
+<button aria-pressed="false" data-f="beanie" type="button">BEANIES</button>
+<button aria-pressed="false" data-f="mug" type="button">MUGS</button>
+<button aria-pressed="false" data-f="sticker" type="button">STICKERS</button>
+<button aria-pressed="false" data-f="poster" type="button">POSTERS</button>
+<span aria-live="polite" class="count"><span id="n">22</span> products</span>
+</div>
+<div class="cols">
+<article class="col">
+<img alt="Freedom Belongs to Everyone in red, white and blue: the Neon, Street and Heart designs" src="https://www.myghostheart.com/assets/protector/merch-freedom.jpg"/>
+<div class="t">
+<h3>FREEDOM BELONGS TO EVERYONE</h3>
+<p>Red, white and blue, from the song of the same name, on a black cuffed beanie and a black mug. Three looks: Neon, Street and Heart.</p>
+<div class="pills">
+<a class="pill" data-type="beanie" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-neon-2">NEON BEANIE</a>
+<a class="pill" data-type="beanie" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-street-2">STREET BEANIE</a>
+<a class="pill" data-type="beanie" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-heart-2">HEART BEANIE</a>
+<a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-neon">NEON MUG</a>
+<a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-street">STREET MUG</a>
+<a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-heart">HEART MUG</a>
+</div>
+</div>
+</article>
+
+<!-- VETERANS TRIBUTE MERCH (Dom, Dec 2, 2026) --><article class="col">
+        <img src="https://www.myghostheart.com/assets/protector/merch-ttws.jpg" alt="To Those Who Served in worn steel and crimson letters, a heartbeat line, and You shouldn’t stand alone">
+        <div class="t">
+          <h3>TO THOSE WHO SERVED</h3>
+          <p>A veterans tribute. TO THOSE WHO SERVED in worn steel and crimson, with a heartbeat line and “You shouldn’t stand alone.”</p>
+          <div class="pills">
+            <a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-heavyweight-tee">HEAVYWEIGHT TEE</a>
+            <a class="pill" data-type="sweat" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-hoodie">HOODIE</a>
+            <a class="pill" data-type="poster" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-poster">POSTER</a>
+            <a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-black-mug-11-oz">MUG</a>
+            <a class="pill" data-type="sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-sticker">STICKER</a>
+          </div>
+        </div>
+      </article><!-- /VETERANS TRIBUTE MERCH -->
+<article class="col">
+<img alt="A cracked crimson heart glowing on black" src="https://www.myghostheart.com/assets/protector/merch-cracked-heart.jpg"/>
+<div class="t">
+<h3>THE CRACKED HEART</h3>
+<p>The cracked crimson heart GhostHeart wears on his chest.</p>
+<div class="pills">
+<a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/ghostheart-cracked-heart-heavyweight-tee">HEAVYWEIGHT TEE</a>
+<a class="pill" data-type="sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/ghostheart-cracked-heart-sticker">STICKER</a>
+</div>
+</div>
+</article>
+<article class="col">
+<img alt="Trans Heart tee: a cracked heart in light blue, pink and white with paint drips" src="https://www.myghostheart.com/assets/protector/merch-trans-heart.jpg"/>
+<div class="t">
+<h3>TRANS HEART</h3>
+<p>A cracked heart in the trans flag colors, light blue, pink and white, with paint drips and a crack down the middle.</p>
+<div class="pills">
+<a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-heavyweight-tee">HEAVYWEIGHT TEE</a>
+<a class="pill" data-type="sweat" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-hoodie">HOODIE</a>
+<a class="pill" data-type="poster" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-poster">POSTER</a>
+<a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-black-mug-11-oz">MUG</a>
+<a class="pill" data-type="sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-sticker">STICKER</a>
+</div>
+</div>
+</article>
+</div>
+<div class="shopnote">
+<span>Fourthwall lists current prices, sizes and shipping.</span>
+<a class="btn" href="https://ghostheart-studios-shop.fourthwall.com/">OPEN FOURTHWALL SHOP</a>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal" style="font-size:21px">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Footer" class="nav">
+<a href="index.html">HOME</a>
+<a href="music.html">MUSIC</a>
+<a href="apps.html">APPS</a>
+<a href="work.html">WORK</a>
+<a aria-current="page" href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+<div class="social">
+<a href="https://www.youtube.com/@GhostHeart-M95RTK">YOUTUBE</a>
+<a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">SPOTIFY</a>
+<a href="https://www.instagram.com/ghostheart131517/">INSTAGRAM</a>
+<a href="https://www.tiktok.com/@ghosthearted1">TIKTOK</a>
+</div>
+<p class="legal">Real stories. Real people. Same heart. © 2026 GhostHeart Studios</p>
+</div>
+</footer>
+<script>
+// Product-type filter: shows only matching product links; hides a collection with none.
+(function(){
+  var btns=document.querySelectorAll('.filters button'), n=document.getElementById('n');
+  function apply(f){
+    var shown=0;
+    document.querySelectorAll('.pill[data-type]').forEach(function(p){
+      var on=(f==='all'||p.dataset.type===f); p.hidden=!on; if(on) shown++;
+    });
+    document.querySelectorAll('.col').forEach(function(c){
+      c.hidden=!c.querySelector('.pill[data-type]:not([hidden])');
+    });
+    n.textContent=shown;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f?'true':'false')});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.f)})});
+})();
+</script>
+</body>
+</html>

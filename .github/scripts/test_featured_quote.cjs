@@ -48,14 +48,13 @@ const site=fs.readFileSync('assets/wake-v3/site.js','utf8');
 assert.deepEqual(JSON.parse(site.match(/var quotes=(\[.*?\]);/s)[1]), quotes);
 assert(site.includes('timeZone:"America/Chicago"'));
 assert(site.includes('Math.floor(Date.UTC(parts.year,parts.month-1,parts.day)/86400000)'));
-assert(fs.readFileSync('index.html','utf8').includes('data-daily-quote'));
-// Protected by GhostHeart home (Dom, Nov 11 2026): the same 17 lines on the same Central-time schedule.
-const home=fs.readFileSync('index.html','utf8');
-assert.deepEqual(JSON.parse(home.match(/\(function\(\)\{var q=(\[.*?\]),MON=/s)[1]), quotes);
-assert(home.includes('Math.floor(Date.UTC(p.year,p.month-1,p.day)/86400000)'));
+// Dom, Dec 8 2026 (steel redesign): the Quote Vault page carries the same 17 lines, in order, for its #quote-NN links.
+const vault=fs.readFileSync('GhostHeart_Quotes.html','utf8');
+assert.deepEqual(JSON.parse(vault.match(/var Q=(\[.*?\]);/s)[1]), quotes);
 // Start Here retired 2026-11-01 (Dom): it only repeated Home and Enter My World.
 assert(fs.readFileSync('start/index.html','utf8').includes('content="0; url=/"'));
 const films=fs.readFileSync('GhostHeart_Videos.html','utf8');
 // Dom, Nov 8 2026: older songs (Cruel included) are off the site; Films points to The Heart Wakes premiere.
-assert(!films.includes('id="film-cruel"') && films.includes('id="film-the-heart-wakes"'));
-console.log('PASS: 32 timezone/boundary cases, unchanged 17 quotes, quote links, same 17 lines on the home page; Films still has The Heart Wakes premiere.');
+// Dec 8 2026 redesign: The Heart Wakes film is the #hw section.
+assert(!films.includes('id="film-cruel"') && films.includes('id="hw"'));
+console.log('PASS: 32 timezone/boundary cases, unchanged 17 quotes, quote links, same 17 lines on the Quote Vault page; Films still has The Heart Wakes premiere.');
