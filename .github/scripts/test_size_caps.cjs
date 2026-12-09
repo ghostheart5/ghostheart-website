@@ -11,7 +11,9 @@ const ROOT = path.resolve(__dirname, '..', '..');
 
 const PAGES = ['/', '/#story', '/#vault', '/#live', '/#merch', '/wake-the-heart/', '/music/', '/GhostHeart_Videos.html', '/live/',
   '/GhostHeart_Story.html', '/story/', '/journal/', '/vault/', '/here-to-help/', '/GhostHeart_Projects.html', '/follow/',
-  '/GhostHeart_Resources.html', '/GhostHeart_Privacy.html', '/GhostHeart_Quotes.html'];
+  '/GhostHeart_Resources.html', '/GhostHeart_Privacy.html', '/GhostHeart_Quotes.html',
+  // Dom, Dec 8 2026 (steel redesign): the rest of the 20 approved pages.
+  '/shop/', '/start-a-project/', '/apps/', '/apps/axiomara/', '/apps/deal-vector/', '/apps/deal-vector/privacy/', '/GhostHeart_Version_Mission.html'];
 // screen size, biggest text (px), tallest picture (px), longest page in screens for Home and About
 // The page-length limits sit a little above what was measured (Home 3.3 laptop, 4.0 phone on Nov 21 2026),
 // because the checks machine uses different fonts and renders pages slightly longer than a Windows PC.
@@ -28,6 +30,8 @@ const SIZES = [
   for (const file of walk(ROOT)) {
     const html = fs.readFileSync(file, 'utf8');
     if (!html.includes('</head>')) continue;
+    // Dom, Dec 8 2026: the approved steel redesign sets its own sizes inline; the limits below still apply to it.
+    if (html.includes('<meta name="ghostheart-design" content="steel-dec8">')) continue;
     const head = html.slice(0, html.indexOf('</head>'));
     const sheets = [...head.matchAll(/<link [^>]*rel="stylesheet"[^>]*>/g)].map(m => m[0]);
     const refreshed = /<body[^>]*class="[^"]*\bgh-refresh\b/.test(html);

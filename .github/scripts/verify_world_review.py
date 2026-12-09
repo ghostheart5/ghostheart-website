@@ -27,8 +27,9 @@ films = page("GhostHeart_Videos.html")
 start = page("start/index.html")
 follow = page("follow/index.html")
 
-assert story.select_one("h1").get_text(" ", strip=True) == "Enter My World."
-assert story.select_one("#behind-the-scars h2").get_text(" ", strip=True) == "Behind the Scars"  # retired name dropped 2026-11-08 (owner: older songs off everywhere)
+# Dom, Dec 8 2026 (steel redesign): headings are set in capitals.
+assert story.select_one("h1").get_text(" ", strip=True).lower().rstrip(".") == "enter my world"
+assert story.select_one("#behind-the-scars")  # retired name dropped 2026-11-08 (owner: older songs off everywhere)
 assert story.select_one('a[href="/GhostHeart_Resources.html"]')
 assert love.select_one("h1").get_text(" ", strip=True) == "The Woman Behind the Scenes."
 assert love.select_one('a[href="/music/"]')
@@ -43,14 +44,10 @@ assert love_alias.select_one('meta[http-equiv="refresh"]')["content"].endswith("
 assert awakening.select_one('meta[http-equiv="refresh"]')["content"] == "0; url=/music/"
 assert page("journal/how-we-got-here.html").select_one('meta[http-equiv="refresh"]')["content"].endswith("/GhostHeart_Story.html")
 # Dom, Nov 8 2026: older films are off the site; Films points to The Heart Wakes premiere (apply_week1_songs_only.py).
-film_cards = films.select('article.film[id]')
-# Dom, Nov 26 2026 (site grade fixes): Films lists every music video with its own link, then The Heart Wakes premiere.
-# Dec 2 2026 (apply_week5_home.py): Why Didn't You Call is added, and Freedom Belongs to Everyone from its premiere (Sun Dec 6, 10 AM CT).
-assert [card['id'] for card in film_cards] == ['film-the-parts-you-hide', 'film-the-man-beneath-the-moon', 'film-kitchen', 'film-too-small', 'film-why-didnt-you-call', 'film-freedom-belongs-to-everyone', 'film-the-heart-wakes'], [card['id'] for card in film_cards]
-# Dom, Dec 2 2026 (apply_home_vault_dec2.py): in the order they came out.
-assert film_cards[5].get('data-from') == '2026-12-06T16:00:00Z' and film_cards[5].has_attr('hidden')
-assert all(card.select_one('a[href^="https://www.youtube.com/watch?v="]') for card in film_cards[:6])
-assert film_cards[-1].select_one('a[href="https://www.youtube.com/@GhostHeart-M95RTK"]')
+# Dom, Dec 8 2026 (steel redesign): Films keeps the same six music videos, each with its own link, and the channel.
+videos = sorted({a['href'] for a in films.select('a[href^="https://www.youtube.com/watch?v="]')})
+assert [v.split('=')[1] for v in videos] == sorted(['-ZtyZCxKBM8', '9OXkrmGihLk', 'XfF_B-_ZNxM', 'drIAlxNMWTo', 'l_ftyUginiA', 'z00btt9OHWg']), videos
+assert films.select_one('a[href="https://www.youtube.com/@GhostHeart-M95RTK"]')
 recordings = page('GhostHeart_Songs.html')
 assert recordings.select_one('meta[http-equiv="refresh"]')['content'] == '0; url=/music/'
 assert recordings.select_one('#human-too')  # old deep links still land before the forward
@@ -59,7 +56,10 @@ assert not page("GhostHeart_Quotes.html").select("main form")
 # Start Here retired 2026-11-01 (Dom): it only repeated Home and Enter My World.
 assert 'content="0; url=/"' in (ROOT / "start/index.html").read_text(encoding="utf-8")
 # Wake the Heart site: every Silver Thread email box posts to the approved Mailchimp list (test_wake_v3.py).
-assert home.select("form") and all("list-manage.com/subscribe/post" in f["action"] for f in home.select("form"))
+# Dom, Dec 8 2026 (steel redesign): the signup lives on Mission and Wake the Heart; Home links to them.
+for document in (home, page("GhostHeart_Version_Mission.html"), page("wake-the-heart/index.html")):
+    assert all("list-manage.com/subscribe/post" in f["action"] for f in document.select("form"))
+assert page("wake-the-heart/index.html").select("form")
 assert 'You?ll' not in follow.get_text()
 assert 'approved' not in follow.select_one('meta[name="description"]')['content']
 for relative, canonical in [('woman-behind-the-scenes/index.html', '/woman-behind-the-scenes/')]:

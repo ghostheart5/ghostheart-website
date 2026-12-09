@@ -1,58 +1,294 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://tracker.metricool.com https://www.youtube.com https://s.ytimg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://pgqaqqliefpofsktjhjq.supabase.co https://tracker.metricool.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How’s Your Heart? | GhostHeart Vault</title>
-<meta name="description" content="The Heart Dial: tell GhostHeart how you feel and get one song, film, line or reading from the Vault, and why it fits.">
-<link rel="canonical" href="https://www.myghostheart.com/vault/">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>How’s Your Heart? | GhostHeart Studios</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ===== GhostHeart design tokens (same as every page) ===== */
+:root{
+  --black:#060708; --steel-1:#1b1e21; --steel-2:#0c0e10; --edge:#5d6266; --edge-hi:#8b9095;
+  --crimson:#d3231d; --crimson-hi:#ff3b2f; --silver:#e9e9e9; --text:#d7d5d2; --muted:#a9a6a2;
+  --serif:"Cinzel",Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{background:var(--black)}
+body{margin:0;color:var(--text);font:500 18px/1.4 var(--body);background:var(--noise),radial-gradient(ellipse at 50% 0,#202326 0,#0a0b0d 45%,#040505 100%)}
+a{color:inherit} img{display:block;max-width:100%}
+.wrap{max-width:1024px;margin:0 auto;padding:0 34px}
+.metal{background:linear-gradient(180deg,#fff 0%,#d9d9d9 38%,#8e9193 52%,#e6e6e6 70%,#b9bbbd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000)}
+.panel{position:relative;background:var(--noise),linear-gradient(160deg,var(--steel-1),var(--steel-2) 60%,#111316);border:1px solid var(--edge);
+  box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.9);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.panel::after{content:"";position:absolute;right:0;bottom:0;width:70px;height:2px;background:var(--crimson);box-shadow:0 0 10px var(--crimson-hi)}
+.sec-head{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:6px 16px;background:linear-gradient(90deg,#1c1f22,#0d0f11);border-top:1px solid var(--edge);border-bottom:1px solid #000}
+.sec-head::before{content:"";width:34px;height:12px;flex:none;background:repeating-linear-gradient(115deg,var(--crimson-hi) 0 5px,transparent 5px 10px);filter:drop-shadow(0 0 4px var(--crimson))}
+.sec-head h2{margin:0;font:600 clamp(17px,2.3vw,24px)/1 var(--serif);letter-spacing:.24em;color:var(--silver)}
+.sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-hi),transparent)}
+section{margin:0 0 24px}
+.lead{margin:0 0 12px;font-size:19px;line-height:1.3;color:#eee}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:10px 22px;text-decoration:none;font:600 13px/1 var(--serif);letter-spacing:.18em;color:#fff;border:1px solid #ff6a5f;
+  background:linear-gradient(180deg,#c51e17,#7a0c08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 12px rgba(211,35,29,.45);transition:.15s;cursor:pointer}
+.btn::after{content:"›";font-size:1.2em;line-height:.6}
+.btn:hover{background:linear-gradient(180deg,#e2291f,#8e0f0a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 20px rgba(255,59,47,.7)}
+.btn.ghost{background:linear-gradient(180deg,#24272a,#0e1012);border-color:var(--edge-hi);box-shadow:none}
+.btn.ghost:hover{border-color:var(--crimson-hi)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--crimson-hi);outline-offset:3px}
+
+/* ===== header / nav ===== */
+.site-head{border-bottom:1px solid #2a2d30;background:linear-gradient(180deg,#101214,#08090a)}
+.site-head .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;padding-right:26px;border-right:1px solid #3d4145}
+.brand img{width:46px;height:auto;mix-blend-mode:lighten}
+.brand b{display:block;font:600 25px/1 var(--serif);letter-spacing:.04em}
+.brand small{display:block;font:500 11px/1 var(--serif);letter-spacing:.55em;color:#c8c8c8;text-align:center;margin-top:3px}
+.nav{display:flex;flex-wrap:wrap}
+.nav a{padding:6px 16px;text-decoration:none;font:500 13px/1 var(--serif);letter-spacing:.18em;color:#d9d9d9;border-left:1px solid #3d4145;position:relative}
+.nav a:first-child{border-left:0}
+.nav a[aria-current]{color:#fff}
+.nav a[aria-current]::after,.nav a:hover::after{content:"";position:absolute;left:14px;right:14px;bottom:-6px;height:2px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson-hi)}
+
+/* ===== hero ===== */
+.hero{display:grid;grid-template-columns:1fr 330px;align-items:center;gap:22px;padding:16px 0}
+.hero .id{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.hero .id img{width:64px;height:64px;border-radius:14px;border:1px solid var(--edge-hi);box-shadow:0 0 16px rgba(211,35,29,.35)}
+.hero h1{margin:0;font:700 clamp(32px,4.4vw,46px)/1 var(--serif);letter-spacing:.04em}
+.hero .tag{margin:4px 0 0;font:italic 500 20px/1.2 var(--body);color:#eee}
+.hero p.intro{margin:8px 0 12px;font-size:17px;line-height:1.3}
+.hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.hero .price{font:600 11px/1.3 var(--serif);letter-spacing:.14em;color:var(--muted)}
+.hero-art{border:1px solid var(--edge);clip-path:polygon(6% 0,100% 0,100% 100%,0 100%);box-shadow:0 0 30px #000}
+.hero-art img{width:100%;height:190px;object-fit:cover;object-position:center}
+
+/* ===== phone screens (click to enlarge) ===== */
+.shot{display:block;padding:0;border:1px solid var(--edge-hi);background:#000;cursor:zoom-in;border-radius:14px;overflow:hidden;box-shadow:0 0 18px rgba(0,0,0,.9);transition:.2s}
+.shot:hover{border-color:var(--crimson-hi);box-shadow:0 0 18px rgba(255,59,47,.45)}
+.shot img{width:100%;height:auto}
+.inside{display:flex;justify-content:center;gap:40px;padding:14px}
+.inside figure{margin:0;width:135px;text-align:center}
+.inside figcaption{margin-top:8px;font:600 12px/1 var(--serif);letter-spacing:.2em;color:var(--silver)}
+
+/* ===== calculator ===== */
+.calc{display:grid;grid-template-columns:1.2fr 1fr;gap:0;padding:0}
+.calc .in{padding:18px 22px;border-right:1px solid var(--edge)}
+.calc .out{padding:18px 22px;align-self:center}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:end}
+.field label{display:block;margin-bottom:4px;font:600 11px/1.2 var(--serif);letter-spacing:.14em;color:var(--silver)}
+.field label i{font:italic 500 14px var(--body);letter-spacing:0;color:var(--muted)}
+.money{display:flex;align-items:center;border:1px solid var(--edge-hi);background:#07080a}
+.money span{padding:0 10px;font:600 14px var(--serif);color:var(--crimson-hi)}
+.money input{flex:1;min-width:0;padding:8px 10px 8px 0;border:0;background:transparent;color:#fff;font:500 18px var(--body)}
+.money:focus-within{border-color:var(--crimson-hi)}
+.note{margin:10px 0 0;font-size:15px;line-height:1.3;color:var(--muted)}
+.clear{margin-top:12px;background:none;border:0;padding:0;font:600 11px/1 var(--serif);letter-spacing:.18em;color:var(--crimson-hi);cursor:pointer}
+.profit{padding:14px 16px;border:1px solid var(--crimson-hi);background:rgba(211,35,29,.1);box-shadow:inset 0 0 20px rgba(211,35,29,.15)}
+.profit small{display:block;font:600 11px/1 var(--serif);letter-spacing:.2em;color:var(--silver)}
+.profit b{display:block;margin:6px 0 2px;font:700 34px/1 var(--serif);color:#fff}
+.profit b.neg{color:var(--crimson-hi)}
+.profit p{margin:0;font-size:15px;line-height:1.25;color:var(--muted)}
+.out dl{margin:12px 0 0}
+.out dl div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #2b2e31}
+.out dt{font:600 11px/1.4 var(--serif);letter-spacing:.14em;color:var(--silver)}
+.out dd{margin:0;font:700 18px/1 var(--body);color:#fff}
+
+/* ===== second look ===== */
+.look{display:grid;grid-template-columns:135px 1fr;gap:26px;align-items:center;padding:18px 24px}
+.look figure{margin:0;text-align:center}
+.look figcaption{margin-top:8px;font:600 12px/1 var(--serif);letter-spacing:.2em;color:var(--silver)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:12px 14px;border:1px solid var(--edge);background:#0b0c0e;border-left:3px solid var(--crimson)}
+.tile h3{margin:0 0 4px;font:600 14px/1.2 var(--serif);letter-spacing:.12em;color:var(--silver)}
+.tile p{margin:0;font-size:16px;line-height:1.28}
+
+/* ===== videos ===== */
+.vids{display:grid;grid-template-columns:1fr 190px;gap:18px;align-items:start;padding:18px 22px}
+.player{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:1px solid var(--edge-hi);background:#000;cursor:pointer;overflow:hidden}
+.player.tall{aspect-ratio:9/16}
+.player img{width:100%;height:100%;object-fit:cover;filter:brightness(.85);transition:filter .3s,transform .4s}
+.player:hover img{filter:brightness(1);transform:scale(1.03)}
+.player .play{position:absolute;left:50%;top:50%;width:58px;height:40px;transform:translate(-50%,-50%);border-radius:10px;background:var(--crimson);box-shadow:0 0 20px rgba(255,59,47,.6)}
+.player .play::after{content:"";position:absolute;left:23px;top:11px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vids h3{margin:8px 0 0;font:600 12px/1 var(--serif);letter-spacing:.2em;color:var(--silver);text-align:center}
+.vnote{margin:0 22px;padding:0 0 16px;font-size:15px;color:var(--muted)}
+
+/* ===== app links ===== */
+.applinks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:6px 0 0}
+
+/* ===== enlarge ===== */
+dialog{padding:0;border:1px solid var(--edge-hi);background:#000;max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-height:86vh;width:auto}
+dialog button{position:absolute;top:6px;right:6px;width:36px;height:36px;border:1px solid var(--edge-hi);background:#111;color:#fff;font-size:20px;cursor:pointer}
+
+/* ===== how's your heart (calm: no glow) ===== */
+.banner{position:relative;margin:14px 0 18px;min-height:150px;display:flex;align-items:center;border:1px solid var(--edge);background:#08090a;
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.banner::after{content:"";position:absolute;top:0;bottom:0;right:0;width:56%;background:url(/assets/redesign-dec8/img/heart-hero.jpg) center 40%/cover no-repeat;z-index:0}
+.banner::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#08090a 0%,#08090a 42%,rgba(8,9,10,.5) 54%,rgba(8,9,10,0) 70%)}
+.banner .in{position:relative;z-index:2;padding:16px 26px}
+.kick{margin:0 0 6px;font:600 11px/1 var(--serif);letter-spacing:.24em;color:var(--crimson-hi)}
+.banner .in::after{content:"";display:block;width:90px;height:2px;margin-top:10px;background:var(--crimson-hi)}
+.banner h1{margin:0;font:700 clamp(28px,4vw,42px)/1.05 var(--serif);letter-spacing:.06em}
+.check{padding:20px 26px;text-align:center}
+.check h2{margin:0;font:600 clamp(22px,2.6vw,28px)/1.2 var(--body);color:#eee}
+.check h2::before,.check h2::after{content:"";display:inline-block;width:34px;height:1px;margin:0 14px;vertical-align:middle;background:var(--crimson-hi)}
+.check .sub{margin:4px 0 16px;font:italic 500 17px/1.35 var(--body);color:var(--muted)}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mood{padding:13px 12px;border:1px solid var(--edge-hi);background:#101114;color:#e4e1dc;font:500 17px/1.25 var(--body);cursor:pointer;transition:background .2s,border-color .2s}
+.mood::before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;vertical-align:2px;transform:rotate(45deg);border:1px solid var(--crimson-hi)}
+.mood:hover{background:#16171b;border-color:var(--crimson)}
+.mood[aria-pressed="true"]{background:linear-gradient(180deg,#2a0d0c,#160a0a);border-color:var(--crimson-hi);color:#fff}
+.mood[aria-pressed="true"]::before{background:var(--crimson-hi)}
+.answer{margin:16px auto 0;max-width:760px;padding:16px 20px;border:1px solid var(--edge);border-left:3px solid var(--crimson-hi);background:linear-gradient(90deg,rgba(211,35,29,.10),#0c0d0f 45%);text-align:left}
+.answer .k{font:600 10px/1 var(--serif);letter-spacing:.24em;color:var(--crimson-hi)}
+.answer blockquote{margin:6px 0 4px;font:italic 500 clamp(20px,2.4vw,25px)/1.3 var(--body);color:#f0ede8}
+.answer p{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn.sm{padding:9px 16px;font-size:12px}.btn.sm::after{content:none}
+.help-strip{margin:14px 0 4px;padding:12px 16px;border:1px solid var(--edge);background:#0c0d0f;text-align:center;font:500 17px var(--body);color:#ddd}
+.help-strip{border-top:2px solid var(--crimson)}
+.help-strip a{margin-left:8px;font:600 13px var(--serif);letter-spacing:.16em;color:var(--crimson-hi);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.moods{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.banner::after{width:100%}.banner::before{background:linear-gradient(90deg,rgba(8,9,10,.92),rgba(8,9,10,.6))}.banner .in{padding:14px 16px}
+ .check{padding:16px 12px}.mood{font-size:15px;padding:11px 8px}.answer{padding:14px}}
+
+/* ===== footer ===== */
+.foot{background:#070809;border-top:1px solid #222;margin-top:30px}
+.foot .wrap{max-width:1180px;display:flex;flex-wrap:wrap;align-items:center;gap:22px;min-height:76px}
+.foot .nav{flex:1}
+.foot .nav a{padding:6px 12px}
+.social{display:flex;gap:16px;padding-left:22px;border-left:1px solid #3d4145}
+.social a{font:600 12px/1 var(--serif);letter-spacing:.12em;text-decoration:none;color:#ddd}
+.social a:hover{color:var(--crimson-hi)}
+.legal{width:100%;text-align:center;font-size:14px;color:var(--muted);padding:0 0 16px}
+
+/* ===== tablet / phone ===== */
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .hero-art img{height:140px}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .calc .in{border-right:0;border-bottom:1px solid var(--edge)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .site-head .wrap{flex-wrap:wrap;gap:8px;padding:10px 14px}
+  .brand{border-right:0}
+  .hero .id img{width:52px;height:52px}
+  .inside{gap:12px;padding:14px 10px}
+  .inside figure{width:calc(50% - 30px)}
+  .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .calc .in,.calc .out{padding:14px}
+  .look{grid-template-columns:1fr;padding:14px}
+  .look figure{width:120px;margin:0 auto}
+  .tiles{grid-template-columns:1fr 1fr;gap:8px}
+  .tile{padding:10px}
+  .tile p{font-size:15px}
+  .vids{grid-template-columns:1fr 1fr;padding:14px}
+  .vids>div:first-child{grid-column:1/-1}
+  .vids>div:last-child{grid-column:1/-1;width:55%;margin:0 auto}
+  .vnote{margin:0 14px}
+  .social{border:0;padding:0}
+}
+</style>
+<link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script><link rel="canonical" href="https://www.myghostheart.com/vault/">
+<meta content="https://www.myghostheart.com/vault/" property="og:url">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GhostHeart">
 <meta property="og:title" content="How’s Your Heart? | GhostHeart Vault">
 <meta property="og:description" content="The Heart Dial: tell GhostHeart how you feel and get one song, film, line or reading from the Vault, and why it fits.">
-<meta property="og:url" content="https://www.myghostheart.com/vault/">
 <meta property="og:image" content="https://www.myghostheart.com/assets/story/ghostheart-share-1200x630.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#050505">
-<meta name="p:domain_verify" content="427845c023131887ec264df45999badc">
-<link rel="icon" href="/favicon.ico">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sedgwick+Ave+Display&amp;family=Bebas+Neue&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/wake-v3/site.css"><link rel="stylesheet" href="/assets/new-look/pages.css">
-<script defer id="kitchen-strip-js" src="/assets/shared/kitchen-strip.js?v=2" data-steps="2026-11-30 16:00|Why Didn’t You Call|drIAlxNMWTo;2026-12-06 10:00|Freedom Belongs to Everyone|9OXkrmGihLk" data-until="2026-12-14 00:00"></script><script defer id="ghostheart-ga-loader" src="/assets/shared/ghostheart-ga.js" data-ga-id="G-7TK5DKFS5F"></script><script src="/assets/redesign/site.js?v=73baa1054693"></script></head>
-<body class="newlook gh-refresh" data-page="vault">
-<!-- NEW LOOK (Dom, Nov 22, 2026) -->
-<header class="top gh-top"><div class="wrap">
-      <a class="logo" href="/#home" aria-label="GhostHeart Studios home"><img src="/assets/wake-v3/img/logo.png" alt="GhostHeart Studios" width="126" height="46"></a>
-      <button class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false" type="button">Menu</button>
-      <nav class="menu" id="menu" aria-label="Main"><a href="/#home">Home</a><a href="/#story">GhostHeart</a><a href="/#vault" aria-current="page">The Vault</a><a href="/here-to-help/">Work with GhostHeart</a><a href="/GhostHeart_Projects.html">Portfolio</a><a href="/#merch">Merch</a><a href="/GhostHeart_Resources.html" class="support">Find Support</a></nav>
-    </div></header><main id="main">
-<div class="view" data-view="vault">
-<section>
+<meta name="description" content="The Heart Dial: tell GhostHeart how you feel and get one song, film, line or reading from the Vault, and why it fits.">
+<script defer id="ghostheart-ga-loader" src="/assets/shared/ghostheart-ga.js" data-ga-id="G-7TK5DKFS5F"></script>
+<script defer id="ghostheart-metricool-loader" src="/assets/shared/ghostheart-metricool.js"></script>
+<script defer id="gh-commercial-analytics" src="/assets/shared/ghostheart-commercial.js"></script>
+<meta name="ghostheart-design" content="steel-dec8">
+</head>
+<body>
+<header class="site-head">
 <div class="wrap">
-
-
-<div class="alt alt-b">
-<p class="mono" style="margin:0 0 6px">GhostHeart / The Vault</p>
-<h1 class="giant dial-h"><span class="chrome">How’s your</span> <span class="red">heart?</span></h1>
-<p style="color:var(--silver);max-width:58ch;margin:4px 0 0">Tap what you’re feeling. The heart answers with one song, film, line or reading from the Vault, and why it fits.</p>
-<div class="dial">
-<div class="dial-ring"><button class="dial-m" data-m="strength" style="--i:0" type="button">I need strength</button><button class="dial-m" data-m="alone" style="--i:1" type="button">I want to feel less alone</button><button class="dial-m" data-m="judged" style="--i:2" type="button">I feel judged</button><button class="dial-m" data-m="change" style="--i:3" type="button">Something has to change</button><button class="dial-m" data-m="love" style="--i:4" type="button">I’m thinking about love</button><button class="dial-m" data-m="protect" style="--i:5" type="button">I want to look out for someone</button><img alt="" class="dial-heart" height="560" src="/assets/wake-v3/img/silver-heart.png" width="560"></div>
+<a class="brand" href="/"><img alt="" src="/assets/redesign-dec8/img/logo-heart.jpg"/><span><b class="metal">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Main" class="nav">
+<a href="/">HOME</a>
+<a href="/music/">MUSIC</a>
+<a href="/apps/">APPS</a>
+<a href="/here-to-help/">WORK</a>
+<a href="/shop/">SHOP</a>
+<a href="/GhostHeart_Resources.html">SUPPORT</a>
+</nav>
 </div>
-<div class="dial-how chips" hidden=""><span class="mono">How much time?</span><button class="chip on" data-h="" type="button">Any</button><button class="chip" data-h="line" type="button">Just a line <small>seconds</small></button><button class="chip" data-h="watch" type="button">Watch <small>1–5 minutes</small></button><button class="chip" data-h="listen" type="button">Listen <small>about 3 minutes</small></button><button class="chip" data-h="read" type="button">Read <small>5 minutes or more</small></button></div>
-<div aria-live="polite" class="dial-out panel" hidden=""></div>
+</header>
+<noscript id="no-script-navigation"><nav aria-label="Navigation without JavaScript" class="l-nojs-nav"><a href="/GhostHeart_Story.html">Story</a><a href="/music/index.html">Music &amp; films</a><a href="/follow/index.html">Follow by email</a><a href="/GhostHeart_Resources.html">Find support</a></nav></noscript><main class="wrap">
+<div class="banner">
+<div class="in">
+<p class="kick">GHOSTHEART / THE VAULT</p>
+<h1 class="metal">HOW’S YOUR HEART?</h1>
 </div>
 </div>
+<section aria-labelledby="ask" class="panel check">
+<h2 id="ask">Tap what you’re feeling.</h2>
+<p class="sub">The heart answers with one line from the Vault, and why it fits.</p>
+<div aria-label="How you are feeling" class="moods" role="group">
+<button class="mood" data-m="strength" type="button">I need strength</button>
+<button class="mood" data-m="alone" type="button">I want to feel less alone</button>
+<button class="mood" data-m="judged" type="button">I feel judged</button>
+<button class="mood" data-m="change" type="button">Something has to change</button>
+<button class="mood" data-m="love" type="button">I’m thinking about love</button>
+<button class="mood" data-m="protect" type="button">I want to look out for someone</button>
+</div>
+<div aria-live="polite" class="answer" hidden="" id="answer"></div>
 </section>
-</div>
+<div class="help-strip">Need to talk to someone? <a href="/GhostHeart_Resources.html">FIND SUPPORT ›</a></div>
 </main>
-<footer class="gh-footer"><div class="gh-footer-inner">
-      <div class="gh-signature"><img src="/assets/wake-v3/img/logo.png" alt="GhostHeart Studios" width="126" height="46"><p>Real stories. Real people. Same heart.</p><small>© 2026 GhostHeart Studios</small></div>
-      <nav aria-label="Explore"><a href="/#story">GhostHeart</a><a href="/#vault">The Vault</a><a href="/here-to-help/">Work with GhostHeart</a><a href="/GhostHeart_Projects.html">Portfolio</a><a href="/#merch">Merch</a><a href="/GhostHeart_Resources.html">Find Support</a></nav>
-      <nav aria-label="Stories and music"><a href="/wake-the-heart/">Wake the Heart</a><a href="/music/">Music</a><a href="/GhostHeart_Videos.html">Films</a><a href="/GhostHeart_Quotes.html">Quotes</a><a href="/GhostHeart_Version_Mission.html">The Mission</a><a href="/journal/">Behind the Songs</a></nav>
-      <nav aria-label="Follow GhostHeart"><a href="https://www.youtube.com/@GhostHeart-M95RTK">YouTube</a><a href="https://www.tiktok.com/@ghosthearted1">TikTok</a><a href="https://www.instagram.com/ghostheart131517/">Instagram</a><a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">Spotify</a><a href="/follow/">Every channel</a><a href="/GhostHeart_Privacy.html">Privacy</a></nav>
-    </div></footer><script src="/assets/wake-v3/site.js"></script>
-<link rel="stylesheet" href="/assets/redesign/core.css?v=620609bbc3ef"><link rel="stylesheet" href="/assets/redesign/pages.css?v=1541d6dcc5e8"><link rel="stylesheet" href="/assets/redesign/december-review.css?v=49da210e0824"></body>
+<footer class="foot">
+<div class="wrap">
+<a class="brand" href="/"><img alt="" src="/assets/redesign-dec8/img/logo-heart.jpg"/><span><b class="metal" style="font-size:21px">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Footer" class="nav">
+<a href="/">HOME</a>
+<a href="/music/">MUSIC</a>
+<a href="/apps/">APPS</a>
+<a href="/here-to-help/">WORK</a>
+<a href="/shop/">SHOP</a>
+<a href="/GhostHeart_Resources.html">SUPPORT</a>
+</nav>
+<div class="social">
+<a href="https://www.youtube.com/@GhostHeart-M95RTK">YOUTUBE</a>
+<a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">SPOTIFY</a>
+<a href="https://www.instagram.com/ghostheart131517/">INSTAGRAM</a>
+<a href="https://www.tiktok.com/@ghosthearted1">TIKTOK</a>
+</div>
+<p class="legal">Real stories. Real people. Same heart. © 2026 GhostHeart Studios · <a href="/GhostHeart_Privacy.html">Privacy</a></p>
+</div>
+</footer>
+<script>
+(function(){
+// The live Vault picks (myghostheart.com/vault), word for word.
+var PICKS=[
+ {id:"quote-13",title:"Strength is quiet until it roars.",moods:["strength"]},
+ {id:"quote-14",title:"Even broken steel remembers first.",moods:["strength","alone"]},
+ {id:"quote-02",title:"You can’t fight what you don’t face.",moods:["change","strength"]},
+ {id:"quote-01",title:"Equality isn’t given; it’s reborn in the hearts of those who refuse to let it die.",moods:["change"]},
+ {id:"quote-17",title:"Reflection is rebellion.",moods:["change","alone"]},
+ {id:"quote-15",title:"Love doesn’t ask permission to exist.",moods:["love","judged"]},
+ {id:"quote-04",title:"They call it rebellion when you love who you want.",moods:["love","judged"]},
+ {id:"quote-08",title:"I gave my life so yours could live—the heart that glows is the one that gave.",moods:["protect"]},
+ {id:"quote-03",title:"When the promise breaks, the heart must carry it.",moods:["protect","alone"]},
+ {id:"quote-11",title:"It doesn’t matter what they say; they couldn’t handle it anyway.",moods:["judged"]}];
+var out=document.getElementById('answer'),seen={};
+document.querySelectorAll('.mood').forEach(function(b){b.addEventListener('click',function(){
+ var m=b.dataset.m,L=PICKS.filter(function(p){return p.moods.indexOf(m)>=0}),n=seen[m]||0,p=L[n%L.length];seen[m]=n+1;
+ document.querySelectorAll('.mood').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+ out.hidden=false;
+ out.innerHTML='<span class="k">QUOTE</span><blockquote>'+p.title+'</blockquote><p>From the Quote Vault.</p><div class="acts"><a class="btn sm" href="/GhostHeart_Quotes.html#'+p.id+'">CARRY THIS LINE</a>'+(L.length>1?'<button type="button" class="btn ghost sm again">ANOTHER</button>':'')+'</div>';
+ var a=out.querySelector('.again');if(a)a.onclick=function(){b.click()};
+})});
+})();
+</script>
+</body>
 </html>

@@ -259,7 +259,9 @@ for rel in pages():
     if 'http-equiv="refresh"' in t:
         continue
     words = ' '.join(TAGS.sub(' ', re.sub(r'<(script|style)\b.*?</\1>', ' ', t, flags=re.S)).split())
-    assert not named(t), f'{rel}: still names the tribute song'
+    # Dom, Dec 2 2026: the tribute merch card is the one exception, between the VETERANS TRIBUTE MERCH comments
+    # (Dec 8 2026: it moved from the old home's Merch view to the Shop page with the redesign).
+    assert not named(re.sub(r'<!-- VETERANS TRIBUTE MERCH \(Dom, Dec 2, 2026\) -->.*?<!-- /VETERANS TRIBUTE MERCH -->', '', t, flags=re.S)), f'{rel}: still names the tribute song'
     assert 'U0X6SwISG_M' not in t and 'UTvuIgq-AWI' not in t, f'{rel}: old video link'
     assert not re.search(r'Sunday Lives?\b', words), f'{rel}: still mentions the Sunday Live'
     assert '14 weeks' not in words and 'Nov 9 to Feb 8' not in words, f'{rel}: old campaign dates'

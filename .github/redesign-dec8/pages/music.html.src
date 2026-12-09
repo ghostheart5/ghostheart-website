@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Music | GhostHeart Studios</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ===== GhostHeart design tokens (taken from the approved music.png) ===== */
+:root{
+  --black:#060708; --steel-1:#1b1e21; --steel-2:#0c0e10; --edge:#5d6266; --edge-hi:#8b9095;
+  --crimson:#d3231d; --crimson-hi:#ff3b2f; --crimson-dk:#7d0f0b;
+  --silver:#e9e9e9; --text:#d7d5d2; --muted:#a9a6a2;
+  --serif:"Cinzel",Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{background:var(--black)}
+body{margin:0;color:var(--text);font:500 18px/1.4 var(--body);
+  background:var(--noise),radial-gradient(ellipse at 50% 0,#202326 0,#0a0b0d 45%,#040505 100%);}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1024px;margin:0 auto;padding:0 34px}
+
+/* metallic silver lettering */
+.metal{background:linear-gradient(180deg,#fff 0%,#d9d9d9 38%,#8e9193 52%,#e6e6e6 70%,#b9bbbd 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000)}
+
+/* steel panel with angled corners + crimson glow */
+.panel{position:relative;background:var(--noise),linear-gradient(160deg,var(--steel-1),var(--steel-2) 60%,#111316);
+  border:1px solid var(--edge);box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.9);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.panel::after{content:"";position:absolute;right:0;bottom:0;width:70px;height:2px;background:var(--crimson);box-shadow:0 0 10px var(--crimson-hi)}
+
+/* section header: /// TITLE ———— */
+.sec-head{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:6px 16px;
+  background:linear-gradient(90deg,#1c1f22,#0d0f11);border-top:1px solid var(--edge);border-bottom:1px solid #000}
+.sec-head::before{content:"";width:34px;height:12px;flex:none;
+  background:repeating-linear-gradient(115deg,var(--crimson-hi) 0 5px,transparent 5px 10px);filter:drop-shadow(0 0 4px var(--crimson))}
+.sec-head h2{margin:0;font:600 clamp(17px,2.3vw,24px)/1 var(--serif);letter-spacing:.28em;color:var(--silver)}
+.sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-hi),transparent)}
+section{margin:0 0 18px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:10px 26px;text-decoration:none;
+  font:600 15px/1 var(--serif);letter-spacing:.22em;color:#fff;border:1px solid #ff6a5f;
+  background:linear-gradient(180deg,#c51e17,#7a0c08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 12px rgba(211,35,29,.45);transition:.15s}
+.btn::after{content:"›";font-size:1.2em;line-height:.6}
+.btn:hover{background:linear-gradient(180deg,#e2291f,#8e0f0a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 20px rgba(255,59,47,.7)}
+.btn.ghost{background:rgba(0,0,0,.35);border-color:#c9c9c9;box-shadow:none}
+.btn.ghost:hover{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.25)}
+.btn.sm{padding:8px 20px;font-size:13px}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--crimson-hi);outline-offset:3px}
+
+/* ===== header / nav ===== */
+.site-head{border-bottom:1px solid #2a2d30;background:linear-gradient(180deg,#101214,#08090a)}
+.site-head .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;padding-right:26px;border-right:1px solid #3d4145}
+.brand img{width:46px;height:auto;mix-blend-mode:lighten}
+.brand b{display:block;font:600 25px/1 var(--serif);letter-spacing:.04em}
+.brand small{display:block;font:500 11px/1 var(--serif);letter-spacing:.55em;color:#c8c8c8;text-align:center;margin-top:3px}
+.nav{display:flex;flex-wrap:wrap;gap:0}
+.nav a{padding:6px 16px;text-decoration:none;font:500 13px/1 var(--serif);letter-spacing:.18em;color:#d9d9d9;border-left:1px solid #3d4145;position:relative}
+.nav a:first-child{border-left:0}
+.nav a[aria-current]{color:#fff}
+.nav a[aria-current]::after,.nav a:hover::after{content:"";position:absolute;left:14px;right:14px;bottom:-6px;height:2px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson-hi)}
+
+/* ===== hero ===== */
+.hero{display:grid;grid-template-columns:300px 1fr;align-items:center;gap:10px;padding:14px 0 14px}
+.hero h1{margin:0;font:600 clamp(34px,4.6vw,50px)/1 var(--serif);letter-spacing:.02em}
+.hero h1+.rule{width:90px;height:3px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson);margin:5px 0 8px}
+.hero p{margin:0;font-size:17px;line-height:1.3;color:var(--text)}
+.hero-art{border:1px solid var(--edge);clip-path:polygon(4% 0,100% 0,100% 100%,0 100%);box-shadow:0 0 30px #000}
+.hero-art img{width:100%;height:120px;object-fit:cover}
+
+/* ===== featured release ===== */
+.featured{display:grid;grid-template-columns:248px 1fr;gap:38px;padding:22px 40px 26px 64px}
+.featured .cover{border:2px solid #9a9a9a;box-shadow:0 0 0 1px #000,0 0 20px #000}
+.featured .cover img{aspect-ratio:1;object-fit:cover;width:100%}
+.featured h3{margin:4px 0 0;font:600 clamp(28px,4vw,38px)/1.05 var(--serif);letter-spacing:.1em}
+.featured .rule{width:120px;height:3px;background:var(--crimson-hi);margin:8px 0 12px}
+.featured p{margin:0 0 8px;font-size:19px;max-width:440px}
+.featured .kicker{font:600 12px/1 var(--serif);letter-spacing:.28em;color:var(--crimson-hi);margin:0 0 6px}
+.wave{display:block;width:100%;height:44px;margin:10px 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:20px}
+
+/* ===== three category tiles ===== */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat{display:block;text-decoration:none;padding:0;border:1px solid var(--edge);background:#0b0c0e;overflow:hidden;position:relative}
+.cat img{width:100%;height:128px;object-fit:cover;transition:transform .3s}
+.cat:hover img{transform:scale(1.04)}
+.cat .t{padding:10px 22px 16px;background:linear-gradient(180deg,rgba(10,11,13,.4),#0b0c0e 30%)}
+.cat h3{margin:0;font:600 22px/1 var(--serif);letter-spacing:.1em;color:var(--silver)}
+.cat h3::after{content:"";display:block;width:62px;height:2px;margin:6px 0 4px;background:var(--crimson-hi)}
+.cat p{margin:0;font-size:16px;line-height:1.25;color:var(--text)}
+.cat::after{content:"";position:absolute;right:-1px;bottom:-1px;width:26px;height:26px;border-right:2px solid var(--crimson);border-bottom:2px solid var(--crimson);filter:drop-shadow(0 0 4px var(--crimson-hi))}
+
+/* ===== the three tabs ===== */
+button.cat{cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%}
+.cat[aria-selected="true"]{border-color:var(--crimson-hi);box-shadow:0 0 0 1px var(--crimson),0 0 22px rgba(255,59,47,.45)}
+.cat[aria-selected="false"] img{filter:grayscale(.4) brightness(.7)}
+.cat[aria-selected="true"] h3::after{width:100%;box-shadow:0 0 8px var(--crimson-hi)}
+[hidden]{display:none!important}
+.tabpanel{margin-top:18px}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 4px 14px}
+.panel-top p{margin:0;max-width:560px}
+.row.n{grid-template-columns:44px 1fr auto}
+.row .num{font:600 24px/1 var(--serif);color:var(--crimson-hi);text-align:center}
+
+/* ===== catalog ===== */
+.catalog{padding:4px 24px 14px}
+.row{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:24px;padding:6px 20px 6px 20px;margin:0 0 6px;border:1px solid #3a3e42;background:linear-gradient(90deg,rgba(28,31,34,.7),rgba(10,11,13,.7))}
+.row img{width:96px;height:54px;object-fit:cover;border:1px solid #666}
+.row h3{margin:0;font:600 19px/1.1 var(--serif);letter-spacing:.14em;color:var(--silver)}
+.row p{margin:2px 0 0;font-size:16px;color:var(--text)}
+.row p b{font-weight:500;color:#fff}
+.row p b::after{content:"|";margin:0 10px;color:#777}
+
+/* ===== lyrics & stories ===== */
+.lyrics{display:grid;grid-template-columns:280px 1fr 1px 260px;align-items:center;gap:26px;padding:0 24px 0 0;min-height:220px}
+.lyrics .paper{align-self:stretch;background:url(img/lyric-paper.jpg) center/cover}
+.lyrics blockquote{margin:0;font:italic 500 23px/1.3 var(--body);color:#eee;text-align:center}
+.lyrics blockquote::before,.lyrics blockquote::after{color:var(--crimson-hi);font-size:1.4em;vertical-align:-.15em}
+.lyrics blockquote::before{content:"\201C\00a0"} .lyrics blockquote::after{content:"\00a0\201D"}
+.lyrics .divider{align-self:stretch;margin:18px 0;background:#555}
+.lyrics p{margin:0 0 10px;font-size:16px;line-height:1.3}
+
+/* ===== music videos ===== */
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:4px 26px 24px}
+.video{display:block;text-decoration:none;position:relative;border:1px solid #888;overflow:hidden;background:#000}
+.video img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.82;filter:contrast(1.08) saturate(.9);transition:.3s}
+.video:hover img{opacity:1}
+.video .play{position:absolute;left:50%;top:44%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;border:2px solid #eee;background:rgba(0,0,0,.45);box-shadow:0 0 14px #000}
+.video .play::before{content:"";position:absolute;left:16px;top:12px;border-left:14px solid #eee;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.video span{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 10px;background:linear-gradient(transparent,rgba(0,0,0,.9));font:600 15px/1.2 var(--serif);letter-spacing:.14em;color:#fff}
+
+/* ===== work with ghostheart ===== */
+.cta{display:grid;grid-template-columns:100px 1fr auto;align-items:center;gap:26px;padding:18px 26px 18px 60px;margin:22px 0 0;border-top:1px solid var(--edge);border-bottom:2px solid var(--crimson);
+  background:var(--noise),linear-gradient(90deg,#15181b,#0a0b0d);box-shadow:0 2px 16px rgba(211,35,29,.35)}
+.cta img{width:84px;mix-blend-mode:lighten}
+.cta h2{margin:0;font:600 clamp(22px,3.4vw,33px)/1 var(--serif);letter-spacing:.1em;padding-left:24px;border-left:1px solid #555}
+.cta p{margin:4px 0 0;padding-left:24px;font-size:16px}
+
+/* ===== footer ===== */
+.foot{background:#070809;border-top:1px solid #222}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:22px;min-height:76px}
+.foot .nav{flex:1}
+.social{display:flex;gap:16px;padding-left:22px;border-left:1px solid #3d4145}
+.social a{font:600 12px/1 var(--serif);letter-spacing:.12em;text-decoration:none;color:#ddd}
+.social a:hover{color:var(--crimson-hi)}
+.legal{width:100%;text-align:center;font-size:14px;color:var(--muted);padding:0 0 16px}
+
+/* ===== tablet / mobile ===== */
+@media (max-width:860px){
+  .wrap{padding:0 16px}
+  .site-head .wrap{flex-wrap:wrap;gap:8px;padding:10px 16px}
+  .brand{border-right:0}
+  .hero{grid-template-columns:1fr}
+  .featured{grid-template-columns:1fr;padding:20px}
+  .featured .cover{max-width:300px}
+  .cats{grid-template-columns:1fr}
+  .row{grid-template-columns:80px 1fr;gap:14px;padding:8px}
+  .row img{width:80px;height:45px}
+  .row .btn{grid-column:1/-1;justify-self:start}
+  .lyrics{grid-template-columns:1fr;padding:0 0 18px;gap:14px}
+  .lyrics .paper{min-height:110px} .lyrics .divider{display:none} .lyrics>div:last-child{padding:0 18px}
+  .videos{grid-template-columns:1fr;padding:14px}
+  .cta{grid-template-columns:1fr;padding:20px;text-align:left}
+  .cta img{display:none} .cta h2,.cta p{padding-left:0;border:0}
+  .social{border:0;padding:0}
+}
+</style>
+<link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script></head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="index.html">
+<img alt="" src="img/logo-heart.jpg"/>
+<span><b class="metal">GHOSTHEART</b><small>STUDIOS</small></span>
+</a>
+<nav aria-label="Main" class="nav">
+<a href="index.html">HOME</a>
+<a aria-current="page" href="music.html">MUSIC</a>
+<a href="apps.html">APPS</a>
+<a href="work.html">WORK</a>
+<a href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+</div>
+</header>
+<noscript id="no-script-navigation"><nav aria-label="Navigation without JavaScript" class="l-nojs-nav"><a href="/GhostHeart_Story.html">Story</a><a href="/music/index.html">Music &amp; films</a><a href="/follow/index.html">Follow by email</a><a href="/GhostHeart_Resources.html">Find support</a></nav></noscript><main class="wrap">
+<!-- HERO (design: MUSIC + mic/waveform banner) -->
+<div class="hero">
+<div>
+<h1 class="metal">MUSIC</h1>
+<div class="rule"></div>
+<p>Original songs, stories, and sound built from lived experience.</p>
+</div>
+<div class="hero-art"><img alt="" src="img/hero-art.jpg"/></div>
+</div>
+<!-- THE THREE TABS. Each tab holds its own content, so nothing repeats. -->
+<div aria-label="Music" class="cats" role="tablist">
+<button aria-controls="original" aria-selected="true" class="cat" id="tab-original" role="tab">
+<img alt="" src="img/cat-original.jpg"/>
+<div class="t"><h3>ORIGINAL MUSIC</h3><p>Songs, albums, and releases created through GhostHeart Studios.</p></div>
+</button>
+<button aria-controls="lyrics" aria-selected="false" class="cat" id="tab-lyrics" role="tab">
+<img alt="" src="img/cat-story.jpg"/>
+<div class="t"><h3>LYRICS &amp; STORIES</h3><p>The words, and the thoughts behind the songs.</p></div>
+</button>
+<button aria-controls="visual" aria-selected="false" class="cat" id="tab-visual" role="tab">
+<img alt="" src="img/cat-visual.jpg"/>
+<div class="t"><h3>VISUAL MUSIC</h3><p>Music videos and cinematic films from GhostHeart Studios.</p></div>
+</button>
+</div>
+<!-- TAB 1: ORIGINAL MUSIC -->
+<section aria-labelledby="tab-original" class="tabpanel" id="original" role="tabpanel">
+<div class="panel catalog">
+<div class="panel-top"><p>Every GhostHeart song, newest first.</p><a class="btn sm" href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">ALL MUSIC ON SPOTIFY</a></div>
+<div id="songlist"></div>
+</div>
+</section>
+<!-- TAB 2: LYRICS & STORIES -->
+<section aria-labelledby="tab-lyrics" class="tabpanel" hidden="" id="lyrics" role="tabpanel">
+<div class="panel lyrics">
+<div aria-label="Torn lyric pages stitched with red thread" class="paper" role="img"></div>
+<blockquote>A heart does not change the world by beating alone. It changes the world by reaching another.</blockquote>
+<div class="divider"></div>
+<div>
+<p>The songs don’t tell you everything. Here I write about the thoughts behind the songs of The Heart Wakes as each week opens.</p>
+<a class="btn sm" href="journal.html">BEHIND THE SONGS</a>
+</div>
+</div>
+</section>
+<!-- TAB 3: VISUAL MUSIC -->
+<section aria-labelledby="tab-visual" class="tabpanel" hidden="" id="visual" role="tabpanel">
+<div class="panel">
+<div class="panel-top" style="padding:18px 26px 14px"><p>Watch the music videos.</p><a class="btn sm" href="films.html">ALL FILMS</a></div>
+<div class="videos" id="videos"></div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal" style="font-size:21px">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Footer" class="nav">
+<a href="index.html">HOME</a>
+<a aria-current="page" href="music.html">MUSIC</a>
+<a href="apps.html">APPS</a>
+<a href="work.html">WORK</a>
+<a href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+<div class="social">
+<a href="https://www.youtube.com/@GhostHeart-M95RTK">YOUTUBE</a>
+<a href="https://www.instagram.com/ghostheart131517/">INSTAGRAM</a>
+<a href="https://www.tiktok.com/@ghosthearted1">TIKTOK</a>
+<a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">SPOTIFY</a>
+</div>
+<p class="legal">Real stories. Real people. Same heart. © 2026 GhostHeart Studios</p>
+</div>
+</footer>
+<script>
+/* ===== EDIT YOUR SONGS HERE. Add a song = add one line. Both tabs update themselves. ===== */
+const SONGS = [
+  {title:"Freedom Belongs to Everyone", about:"For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.", yt:"9OXkrmGihLk"},
+  {title:"Why Didn’t You Call",         about:"Released for Grief Awareness Week. For the friend who was hurting, and for everyone still carrying the question.", yt:"drIAlxNMWTo"},
+  {title:"Too Small",                   about:"Told through the eyes of a little boy in a house that does not feel safe.", yt:"-ZtyZCxKBM8"},
+  {title:"When It Isn’t Your Kitchen",  about:"It follows a mother whose husband is admired all over town.", yt:"z00btt9OHWg"},
+  {title:"The Man Beneath the Moon",    about:"Back as a new music video.", yt:"l_ftyUginiA"},
+  {title:"The Parts You Hide",          about:"A Country and Americana song, released for Trans Awareness Week.", yt:"XfF_B-_ZNxM"},
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const watch = id => `https://www.youtube.com/watch?v=${id}`;
+
+/* Original Music: the song list (words only) */
+document.getElementById('songlist').innerHTML = SONGS.map((s,i) => `
+  <div class="row n">
+    <span class="num">${i+1}</span>
+    <div><h3>${esc(s.title.toUpperCase())}</h3><p>${esc(s.about)}</p></div>
+    <a class="btn sm" href="${watch(s.yt)}" aria-label="Listen to ${esc(s.title)}">LISTEN</a>
+  </div>`).join('');
+
+/* Visual Music: the videos (pictures only) */
+document.getElementById('videos').innerHTML = SONGS.map(s => `
+  <a class="video" href="${watch(s.yt)}" aria-label="Play ${esc(s.title)} on YouTube">
+    <img src="https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg" alt="" loading="lazy"><i class="play"></i><span>${esc(s.title.toUpperCase())}</span>
+  </a>`).join('');
+
+/* Tabs */
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function show(tab){
+  tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+  history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+}
+tabs.forEach(t => t.addEventListener('click', () => show(t)));
+const start = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
+if (start) show(start);
+</script>
+</body>
+</html>

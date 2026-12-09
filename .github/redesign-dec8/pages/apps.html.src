@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Apps | GhostHeart Studios</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ===== GhostHeart design tokens (same as Home and Music) ===== */
+:root{
+  --black:#060708; --steel-1:#1b1e21; --steel-2:#0c0e10; --edge:#5d6266; --edge-hi:#8b9095;
+  --crimson:#d3231d; --crimson-hi:#ff3b2f; --silver:#e9e9e9; --text:#d7d5d2; --muted:#a9a6a2;
+  --serif:"Cinzel",Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{background:var(--black)}
+body{margin:0;color:var(--text);font:500 18px/1.4 var(--body);background:var(--noise),radial-gradient(ellipse at 50% 0,#202326 0,#0a0b0d 45%,#040505 100%)}
+a{color:inherit} img{display:block;max-width:100%}
+.wrap{max-width:1024px;margin:0 auto;padding:0 34px}
+.metal{background:linear-gradient(180deg,#fff 0%,#d9d9d9 38%,#8e9193 52%,#e6e6e6 70%,#b9bbbd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000)}
+.panel{position:relative;background:var(--noise),linear-gradient(160deg,var(--steel-1),var(--steel-2) 60%,#111316);border:1px solid var(--edge);
+  box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.9);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.panel::after{content:"";position:absolute;right:0;bottom:0;width:70px;height:2px;background:var(--crimson);box-shadow:0 0 10px var(--crimson-hi)}
+.sec-head{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:6px 16px;background:linear-gradient(90deg,#1c1f22,#0d0f11);border-top:1px solid var(--edge);border-bottom:1px solid #000}
+.sec-head::before{content:"";width:34px;height:12px;flex:none;background:repeating-linear-gradient(115deg,var(--crimson-hi) 0 5px,transparent 5px 10px);filter:drop-shadow(0 0 4px var(--crimson))}
+.sec-head h2{margin:0;font:600 clamp(17px,2.3vw,24px)/1 var(--serif);letter-spacing:.28em;color:var(--silver)}
+.sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-hi),transparent)}
+section{margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:10px 24px;text-decoration:none;font:600 14px/1 var(--serif);letter-spacing:.2em;color:#fff;border:1px solid #ff6a5f;
+  background:linear-gradient(180deg,#c51e17,#7a0c08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 12px rgba(211,35,29,.45);transition:.15s}
+.btn::after{content:"›";font-size:1.2em;line-height:.6}
+.btn:hover{background:linear-gradient(180deg,#e2291f,#8e0f0a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 20px rgba(255,59,47,.7)}
+.btn.ghost{background:rgba(0,0,0,.35);border-color:#c9c9c9;box-shadow:none}
+.btn.ghost:hover{border-color:#fff}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--crimson-hi);outline-offset:3px}
+
+/* ===== header / nav (same as Home and Music) ===== */
+.site-head{border-bottom:1px solid #2a2d30;background:linear-gradient(180deg,#101214,#08090a)}
+.site-head .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;padding-right:26px;border-right:1px solid #3d4145}
+.brand img{width:46px;height:auto;mix-blend-mode:lighten}
+.brand b{display:block;font:600 25px/1 var(--serif);letter-spacing:.04em}
+.brand small{display:block;font:500 11px/1 var(--serif);letter-spacing:.55em;color:#c8c8c8;text-align:center;margin-top:3px}
+.nav{display:flex;flex-wrap:wrap}
+.nav a{padding:6px 16px;text-decoration:none;font:500 13px/1 var(--serif);letter-spacing:.18em;color:#d9d9d9;border-left:1px solid #3d4145;position:relative}
+.nav a:first-child{border-left:0}
+.nav a[aria-current]{color:#fff}
+.nav a[aria-current]::after,.nav a:hover::after{content:"";position:absolute;left:14px;right:14px;bottom:-6px;height:2px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson-hi)}
+
+/* ===== hero (compact, like the approved Music page) ===== */
+.hero{display:grid;grid-template-columns:300px 1fr;align-items:center;gap:10px;padding:14px 0 14px}
+.hero h1{margin:0;font:600 clamp(34px,4.6vw,50px)/1 var(--serif);letter-spacing:.02em}
+.hero h1+.rule{width:90px;height:3px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson);margin:5px 0 8px}
+.hero p{margin:0;font:italic 500 17px/1.3 var(--body)}
+.hero-art{border:1px solid var(--edge);clip-path:polygon(4% 0,100% 0,100% 100%,0 100%);box-shadow:0 0 30px #000}
+.hero-art img{width:100%;height:120px;object-fit:cover}
+
+/* ===== one panel per app ===== */
+.app{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;padding:26px 36px 28px}
+.app.flip .shots{order:2}
+.shots{display:flex;justify-content:center;align-items:flex-end;gap:12px;padding:16px 10px 12px;border:2px solid #8a8a8a;
+  background:linear-gradient(180deg,#141619,#07080a);box-shadow:0 0 0 1px #000,inset 0 0 30px #000,0 0 18px rgba(255,59,47,.15)}
+.shots img{width:31%;aspect-ratio:9/16;object-fit:cover;border:1px solid #555;border-radius:6px;box-shadow:0 6px 16px #000;transition:transform .25s}
+.shots img:nth-child(2){transform:translateY(-10px);border-color:var(--crimson)}
+.shots a:hover img,.shots img:hover{transform:translateY(-14px)}
+.info .top{display:flex;align-items:center;gap:14px}
+.info .icon{width:56px;height:56px;border-radius:12px;border:1px solid #666;box-shadow:0 0 12px #000}
+.info h3{margin:0;font:600 clamp(26px,3.4vw,34px)/1 var(--serif);letter-spacing:.08em}
+.info .tag{margin:4px 0 0;font:600 12px/1.2 var(--serif);letter-spacing:.2em;color:var(--crimson-hi)}
+.info .rule{width:120px;height:3px;background:var(--crimson-hi);margin:14px 0 12px}
+.info .lead{margin:0 0 8px;font:italic 500 21px/1.3 var(--body);color:#eee}
+.info p{margin:0 0 10px;font-size:17px;line-height:1.35}
+.info .meta{font:500 12px/1.3 var(--serif);letter-spacing:.14em;color:var(--muted);margin:0 0 16px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.actions .btn{padding:10px 16px;font-size:12px;letter-spacing:.16em}
+
+
+/* ===== under construction: ShadowFire + Pure Chaos ===== */
+.build-head{display:flex;align-items:center;gap:16px;margin:34px 0 14px;padding:6px 16px;background:linear-gradient(90deg,#1c1f22,#0d0f11);border-top:1px solid var(--edge);border-bottom:1px solid #000}
+.build-head h2{margin:0;font:600 clamp(17px,2.3vw,24px)/1 var(--serif);letter-spacing:.28em;color:var(--silver)}
+.build-head::before{content:"";width:34px;height:12px;flex:none;background:repeating-linear-gradient(115deg,var(--crimson-hi) 0 5px,transparent 5px 10px)}
+.build-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-hi),transparent)}
+.builds{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.build{position:relative;padding:16px;background:repeating-linear-gradient(-45deg,#b3160f 0 16px,#0b0b0c 16px 32px);box-shadow:0 0 22px rgba(211,35,29,.25),0 0 0 1px #000}
+.build-in{position:relative;overflow:hidden;min-height:210px;padding:26px 26px 22px;border:1px solid #5d6266;
+  background:var(--noise),
+    linear-gradient(rgba(255,59,47,.07) 1px,transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg,rgba(255,59,47,.07) 1px,transparent 1px) 0 0/22px 22px,
+    linear-gradient(160deg,#16191c,#08090b)}
+.build-in::before{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border:2px dashed rgba(255,59,47,.25);border-radius:50%}
+.build h3{margin:0;font:600 clamp(26px,3vw,32px)/1 var(--serif);letter-spacing:.1em}
+.build .rule{width:90px;height:3px;background:var(--crimson-hi);margin:12px 0}
+.build p{margin:0 0 18px;font:italic 500 19px/1.3 var(--body);color:#ddd;max-width:320px}
+.stamp{display:inline-block;padding:7px 14px;border:2px solid var(--crimson-hi);color:var(--crimson-hi);font:700 13px/1 var(--serif);letter-spacing:.26em;
+  transform:rotate(-4deg);box-shadow:0 0 12px rgba(255,59,47,.35),inset 0 0 8px rgba(255,59,47,.25);background:rgba(0,0,0,.4)}
+.meter{margin-top:18px;height:8px;border:1px solid #555;background:#050506;overflow:hidden}
+.meter i{display:block;height:100%;width:38%;background:repeating-linear-gradient(-45deg,var(--crimson-hi) 0 8px,#7a0c08 8px 16px);animation:crawl 1.2s linear infinite;background-size:22.6px 22.6px}
+@keyframes crawl{to{background-position:22.6px 0}}
+@media (prefers-reduced-motion:reduce){.meter i{animation:none}}
+@media (max-width:860px){.builds{grid-template-columns:1fr}}
+
+/* ===== footer (same as Home and Music) ===== */
+.foot{background:#070809;border-top:1px solid #222;margin-top:30px}
+.foot .wrap{max-width:1180px;display:flex;flex-wrap:wrap;align-items:center;gap:22px;min-height:76px}
+.foot .nav{flex:1}
+.foot .nav a{padding:6px 12px}
+.social{display:flex;gap:16px;padding-left:22px;border-left:1px solid #3d4145}
+.social a{font:600 12px/1 var(--serif);letter-spacing:.12em;text-decoration:none;color:#ddd}
+.social a:hover{color:var(--crimson-hi)}
+.legal{width:100%;text-align:center;font-size:14px;color:var(--muted);padding:0 0 16px}
+
+/* ===== tablet / phone ===== */
+@media (max-width:860px){
+  .wrap{padding:0 16px}
+  .site-head .wrap{flex-wrap:wrap;gap:8px;padding:10px 16px}
+  .brand{border-right:0}
+  .hero{grid-template-columns:1fr}
+  .hero-art img{height:100px}
+  .app{grid-template-columns:1fr;padding:20px;gap:20px}
+  .app.flip .shots{order:0}
+  .social{border:0;padding:0}
+}
+</style>
+<link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script></head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Main" class="nav">
+<a href="index.html">HOME</a>
+<a href="music.html">MUSIC</a>
+<a aria-current="page" href="apps.html">APPS</a>
+<a href="work.html">WORK</a>
+<a href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+</div>
+</header>
+<noscript id="no-script-navigation"><nav aria-label="Navigation without JavaScript" class="l-nojs-nav"><a href="/GhostHeart_Story.html">Story</a><a href="/music/index.html">Music &amp; films</a><a href="/follow/index.html">Follow by email</a><a href="/GhostHeart_Resources.html">Find support</a></nav></noscript><main class="wrap">
+<!-- HERO (design: APPS + device banner) -->
+<div class="hero">
+<div>
+<h1 class="metal">APPS</h1>
+<div class="rule"></div>
+<p>Useful Android apps, designed and built by GhostHeart Studios.</p>
+</div>
+<div class="hero-art"><img alt="" src="img/apps-hero.jpg"/></div>
+</div>
+<!-- APP 1: AXIOMARA (was: "App Name" placeholder) -->
+<section aria-labelledby="axiomara">
+<div class="panel app">
+<div class="shots">
+<img alt="Axiomara’s Today screen" src="https://www.myghostheart.com/apps/axiomara/assets/play-today.webp"/>
+<img alt="Axiomara’s Schedule screen" src="https://www.myghostheart.com/apps/axiomara/assets/play-schedule.webp"/>
+<img alt="Axiomara’s Add task screen" src="https://www.myghostheart.com/apps/axiomara/assets/play-add-task.webp"/>
+</div>
+<div class="info">
+<div class="top">
+<img alt="" class="icon" src="https://www.myghostheart.com/apps/axiomara/assets/app-icon.webp"/>
+<div><h3 class="metal" id="axiomara">AXIOMARA</h3><p class="tag">DAILY PLANNER</p></div>
+</div>
+<div class="rule"></div>
+<p class="lead">A daily planner for the time and energy you have.</p>
+<p>When several things need doing, tell Axiomara how much time you have and how you feel. It helps you choose one task you can start. If the task still feels too big, ask for a smaller step.</p>
+<p class="meta">ANDROID · FREE PLANNING TOOLS · OPTIONAL IN-APP PURCHASES</p>
+<div class="actions">
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark">GET IT ON GOOGLE PLAY</a>
+<a class="btn ghost" href="axiomara.html">LEARN MORE</a>
+</div>
+</div>
+</div>
+</section>
+<!-- APP 2: DEAL VECTOR -->
+<section aria-labelledby="dealvector">
+<div class="panel app flip">
+<div class="shots">
+<img alt="Deal Vector’s calculator screen showing estimated profit" src="https://www.myghostheart.com/apps/deal-vector/assets/play-estimated-profit.webp"/>
+<img alt="Deal Vector’s fee breakdown screen" src="https://www.myghostheart.com/apps/deal-vector/assets/play-fee-breakdown.webp"/>
+<img alt="Deal Vector’s saved calculations list" src="https://www.myghostheart.com/apps/deal-vector/assets/play-saved-calculation.webp"/>
+</div>
+<div class="info">
+<div class="top">
+<img alt="" class="icon" src="https://www.myghostheart.com/assets/portfolio/deal-vector-icon.png"/>
+<div><h3 class="metal" id="dealvector">DEAL VECTOR</h3><p class="tag">RESALE PROFIT CALCULATOR</p></div>
+</div>
+<div class="rule"></div>
+<p class="lead">See what a resale deal could earn before you buy.</p>
+<p>Standing in a thrift aisle with a price tag in your hand? Enter the asking price, your expected selling price and shipping. Add your selling fees to see what you could keep and where you’d break even.</p>
+<p class="meta">ANDROID · $2.99 IN THE US · ONE-TIME PURCHASE</p>
+<div class="actions">
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">GET IT ON GOOGLE PLAY</a>
+<a class="btn ghost" href="deal-vector.html">LEARN MORE</a>
+</div>
+</div>
+</div>
+</section>
+<!-- UNDER CONSTRUCTION -->
+<div class="build-head" id="build"><h2>UNDER CONSTRUCTION</h2></div>
+<div class="builds">
+<div class="build"><div class="build-in">
+<h3 class="metal">SHADOWFIRE</h3>
+<div class="rule"></div>
+<p>A private writing and reflection app.</p>
+<span class="stamp">IN DEVELOPMENT</span>
+<div aria-hidden="true" class="meter"><i></i></div>
+</div></div>
+<div class="build"><div class="build-in">
+<h3 class="metal">PURE CHAOS</h3>
+<div class="rule"></div>
+<p>A voice-activated calendar that connects it all.</p>
+<span class="stamp">IN DEVELOPMENT</span>
+<div aria-hidden="true" class="meter"><i></i></div>
+</div></div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal" style="font-size:21px">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Footer" class="nav">
+<a href="index.html">HOME</a>
+<a href="music.html">MUSIC</a>
+<a aria-current="page" href="apps.html">APPS</a>
+<a href="work.html">WORK</a>
+<a href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+<div class="social">
+<a href="https://www.youtube.com/@GhostHeart-M95RTK">YOUTUBE</a>
+<a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">SPOTIFY</a>
+<a href="https://www.instagram.com/ghostheart131517/">INSTAGRAM</a>
+<a href="https://www.tiktok.com/@ghosthearted1">TIKTOK</a>
+</div>
+<p class="legal">Real stories. Real people. Same heart. © 2026 GhostHeart Studios</p>
+</div>
+</footer>
+</body>
+</html>

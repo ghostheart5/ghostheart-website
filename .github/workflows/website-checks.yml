@@ -30,6 +30,7 @@ jobs:
           python3 .github/scripts/test_im_not_release.py
           python3 .github/scripts/test_google_analytics.py
           python3 .github/scripts/test_void_meta.py
+          python3 .github/scripts/test_redesign_dec8.py
       - name: Check JavaScript syntax
         shell: bash
         run: |
@@ -47,6 +48,6 @@ jobs:
           python3 -m http.server 8765 > /tmp/ghostheart-review-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID"' EXIT
-          node .github/scripts/test_wake_v3.cjs
+          node .github/scripts/test_redesign_dec8.cjs
           node .github/scripts/test_help_orders.cjs
           node .github/scripts/test_size_caps.cjs
