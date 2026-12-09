@@ -62,7 +62,9 @@ for word in ('prototype', 'Prototype'):
 
 wake = page('wake-the-heart/index.html')
 assert not wake.select_one('meta[http-equiv=refresh]') and wake.select_one('h1'), 'wake-the-heart page is live'
-# Dec 8 2026: the approved redesign's Home has no Wake the Heart link; the page stays live and in the sitemap.
+# Dom, Dec 8 2026: "add it to music and home" (quick link on Home, button in the Music banner).
+assert 'href="/wake-the-heart/"' in (ROOT / 'index.html').read_text(encoding='utf-8')
+assert 'href="/wake-the-heart/"' in (ROOT / 'music/index.html').read_text(encoding='utf-8')
 assert '/wake-the-heart/' in (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
 moved = page('journal/wake-the-heart-week.html')  # old post about the retired album
 assert moved.select_one('meta[http-equiv=refresh]')['content'] == '0; url=/journal/'
