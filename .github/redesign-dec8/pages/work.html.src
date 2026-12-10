@@ -86,6 +86,13 @@ section{margin:0 0 24px}
 .svc p{margin:0 0 10px;font-size:16px;line-height:1.28;flex:1}
 .svc .go{font:600 11px/1 var(--serif);letter-spacing:.2em;color:var(--crimson-hi)}
 .svc .go::after{content:" ›"}
+.cell{display:flex;flex-direction:column;gap:6px}
+.cell .svc{flex:1}
+.demo{display:block;padding:9px 14px;border:1px solid var(--edge-hi);background:rgba(211,35,29,.12);font:600 11px/1 var(--serif);letter-spacing:.16em;color:#fff;text-decoration:none}
+.demo::after{content:" ›"}
+.demo:hover{border-color:var(--crimson-hi)}
+.demos-all{margin:12px 0 0;font-size:16px;color:#bbb}
+.demos-all a{color:#fff}
 .svc::after{content:"";position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-right:2px solid var(--crimson);border-bottom:2px solid var(--crimson)}
 
 /* ===== 4-step process (slim) ===== */
@@ -189,23 +196,36 @@ section{margin:0 0 24px}
 <section aria-labelledby="wb">
 <div class="sec-head"><h2 id="wb">WHAT I CAN BUILD</h2></div>
 <div class="services">
+<div class="cell">
 <a class="svc" href="portfolio.html#website">
 <img alt="" src="img/work-web.jpg"/>
 <div class="t"><h3>WEBSITES &amp; DIGITAL EXPERIENCES</h3><p>Give your idea a clear home online.</p><span class="go">SEE AN EXAMPLE</span></div>
 </a>
+<a class="demo" href="/showcase/thaw-records/" aria-label="Try a working demo: Thaw Records website">TRY A WORKING DEMO</a>
+</div>
+<div class="cell">
 <a class="svc" href="apps.html">
 <img alt="" src="img/work-apps.jpg"/>
 <div class="t"><h3>APPS &amp; PRODUCT DESIGN</h3><p>Turn a useful idea into a product people can understand.</p><span class="go">SEE THE APPS</span></div>
 </a>
+<a class="demo" href="/showcase/lyric-sheet-builder/" aria-label="Try a working demo: Lyric Sheet Builder app">TRY A WORKING DEMO</a>
+</div>
+<div class="cell">
 <a class="svc" href="portfolio.html#worksite">
 <img alt="" src="img/work-space.jpg"/>
 <div class="t"><h3>CONNECTED WORKSPACES &amp; PLAYBOOKS</h3><p>Give your work a place to run, and a clear way to repeat it.</p><span class="go">INSIDE THE WORKSITE</span></div>
 </a>
+<a class="demo" href="/showcase/thaw-automation/" aria-label="Try a working demo: small business automation">TRY A WORKING DEMO</a>
+</div>
+<div class="cell">
 <a class="svc" href="portfolio.html#video">
 <img alt="" src="img/work-video.jpg"/>
 <div class="t"><h3>VIDEO &amp; LAUNCH CREATIVE</h3><p>Build a visual story with a clear idea, a strong opening, and a reason to keep watching.</p><span class="go">SEE A VIDEO PROJECT</span></div>
 </a>
+<a class="demo" href="/showcase/cedar-smoke-campaign/" aria-label="Try a working demo: Cedar Smoke launch campaign">TRY A WORKING DEMO</a>
 </div>
+</div>
+<p class="demos-all"><a href="/showcase/">See all five working demos</a>. Each one runs in your browser and uses a made-up client.</p>
 </section>
 <!-- HOW IT WORKS: the real 4 steps -->
 <section aria-labelledby="hw">
