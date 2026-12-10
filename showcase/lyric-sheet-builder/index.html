@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lyric Sheet Builder, a GhostHeart Studios prototype</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--bg:#141518;--panel:#1c1d21;--field:#23252a;--line:#33353c;--text:#ecebe6;--soft:#a3a7ae;--crim:#e32446;--paper:#fbfaf6;--ink:#17181b;--inksoft:#5d6068}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.5 'Hanken Grotesk',system-ui,sans-serif;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--crim);outline-offset:2px}
+header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line)}
+header h1{font:600 26px/1 'Cormorant',Georgia,serif;margin:0;letter-spacing:.01em}
+header .by{color:var(--soft);font-size:13px}header .by a{color:var(--soft)}
+header .acts{margin-left:auto;display:flex;gap:8px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:#55585f}.btn.go{background:var(--crim);border-color:var(--crim);color:#fff;font-weight:600}
+main{flex:1;display:grid;grid-template-columns:minmax(340px,440px) 1fr;min-height:0}
+.edit{overflow:auto;padding:20px 22px 40px;border-right:1px solid var(--line)}
+.edit h2{font:600 13px 'Hanken Grotesk';color:var(--soft);margin:22px 0 10px;letter-spacing:.02em}.edit h2:first-child{margin-top:0}
+label{display:block;font-size:13px;color:var(--soft);margin:0 0 4px}
+.f{margin-bottom:12px}
+input[type=text],textarea{width:100%;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+textarea{min-height:340px;resize:vertical;line-height:1.5;font-size:14px}
+.hint{font-size:12.5px;color:var(--soft);margin-top:5px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:12px}
+.sw input{width:40px;height:22px;appearance:none;background:#444;border-radius:11px;position:relative;cursor:pointer;margin:0}
+.sw input::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--crim)}.sw input:checked::after{left:21px}
+.view{overflow:auto;padding:26px;display:flex;flex-direction:column;align-items:center;background:#0f1012}
+.status{font-size:13px;color:var(--soft);margin-bottom:12px;min-height:20px}.status.warn{color:#ffb4c0}
+.stage{position:relative}
+.sheet{width:8.5in;height:11in;background:var(--paper);color:var(--ink);padding:.7in .75in;transform-origin:top left;box-shadow:0 10px 40px #0009;overflow:hidden;position:absolute;top:0;left:0}
+.sheet h3{font:600 34pt/1.05 'Cormorant',Georgia,serif;margin:0 0 10px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 18px;font-size:8.8pt;color:var(--inksoft);padding:8px 0;border-top:1px solid #d8d6cf;border-bottom:1px solid #d8d6cf;margin-bottom:18px}
+.meta:empty{display:none}.meta b{display:block;color:var(--ink);font-weight:600}
+.lyr{font-size:10.5pt;line-height:1.42}.lyr.two{columns:2;column-gap:.45in;font-size:9.8pt}
+.sec{break-inside:avoid;margin:0 0 11px}.sec h4{font:600 8.4pt 'Hanken Grotesk';color:#c8102e;margin:0 0 2px;letter-spacing:.04em}
+.sec p{margin:0}
+.ainote{margin-top:14px;font-size:8.8pt;color:var(--inksoft);border-left:2px solid #c8102e;padding-left:10px}
+.empty{color:var(--inksoft);font-style:italic}
+footer{padding:8px 22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}footer a{color:var(--soft)}
+.tabs{display:none}
+@media (max-width:860px){
+ main{grid-template-columns:1fr}.edit{border-right:0}
+ .tabs{display:flex;border-bottom:1px solid var(--line)}.tabs button{flex:1;background:none;border:0;padding:12px;color:var(--soft);border-bottom:2px solid transparent;cursor:pointer}
+ .tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--crim)}
+ body[data-tab=write] .view,body[data-tab=sheet] .edit{display:none}
+ header{flex-wrap:wrap}header .acts{margin-left:0;width:100%}header .acts .btn{flex:1}
+ .view{padding:16px}
+}
+@page{size:letter;margin:0}
+@media print{html,body{height:auto!important;display:block!important;background:#fff}body>*:not(main){display:none!important}main{display:block}.edit,.status{display:none!important}
+ .view{padding:0;background:none;overflow:visible;display:block!important}.stage{width:auto!important;height:auto!important}
+ .sheet{position:static;transform:none!important;box-shadow:none;height:auto;min-height:11in;overflow:visible}}
+</style><link rel="canonical" href="https://www.myghostheart.com/showcase/lyric-sheet-builder/">
+<meta name="description" content="Paste your lyrics, add the song details once, and print a clean one-page lyric sheet. A working app by GhostHeart Studios.">
+<meta content="Lyric Sheet Builder | GhostHeart Studios" property="og:title">
+<meta content="Paste your lyrics, add the song details once, and print a clean one-page lyric sheet. A working app by GhostHeart Studios." property="og:description">
+<meta content="https://www.myghostheart.com/showcase/lyric-sheet-builder/" property="og:url">
+<meta content="website" property="og:type">
+<meta content="https://www.myghostheart.com/assets/showcase-dec9/img/lyric-sheet-builder.jpg" property="og:image">
+<meta content="summary_large_image" name="twitter:card">
+<script defer id="ghostheart-metricool-loader" src="/assets/shared/ghostheart-metricool.js"></script>
+<script defer id="ghostheart-ga-loader" src="/assets/shared/ghostheart-ga.js" data-ga-id="G-7TK5DKFS5F"></script>
+<script defer id="gh-commercial-analytics" src="/assets/shared/ghostheart-commercial.js"></script>
+<meta name="ghostheart-design" content="showcase-dec9">
+</head><body>
+<header><h1>Lyric Sheet Builder</h1><span class="by">A working prototype by <a href="/showcase/" target="_blank" rel="noopener">GhostHeart Studios™</a></span>
+<div class="acts"><button class="btn" id="ex" type="button">Load example</button><button class="btn" id="clr" type="button">Start blank</button><button class="btn go" id="pr" type="button">Print or save PDF</button></div></header>
+<div class="tabs" role="tablist"><button role="tab" id="t-write" aria-selected="true" type="button">Write</button><button role="tab" id="t-sheet" aria-selected="false" type="button">Sheet</button></div>
+<main>
+<section class="edit" aria-label="Song and lyrics">
+ <h2>Song</h2>
+ <div class="f"><label for="title">Title</label><input type="text" id="title" autocomplete="off"></div>
+ <div class="f"><label for="lyrics">Lyrics</label><textarea id="lyrics" spellcheck="true" placeholder="[Verse 1]&#10;First line&#10;Second line&#10;&#10;[Chorus]&#10;..."></textarea>
+ <div class="hint">Put each section label on its own line, like [Verse 1], Chorus or Bridge:. A blank line starts a new section.</div></div>
+ <h2>Details, saved for your next sheet</h2>
+ <div class="f"><label for="by">Lyrics by</label><input type="text" id="by" placeholder="Your name as credited"></div>
+ <div class="row"><div class="f"><label for="released">Released</label><input type="text" id="released" placeholder="Release or date"></div>
+ <div class="f"><label for="isrc">ISRC</label><input type="text" id="isrc" placeholder="Optional"></div></div>
+ <div class="f"><label for="contact">Contact</label><input type="text" id="contact" placeholder="Email or website"></div>
+ <div class="f"><label for="rights">Rights or PRO</label><input type="text" id="rights" placeholder="Optional, e.g. BMI"></div>
+ <div class="sw"><label for="ai" style="margin:0;color:var(--text)">Music made with AI</label><input type="checkbox" id="ai"></div>
+ <div class="f" id="toolf"><label for="tool">AI music tool</label><input type="text" id="tool" placeholder="e.g. Suno"></div>
+ <div class="hint">Everything stays in this browser. Nothing is uploaded.</div>
+</section>
+<section class="view" aria-label="Lyric sheet preview"><div class="status" id="status" role="status"></div><div class="stage" id="stage"><article class="sheet" id="sheet"></article></div></section>
+</main>
+<footer>Built by GhostHeart Studios. No account, no ads, no tracking.</footer>
+<script>
+const SAMPLE={"title": "Invisible Crown", "lyrics": "[Verse 1]\nYou don't need a stage light shining,\nYou don't need the whole world clapping,\nSome victories happen quietly,\nDeep inside where nobody sees.\nThey can doubt, they can walk away,\nThey can laugh at the plans you've made,\nBut they don't know the battles won,\nWhen nobody else was watching.\n\n[Chorus]\nWear your invisible crown,\nHold your head up when you're feeling down,\nYou don't need permission now,\nTo believe in who you are.\nEvery dream you've carried around,\nEvery time you've stood your ground,\nThat's what makes you royalty,\nWear your invisible crown.\n\n[Verse 2]\nThe mirror used to tell me lies,\nMade me question every light inside,\nBut I found strength beneath the noise,\nAnd learned to trust my own voice.\n\n[Bridge]\nYou're more than the mistakes you made,\nMore than every storm you've faced,\nThe heart that keeps getting back up,\nIs stronger than enough.\n\n[Final Chorus]\nWear your invisible crown,\nLet it shine without a single sound,\nYou are worthy here and now,\nExactly as you are.\nEvery mountain, every mile,\nEvery tear became your style,\nSo walk forward proudly now,\nWearing your invisible crown", "by": "", "released": "GhostHeart's Scars Wake The Heart, Nov 22, 2026", "isrc": "QTAFA2669097", "contact": "signal@myghostheart.com", "rights": "", "ai": true, "tool": "Suno"};
+const F=['title','lyrics','by','released','isrc','contact','rights','tool'];const $=id=>document.getElementById(id);
+const KEY='lyric-sheet-builder-v1';
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function head(l){let m=l.match(/^\s*\**\s*[\[(]([^\])]{1,30})[\])]\s*\**\s*:?\s*$/);if(m)return m[1].trim();
+ m=l.match(/^\s*((?:final |last )?(?:pre-?|post-?)?(?:verse|chorus|bridge|intro|outro|hook|refrain|interlude|tag)(?:\s*\d+)?)\s*:\s*$|^\s*((?:final |last )?(?:pre-?|post-?)?(?:verse|chorus|bridge|intro|outro|hook|refrain|interlude)(?:\s*\d+)?)\s*$/i);
+ return m?(m[1]||m[2]).trim():null}
+function parse(t){const out=[];let cur=null;for(const raw of t.replace(/\r/g,'').split('\n')){const l=raw.trim();
+ if(!l){cur=null;continue}const h=head(l);if(h){cur={h,lines:[]};out.push(cur);continue}
+ if(!cur){cur={h:'',lines:[]};out.push(cur)}cur.lines.push(l)}return out.filter(s=>s.lines.length||s.h)}
+function data(){const d={};F.forEach(k=>d[k]=$(k).value);d.ai=$('ai').checked;return d}
+function fill(d){F.forEach(k=>$(k).value=d[k]||'');$('ai').checked=!!d.ai;render()}
+function render(){const d=data();$('toolf').style.display=d.ai?'':'none';
+ const secs=parse(d.lyrics),n=secs.reduce((a,s)=>a+s.lines.length+(s.h?1:0),0);
+ const meta=[['Lyrics by',d.by],['Released',d.released],['ISRC',d.isrc],['Contact',d.contact],['Rights',d.rights]].filter(x=>x[1].trim()).map(x=>`<div><b>${x[0]}</b>${esc(x[1])}</div>`).join('');
+ const body=secs.length?secs.map(s=>`<div class="sec">${s.h?`<h4>${esc(s.h)}</h4>`:''}<p>${s.lines.map(esc).join('<br>')}</p></div>`).join(''):'<p class="empty">Your lyrics appear here as you type.</p>';
+ const tool=d.tool.trim()||'an AI music tool';
+ $('sheet').innerHTML=`<h3>${esc(d.title.trim()||'Untitled')}</h3><div class="meta">${meta}</div><div class="lyr${n>30?' two':''}">${body}</div>`+(d.ai?`<p class="ainote">The lyrics are the writer's own. The melody, vocals and production on the recording were generated with ${esc(tool)}.</p>`:'');
+ fit();try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function fit(){const sh=$('sheet'),st=$('stage'),v=st.parentElement;const w=Math.min(v.clientWidth-(innerWidth<860?32:52),816);const k=w/816;
+ sh.style.transform=`scale(${k})`;st.style.width=816*k+'px';st.style.height=1056*k+'px';
+ const over=[...sh.children].some(c=>c.getBoundingClientRect().bottom>sh.getBoundingClientRect().bottom-0.5*96*k);
+ const s=$('status');s.className='status'+(over?' warn':'');s.textContent=over?'This runs past one page. Shorten it, or it will print on two pages.':'Fits on one page.'}
+F.forEach(k=>$(k).addEventListener('input',render));$('ai').addEventListener('change',render);
+$('ex').onclick=()=>fill(SAMPLE);
+$('clr').onclick=()=>{const d=data();fill({by:d.by,contact:d.contact,rights:d.rights,ai:d.ai,tool:d.tool});$('title').focus()};
+$('pr').onclick=()=>{document.body.dataset.tab='sheet';print()};
+function tab(t){document.body.dataset.tab=t;$('t-write').setAttribute('aria-selected',t==='write');$('t-sheet').setAttribute('aria-selected',t==='sheet');fit()}
+$('t-write').onclick=()=>tab('write');$('t-sheet').onclick=()=>tab('sheet');
+addEventListener('resize',fit);
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+document.body.dataset.tab='write';fill(saved&&saved.lyrics!==undefined?saved:SAMPLE);
+document.fonts&&document.fonts.ready.then(fit);
+</script></body></html>

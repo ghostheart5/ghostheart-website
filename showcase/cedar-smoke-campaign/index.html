@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cedar Smoke release campaign concept, by GhostHeart Studios</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;500;700&display=swap" rel="stylesheet"><style>
+:root{--fog:#aeb8bd;--fog2:#c3cbcf;--char:#1e2224;--cedar:#7a2e1c;--lichen:#a9b56a;--smoke:#eef0ee;--mute:#4a5357}
+*{box-sizing:border-box}body{margin:0;background:var(--fog);color:var(--char);font:18px/1.55 'Karla',system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:'Gloock',Georgia,serif;font-weight:400;margin:0;line-height:1}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--cedar);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.notice{background:var(--char);color:#cfd4d6;font-size:14px;text-align:center;padding:6px 16px}.notice a{color:#fff}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:56px 0 70px}
+.band{font-weight:700;letter-spacing:.04em;font-size:19px}
+.hero h1{font-size:clamp(76px,10vw,150px);color:var(--cedar);margin:6px 0 18px;letter-spacing:-.01em}
+.out{font-size:22px}.out b{color:var(--cedar)}
+.count{display:flex;gap:26px;margin:22px 0 28px}.count div{font:400 52px/1 'Gloock';}.count small{display:block;font:500 14px 'Karla';color:var(--mute);margin-top:6px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.btn{color:var(--char);display:inline-block;border:2px solid var(--char);background:none;border-radius:999px;padding:11px 22px;font-weight:700;cursor:pointer}
+.btn.fill{background:var(--char);color:var(--smoke)}a.btn{text-decoration:none}.btn:hover{background:var(--cedar);border-color:var(--cedar);color:var(--smoke)}
+.btn[aria-pressed=true]{background:var(--lichen);border-color:var(--lichen);color:var(--char)}
+.art{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:end}
+.rings{position:absolute;inset:0;border-radius:4px;overflow:hidden;background:var(--cedar)}
+.rings canvas{width:100%;height:100%;display:block}
+.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:0;background:var(--smoke);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 30px #0005}
+.play svg{width:34px;height:34px}
+.artcap{position:absolute;left:0;right:0;top:calc(100% + 10px);font-size:14px;color:var(--mute);text-align:center}
+section{padding:70px 0;border-top:2px solid var(--char)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}.sh h2{font-size:clamp(46px,6vw,78px)}.sh p{margin:0;max-width:30em;color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.tl::before{content:'';position:absolute;left:0;right:0;top:15px;height:2px;background:var(--char)}
+.tl li{position:relative;padding:40px 14px 0 0}
+.tl .pip{position:absolute;top:6px;left:0;width:20px;height:20px;border-radius:50%;border:2px solid var(--char);background:var(--fog)}
+.tl .done .pip{background:var(--char)}.tl .now .pip{background:var(--cedar);border-color:var(--cedar);box-shadow:0 0 0 6px #7a2e1c33}
+.tl .d{font-weight:700;font-size:15px}.tl h3{font-size:26px;margin:4px 0 6px}.tl p{margin:0;font-size:15.5px;color:var(--mute)}
+.tl .st{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--fog2)}
+.tl .now .st{background:var(--cedar);color:var(--smoke)}
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.post{background:var(--smoke);border-radius:4px;overflow:hidden}
+.post .img{aspect-ratio:1;position:relative;display:grid;place-items:center;text-align:center;padding:20px}
+.post .img .t{font:400 40px/1 'Gloock';position:relative}.post .img .s{font-weight:700;font-size:15px;margin-top:8px;position:relative}
+.post .body{padding:14px 16px 16px}.post .fmt{font-size:13px;font-weight:700;color:var(--mute)}
+.post p{margin:6px 0 12px;font-size:15.5px}.post button{border:1.5px solid var(--char);background:none;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.tour{list-style:none;margin:0;padding:0}
+.tour li{display:grid;grid-template-columns:130px 1fr auto;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid #1e222433}
+.tour .dt{font:400 30px/1 'Gloock'}.tour .dt small{display:block;font:500 14px Karla;color:var(--mute);margin-top:4px}
+.tour b{font-size:20px}.tour span{color:var(--mute)}.tour .tag{font-size:14px;font-weight:700}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.list form{display:flex;gap:10px;flex-wrap:wrap}.list input{flex:1;min-width:220px;border:2px solid var(--char);background:var(--smoke);border-radius:999px;padding:11px 18px}
+.msg{margin-top:12px;font-weight:500;min-height:1.5em}
+footer{background:var(--char);color:#c3c9cc;padding:36px 0;font-size:15px}footer a{color:#fff}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);visibility:hidden;background:var(--char);color:var(--smoke);padding:10px 18px;border-radius:999px;transition:transform .25s;z-index:9}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (max-width:900px){.hero,.list{grid-template-columns:1fr}.art{justify-self:center;margin-bottom:46px}.kit{grid-template-columns:1fr 1fr}
+ .tl{grid-template-columns:1fr}.tl::before{left:9px;right:auto;width:2px;height:auto;top:0;bottom:0}.tl li{padding:0 0 26px 40px}.tl .pip{top:4px}
+ .tour li{grid-template-columns:90px 1fr}.tour .tag{grid-column:2}.count{gap:16px}.count div{font-size:40px}}
+@media (max-width:560px){.kit{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><link rel="canonical" href="https://www.myghostheart.com/showcase/cedar-smoke-campaign/">
+<meta name="description" content="A creative campaign concept for a made-up album release, designed and built by GhostHeart Studios.">
+<meta content="Cedar Smoke release campaign | GhostHeart Studios" property="og:title">
+<meta content="A creative campaign concept for a made-up album release, designed and built by GhostHeart Studios." property="og:description">
+<meta content="https://www.myghostheart.com/showcase/cedar-smoke-campaign/" property="og:url">
+<meta content="website" property="og:type">
+<meta content="https://www.myghostheart.com/assets/showcase-dec9/img/cedar-smoke-campaign.jpg" property="og:image">
+<meta content="summary_large_image" name="twitter:card">
+<script defer id="ghostheart-metricool-loader" src="/assets/shared/ghostheart-metricool.js"></script>
+<script defer id="ghostheart-ga-loader" src="/assets/shared/ghostheart-ga.js" data-ga-id="G-7TK5DKFS5F"></script>
+<script defer id="gh-commercial-analytics" src="/assets/shared/ghostheart-commercial.js"></script>
+<meta name="ghostheart-design" content="showcase-dec9">
+</head><body>
+<div class="notice">Campaign concept by <a href="/showcase/" target="_blank" rel="noopener">GhostHeart Studios™</a>. Mosswater, Cedar Smoke and the tour are made up.</div>
+<div class="wrap"><div class="hero"><div><div class="band">MOSSWATER</div><h1>Cedar Smoke</h1>
+<p class="out">The new album. Out <b>January 22, 2027</b>.</p>
+<div class="count" id="count" aria-live="off"></div>
+<div class="acts"><button class="btn fill" id="presave" type="button" aria-pressed="false">Pre-save the album</button><a class="btn" href="#tour" style="text-decoration:none">See tour dates</a></div>
+<p class="msg" id="psmsg" role="status"></p></div>
+<div class="art"><div class="rings"><canvas id="cv" width="1040" height="1040" aria-hidden="true"></canvas></div>
+<button class="play" id="play" type="button" aria-label="Play a preview sketch"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4v16l13-8z" fill="#1e2224"/></svg></button>
+<div class="artcap">The preview is a short sketch generated in your browser, not a real recording.</div></div></div></div>
+
+<section><div class="wrap"><div class="sh"><h2>The rollout</h2><p>Six steps from announcement to the road. The current step is marked from today's date.</p></div><ol class="tl" id="tl"></ol></div></section>
+<section><div class="wrap"><div class="sh"><h2>Campaign kit</h2><p>One look across every post: tree rings, cedar red, fog grey. Captions are ready to copy.</p></div><div class="kit" id="kit"></div></div></section>
+<section id="tour"><div class="wrap"><div class="sh"><h2>On the road</h2><p>Starting where the band played first: a record shop.</p></div><ul class="tour" id="tourl"></ul></div></section>
+<section><div class="wrap list"><div><h2 style="font-size:clamp(40px,5vw,64px)">First to hear it</h2><p>Lyrics, early tickets and one letter from the band on release day. Nothing else.</p></div>
+<div><form id="sub" novalidate><label for="em" style="position:absolute;left:-9999px">Email</label><input id="em" type="email" placeholder="you@example.com" autocomplete="off"><button class="btn fill" type="submit">Sign me up</button></form>
+<p class="msg" id="submsg" role="status"></p></div></div></section>
+<footer><div class="wrap">A creative campaign concept designed and built by <a href="/showcase/" target="_blank" rel="noopener">GhostHeart Studios™</a>. Mosswater, Cedar Smoke, the venues and the tour are made up. The preview tune is generated in your browser. The sign-up form is a demo and saves nothing.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);const REL=new Date('2027-01-22T00:00');
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+// countdown
+function tick(){let ms=REL-new Date();if(ms<=0){$('count').innerHTML='<div>Out now</div>';return}
+ const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+ $('count').innerHTML=`<div>${d}<small>days</small></div><div>${h}<small>hours</small></div><div>${m}<small>minutes</small></div>`;
+ $('count').setAttribute('aria-label',`${d} days, ${h} hours until release`)}
+tick();setInterval(tick,30000);
+$('presave').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Pre-saved':'Pre-save the album';
+ $('psmsg').textContent=on?'In a real campaign this would link your music app. This concept saves nothing.':''};
+// rings
+const cv=$('cv'),cx=cv.getContext('2d');let amp=0,t0=performance.now();
+const RINGS=Array.from({length:34},(_,i)=>({r:16+i*14+((i*53)%9),w:i%5==0?5:i%3==0?3:1.6,wob:((i*37)%13)/13}));
+function drawRings(now){const W=cv.width,c=W/2;cx.fillStyle='#7a2e1c';cx.fillRect(0,0,W,W);
+ const t=(now-t0)/1000;
+ RINGS.forEach((g,i)=>{cx.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=Math.PI/90){
+   const n=Math.sin(a*3+g.wob*6+t*.25)*4+Math.sin(a*7+i)*2.2,r=g.r*(1+amp*.08*Math.sin(i*.7+t*6))+n;
+   const x=c+Math.cos(a)*r*1.02,y=c+Math.sin(a)*r;a?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.strokeStyle=i%6==4?'#a9b56a':'#eef0ee';cx.globalAlpha=i%6==4?.9:.55;cx.lineWidth=g.w;cx.stroke()});
+ cx.globalAlpha=1;cx.beginPath();cx.ellipse(c+70,c-40,9,14,.4,0,7);cx.fillStyle='#1e2224';cx.fill();
+ cx.fillStyle='#eef0ee';cx.font='64px Gloock, Georgia, serif';cx.fillText('Cedar Smoke',64,W-70)}
+let still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(now){if(an){const a=new Uint8Array(an.fftSize);an.getByteTimeDomainData(a);let s=0;for(const v of a)s=Math.max(s,Math.abs(v-128));amp=amp*.8+(s/128)*.2}else amp*=.9;
+ drawRings(still?0:now);requestAnimationFrame(loop)}
+// generated preview
+let ac=null,an=null,playing=false,timer=null,nodes=[];
+const N={G2:98,C3:130.8,D3:146.8,E3:164.8,G3:196,A3:220,B3:246.9,C4:261.6,D4:293.7,E4:329.6,Fs4:370,G4:392,A4:440,B4:493.9,D5:587.3};
+const PROG=[['G2',['G3','B3','D4','G4']],['E3',['G3','B3','E4','G4']],['C3',['G3','C4','E4','G4']],['D3',['A3','D4','Fs4','A4']]];
+const MEL=['B4','A4','G4','D4','E4','G4','A4','B4','D5','B4','A4','G4','A4','G4','E4','D4'];
+function pluck(f,t,len,vol,type='triangle'){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(an);o.start(t);o.stop(t+len+.05);nodes.push(o)}
+function bar(i,t){const[b,ch]=PROG[i%4],beat=.42;pluck(N[b],t,beat*4,.22,'sine');
+ for(let k=0;k<8;k++)pluck(N[ch[[0,1,2,3,2,1,2,3][k]]],t+k*beat/2,.9,.07);
+ for(let k=0;k<4;k++)pluck(N[MEL[(i%4)*4+k]],t+k*beat,beat*1.6,.09,'sine')}
+function start(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+ an=ac.createAnalyser();an.fftSize=512;const m=ac.createGain();m.gain.value=.8;an.connect(m).connect(ac.destination);
+ let i=0,t=ac.currentTime+.05;const sched=()=>{while(t<ac.currentTime+1){bar(i,t);t+=.42*4;i++}if(i>=12){timer=null;setTimeout(stop,(t-ac.currentTime)*1000);return}timer=setTimeout(sched,300)};sched();
+ playing=true;$('ico').setAttribute('d','M6 4h4v16H6zM14 4h4v16h-4z');$('play').setAttribute('aria-label','Stop the preview')}
+function stop(){if(!playing)return;clearTimeout(timer);nodes.forEach(o=>{try{o.stop()}catch(e){}});nodes=[];an=null;playing=false;
+ $('ico').setAttribute('d','M7 4v16l13-8z');$('play').setAttribute('aria-label','Play a preview sketch')}
+$('play').onclick=()=>playing?stop():start();
+requestAnimationFrame(loop);document.fonts&&document.fonts.ready.then(()=>drawRings(performance.now()));
+// rollout
+const TL=[['2026-11-20','Announce','Album name, cover and date, in one post everywhere.'],['2026-12-04','First single','"Cedar Smoke" with a lyric video and the pre-save link.'],
+ ['2026-12-12','In-store show','An acoustic set at Thaw Records, filmed for short clips.'],['2027-01-08','Second single','"Ice Shanty Radio" and the full tour announcement.'],
+ ['2027-01-22','Release day','The album, a letter to the list, and a listening party.'],['2027-02-05','On the road','Five nights in small rooms across Wisconsin.']].map(([d,h,p])=>({d:new Date(d+'T12:00'),h,p}));
+const today=new Date();let cur=-1;TL.forEach((s,i)=>{if(s.d<=today)cur=i});
+const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+$('tl').innerHTML=TL.map((s,i)=>{const k=i<cur?'done':i==cur?'now':'next';return `<li class="${k}"><span class="pip"></span><div class="d">${fmt(s.d)}</div><h3>${s.h}</h3><p>${s.p}</p><span class="st">${k=='done'?'Done':k=='now'?'Happening now':'Coming up'}</span></li>`}).join('');
+// kit
+const KIT=[['Square post','Cedar Smoke','January 22','#7a2e1c','#eef0ee','The new album, Cedar Smoke. Out January 22. Pre-save at the link in bio.'],
+ ['Story','Out now','Cedar Smoke','#1e2224','#a9b56a','It is here. Cedar Smoke, start to finish. Turn the lights low.'],
+ ['Square post','Live at Thaw','Dec 12, 2 pm','#a9b56a','#1e2224','Saturday, 2 pm: an acoustic set at Thaw Records in Port Ellery. Free, all ages, signed copies.']];
+$('kit').innerHTML=KIT.map(([f,t,s,bg,fg,cap],i)=>`<div class="post"><div class="img" style="background:${bg};color:${fg}${f=='Story'?';aspect-ratio:9/12':''}">
+ <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;opacity:.25" aria-hidden="true">${Array.from({length:9},(_,k)=>`<circle cx="${50+(i-1)*12}" cy="50" r="${6+k*7}" fill="none" stroke="${fg}" stroke-width="${k%3?0.6:1.4}"/>`).join('')}</svg>
+ <div><div class="t">${t}</div><div class="s">MOSSWATER<br>${s}</div></div></div><div class="body"><div class="fmt">${f}</div><p>${cap}</p><button type="button" data-cap="${i}">Copy caption</button></div></div>`).join('');
+$('kit').onclick=async e=>{const b=e.target.closest('[data-cap]');if(!b)return;try{await navigator.clipboard.writeText(KIT[b.dataset.cap][5]);toast('Caption copied')}catch(err){toast('Copy is not allowed here; select the text instead')}};
+// tour
+const TOUR=[['2027-02-05','Thaw Records','Port Ellery, WI','Where it started'],['2027-02-06','The Lantern Room','Birch Harbor, WI',''],['2027-02-11','Ice House Hall','Kettle Falls, WI',''],['2027-02-12','The Granary','North Moraine, WI','Low tickets'],['2027-02-13','Old Armory','Pine Crossing, WI','Last night']];
+$('tourl').innerHTML=TOUR.map(([d,v,c,tg])=>{const x=new Date(d+'T12:00');return `<li><div class="dt">${x.toLocaleDateString('en-US',{month:'short',day:'numeric'})}<small>${x.toLocaleDateString('en-US',{weekday:'long'})}</small></div><div><b>${v}</b><br><span>${c}</span></div><div class="tag">${tg}</div></li>`}).join('');
+// list demo
+$('sub').onsubmit=e=>{e.preventDefault();const v=$('em').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('submsg').textContent='That email does not look right. Check it and try again.';$('em').focus();return}
+ $('em').value='';$('submsg').textContent='You are on the list. (This is a concept: nothing was saved or sent.)'};
+</script></body></html>
