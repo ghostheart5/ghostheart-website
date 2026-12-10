@@ -159,6 +159,7 @@ a{color:inherit} img{display:block;max-width:100%}
 <div class="rule"></div>
 <p class="kicker">THE WORK. THE HEART.</p>
 <p>A website. A worksite. Apps. Playbooks. Videos. Songs. Each project explains my role and how the work came together.</p>
+<p style="margin-top:10px"><a class="btn" href="/showcase/">SEE WORKING DEMOS</a></p>
 </div>
 </div>
 </section>
