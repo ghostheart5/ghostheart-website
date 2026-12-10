@@ -104,6 +104,7 @@ def main() -> None:
         if not any('name="description"' in t for t in tags):
             tags.insert(1, f'<meta name="description" content="{DESCRIPTIONS[name]}">')
         new = rewrite_links(new)
+        new = re.sub(r'(<p class="legal">[^<]*GhostHeart Studios)(?=</p>)', r'\1™', new, count=1)
         # Every page links the site privacy notice from its footer (analytics are disclosed there).
         if name != 'privacy.html':
             new = re.sub(r'(<p class="legal">.*?)</p>', r'\1 · <a href="/GhostHeart_Privacy.html">Privacy</a></p>', new, count=1, flags=re.S)
