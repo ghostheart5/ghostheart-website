@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Showcase | GhostHeart Studios</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ===== GhostHeart design tokens (same as every page) ===== */
+:root{
+  --black:#060708; --steel-1:#1b1e21; --steel-2:#0c0e10; --edge:#5d6266; --edge-hi:#8b9095;
+  --crimson:#d3231d; --crimson-hi:#ff3b2f; --silver:#e9e9e9; --text:#d7d5d2; --muted:#a9a6a2;
+  --serif:"Cinzel",Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{background:var(--black);scroll-padding-top:16px}
+body{margin:0;color:var(--text);font:500 18px/1.4 var(--body);background:var(--noise),radial-gradient(ellipse at 50% 0,#202326 0,#0a0b0d 45%,#040505 100%)}
+a{color:inherit} img{display:block;max-width:100%}
+.wrap{max-width:1024px;margin:0 auto;padding:0 24px}
+.metal{background:linear-gradient(180deg,#fff 0%,#d9d9d9 38%,#8e9193 52%,#e6e6e6 70%,#b9bbbd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;text-decoration:none;font:600 12px/1 var(--serif);letter-spacing:.14em;color:#fff;border:1px solid #ff6a5f;
+  background:linear-gradient(180deg,#c51e17,#7a0c08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 12px rgba(211,35,29,.45);transition:.15s;
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.btn::after{content:"›";font-size:1.25em;line-height:.6}
+.btn:hover{background:linear-gradient(180deg,#e2291f,#8e0f0a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 20px rgba(255,59,47,.7)}
+.btn.ghost{background:rgba(0,0,0,.45);border-color:#c9c9c9;box-shadow:none}
+.btn.ghost:hover{border-color:#fff}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--crimson-hi);outline-offset:3px}
+.sec-head{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:6px 16px;background:linear-gradient(90deg,#1c1f22,#0d0f11);border-top:1px solid var(--edge);border-bottom:1px solid #000}
+.sec-head::before{content:"";width:34px;height:12px;flex:none;background:repeating-linear-gradient(115deg,var(--crimson-hi) 0 5px,transparent 5px 10px);filter:drop-shadow(0 0 4px var(--crimson))}
+.sec-head h2{margin:0;font:600 clamp(17px,2.3vw,24px)/1 var(--serif);letter-spacing:.28em;color:var(--silver)}
+.sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-hi),transparent)}
+
+/* ===== header / nav ===== */
+.site-head{border-bottom:1px solid #2a2d30;background:linear-gradient(180deg,#101214,#08090a)}
+.site-head .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;padding-right:26px;border-right:1px solid #3d4145}
+.brand img{width:46px;height:auto;mix-blend-mode:lighten}
+.brand b{display:block;font:600 25px/1 var(--serif);letter-spacing:.04em}
+.brand small{display:block;font:500 11px/1 var(--serif);letter-spacing:.55em;color:#c8c8c8;text-align:center;margin-top:3px}
+.nav{display:flex;flex-wrap:wrap}
+.nav a{padding:6px 16px;text-decoration:none;font:500 13px/1 var(--serif);letter-spacing:.18em;color:#d9d9d9;border-left:1px solid #3d4145;position:relative}
+.nav a:first-child{border-left:0}
+.nav a[aria-current]{color:#fff}
+.nav a[aria-current]::after,.nav a:hover::after{content:"";position:absolute;left:14px;right:14px;bottom:-6px;height:2px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson-hi)}
+
+/* ===== hero (design: fortress banner, short like the other pages) ===== */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid #2a2d30;background:#050506 url(img/row-hero.jpg) right center/auto 100% no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060708 0%,#060708 38%,rgba(6,7,8,.7) 50%,rgba(6,7,8,0) 64%)}
+.hero .wrap{position:relative}
+.hero-copy{max-width:470px;padding:18px 0 16px}
+.hero h1{margin:0;font:600 clamp(34px,4.6vw,50px)/1 var(--serif);letter-spacing:.04em}
+.hero .rule{width:90px;height:3px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson);margin:5px 0 8px}
+.hero .kicker{margin:0 0 4px;font:500 14px/1.2 var(--serif);letter-spacing:.16em;color:#eee}
+.hero p{margin:0;font-size:17px;line-height:1.3}
+
+/* ===== project rows (design: Option 2 rows) ===== */
+.rows{display:flex;flex-direction:column;gap:14px;margin:22px 0 26px}
+.row{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px;border:1px solid var(--edge);
+  background:var(--noise),linear-gradient(160deg,var(--steel-1),var(--steel-2) 60%,#111316);
+  box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.9);
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+.row .txt{padding:6px 10px 8px 14px;display:flex;flex-direction:column}
+.row h2{display:flex;align-items:center;gap:14px;margin:0 0 6px;padding:2px 0 4px;font:600 clamp(17px,2.1vw,22px)/1.1 var(--serif);letter-spacing:.14em;color:var(--silver)}
+.row h2::before{content:"";width:30px;height:14px;flex:none;background:repeating-linear-gradient(115deg,var(--crimson-hi) 0 5px,transparent 5px 10px);filter:drop-shadow(0 0 4px var(--crimson))}
+.row h2::after{content:"";flex:1;min-width:20px;height:2px;background:linear-gradient(90deg,var(--crimson),transparent);box-shadow:0 0 6px var(--crimson)}
+.tag{align-self:flex-start;margin:0 0 6px;padding:4px 10px;border:1px solid var(--crimson-hi);font:600 10px/1 var(--serif);letter-spacing:.2em;color:#fff;background:rgba(211,35,29,.15)}
+.row p.lead{margin:0 0 10px;font-size:17px;line-height:1.3;flex:1}
+.row .acts{display:flex;flex-wrap:wrap;gap:10px}
+.art{position:relative;align-self:center;height:180px;border:1px solid var(--edge-hi);overflow:hidden;background:#050607;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.art::after{content:"";position:absolute;right:6px;bottom:6px;width:14px;height:14px;border-right:2px solid var(--crimson-hi);border-bottom:2px solid var(--crimson-hi)}
+.art.shots{display:flex;justify-content:center;align-items:center;gap:12px;padding:10px;background:radial-gradient(ellipse at 50% 60%,#2a0907,#050607 70%)}
+.art.shots img{position:static;width:auto;height:100%;object-fit:contain;border:1px solid #333}
+.art.four{height:auto !important;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:6px;padding:6px}
+.art.four img{position:static;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+
+/* fold-open details */
+.more{grid-column:1/-1;border-top:1px solid #33373a;margin:0 6px}
+.more summary{cursor:pointer;list-style:none;padding:8px 8px 4px;font:600 11px/1 var(--serif);letter-spacing:.2em;color:var(--crimson-hi)}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:" ›"}
+.more[open] summary::after{content:" ⌃"}
+.more .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;padding:6px 8px 12px}
+.more h3{margin:0 0 3px;font:600 12px/1.2 var(--serif);letter-spacing:.14em;color:#fff}
+.more p,.more li{margin:0;font-size:16px;line-height:1.3}
+.more ul,.more ol{margin:0;padding-left:18px}
+.more .wide{grid-column:1/-1}
+.more .vids{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.more .vids a{padding:5px 9px;font:600 10px/1 var(--serif);letter-spacing:.1em;text-decoration:none;border:1px solid #6b7075}
+.more .vids a:hover{border-color:var(--crimson-hi)}
+.cap{font-style:italic;color:var(--muted);font-size:15px}
+
+/* ===== next chapter ===== */
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 30px}
+.card{position:relative;padding:14px 16px 16px;border:1px solid var(--edge-hi);background:#0b0c0e;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.card::after{content:"";position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-right:2px solid var(--crimson);border-bottom:2px solid var(--crimson)}
+.card .st{font:600 10px/1 var(--serif);letter-spacing:.22em;color:var(--crimson-hi)}
+.card h3{margin:6px 0 6px;font:600 16px/1.2 var(--serif);letter-spacing:.06em;color:var(--silver)}
+.card p{margin:0 0 8px;font-size:16px;line-height:1.3}
+.card a{font:600 11px/1 var(--serif);letter-spacing:.16em;color:var(--crimson-hi);text-decoration:none}
+.card a::after{content:" ›"}
+.intro-next{margin:-4px 4px 12px;font-size:17px;color:var(--muted)}
+
+/* ===== footer ===== */
+.foot{background:#070809;border-top:1px solid #222}
+.foot .wrap{max-width:1180px;display:flex;flex-wrap:wrap;align-items:center;gap:22px;min-height:76px}
+.foot .nav{flex:1}
+.foot .nav a{padding:6px 12px}
+.social{display:flex;gap:16px;padding-left:22px;border-left:1px solid #3d4145}
+.social a{font:600 12px/1 var(--serif);letter-spacing:.12em;text-decoration:none;color:#ddd}
+.social a:hover{color:var(--crimson-hi)}
+.legal{width:100%;text-align:center;font-size:14px;color:var(--muted);padding:0 0 16px}
+
+/* ===== phone ===== */
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .site-head .wrap{flex-wrap:wrap;gap:8px;padding:10px 14px}
+  .brand{border-right:0}
+  .hero{background-size:auto 46%;background-position:right bottom}
+  .hero::before{background:linear-gradient(180deg,#060708 0%,#060708 58%,rgba(6,7,8,.35) 100%)}
+  .hero-copy{padding-bottom:92px}
+  .rows{gap:10px}
+  .row{grid-template-columns:1fr}
+  .art{order:-1;height:170px}
+  .row .txt{padding:4px 6px 6px}
+  .row p.lead{font-size:16px}
+  .row .btn{padding:8px 11px;font-size:11px;letter-spacing:.08em}
+  .more .grid{grid-template-columns:1fr}
+  .next{grid-template-columns:1fr;gap:10px}
+  .social{border:0;padding:0}
+}
+</style>
+<link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script></head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Main" class="nav">
+<a href="index.html">HOME</a>
+<a href="music.html">MUSIC</a>
+<a href="apps.html">APPS</a>
+<a aria-current="page" href="work.html">WORK</a>
+<a href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+</div>
+</header>
+<section class="hero">
+<div class="wrap">
+<div class="hero-copy">
+<h1 class="metal">SHOWCASE</h1>
+<div class="rule"></div>
+<p class="kicker">WORKING BUILDS. OPEN THEM.</p>
+<p>Five working pieces designed and built by GhostHeart Studios. Each one runs in your browser, sends nothing anywhere, and uses made-up clients, so nothing here is presented as client work.</p>
+</div>
+</div>
+</section>
+<noscript id="no-script-navigation"><nav aria-label="Navigation without JavaScript" class="l-nojs-nav"><a href="/GhostHeart_Story.html">Story</a><a href="/music/index.html">Music &amp; films</a><a href="/follow/index.html">Follow by email</a><a href="/GhostHeart_Resources.html">Find support</a></nav></noscript><main class="wrap">
+<div class="rows">
+<section aria-labelledby="t-lyric-sheet-builder" class="row" id="lyric-sheet-builder">
+<div class="txt">
+<h2 id="t-lyric-sheet-builder">LYRIC SHEET BUILDER</h2>
+<span class="tag">APP / DESIGN &amp; DEVELOPMENT</span>
+<p class="lead">A working web app for songwriters. Paste lyrics, add the song details once, and print a clean one-page lyric sheet with the AI disclosure already on it.</p>
+<div class="acts">
+<a class="btn" href="/showcase/lyric-sheet-builder/">OPEN THE LIVE DEMO</a>
+</div>
+</div>
+<div class="art"><img alt="Screen from the Lyric Sheet Builder demo" loading="lazy" src="/assets/showcase-dec9/img/lyric-sheet-builder.jpg"/></div>
+</section>
+<section aria-labelledby="t-thaw-records" class="row" id="thaw-records">
+<div class="txt">
+<h2 id="t-thaw-records">THAW RECORDS</h2>
+<span class="tag">WEBSITE / CONCEPT DESIGN</span>
+<p class="lead">A full website for a made-up Wisconsin record shop: a crate of new arrivals to flip through, searchable bins, holds, events, a trade-in estimator and live opening hours.</p>
+<div class="acts">
+<a class="btn" href="/showcase/thaw-records/">OPEN THE LIVE DEMO</a>
+</div>
+</div>
+<div class="art"><img alt="Screen from the Thaw Records demo" loading="lazy" src="/assets/showcase-dec9/img/thaw-records.jpg"/></div>
+</section>
+<section aria-labelledby="t-pickup-schedule-redesign" class="row" id="pickup-schedule-redesign">
+<div class="txt">
+<h2 id="t-pickup-schedule-redesign">PICKUP SCHEDULE REDESIGN</h2>
+<span class="tag">PRODUCT REDESIGN / BEFORE AND AFTER</span>
+<p class="lead">A cluttered town schedule turned into one clear answer: type your street, see your next pickups with holiday changes, check which bin, and add it to your calendar.</p>
+<div class="acts">
+<a class="btn" href="/showcase/pickup-schedule-redesign/">OPEN THE LIVE DEMO</a>
+</div>
+</div>
+<div class="art"><img alt="Screen from the Pickup Schedule Redesign demo" loading="lazy" src="/assets/showcase-dec9/img/pickup-schedule-redesign.jpg"/></div>
+</section>
+<section aria-labelledby="t-thaw-automation" class="row" id="thaw-automation">
+<div class="txt">
+<h2 id="t-thaw-automation">A WEEK AT THE COUNTER</h2>
+<span class="tag">BUSINESS AUTOMATION / SIMULATION</span>
+<p class="lead">Five small automations run a week of holds, trade-ins and restocks for the record shop. Anything that spends money or speaks in public waits for the owner to approve.</p>
+<div class="acts">
+<a class="btn" href="/showcase/thaw-automation/">OPEN THE LIVE DEMO</a>
+</div>
+</div>
+<div class="art"><img alt="Screen from the A Week At The Counter demo" loading="lazy" src="/assets/showcase-dec9/img/thaw-automation.jpg"/></div>
+</section>
+<section aria-labelledby="t-cedar-smoke-campaign" class="row" id="cedar-smoke-campaign">
+<div class="txt">
+<h2 id="t-cedar-smoke-campaign">CEDAR SMOKE</h2>
+<span class="tag">CREATIVE CAMPAIGN / RELEASE ROLLOUT</span>
+<p class="lead">A release campaign for a made-up band: a countdown, a preview tune generated in the browser, the rollout plan, a social post kit and tour dates.</p>
+<div class="acts">
+<a class="btn" href="/showcase/cedar-smoke-campaign/">OPEN THE LIVE DEMO</a>
+</div>
+</div>
+<div class="art"><img alt="Screen from the Cedar Smoke demo" loading="lazy" src="/assets/showcase-dec9/img/cedar-smoke-campaign.jpg"/></div>
+</section>
+</div>
+<p style="margin:0 0 26px;color:#bbb;font-size:16px">Want something like this for your business? <a href="project.html" style="color:#fff">Start a project</a>.</p>
+</main>
+<footer class="foot">
+<div class="wrap">
+<a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal" style="font-size:21px">GHOSTHEART</b><small>STUDIOS</small></span></a>
+<nav aria-label="Footer" class="nav">
+<a href="index.html">HOME</a>
+<a href="music.html">MUSIC</a>
+<a href="apps.html">APPS</a>
+<a aria-current="page" href="work.html">WORK</a>
+<a href="shop.html">SHOP</a>
+<a href="support.html">SUPPORT</a>
+</nav>
+<div class="social">
+<a href="https://www.youtube.com/@GhostHeart-M95RTK">YOUTUBE</a>
+<a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">SPOTIFY</a>
+<a href="https://www.instagram.com/ghostheart131517/">INSTAGRAM</a>
+<a href="https://www.tiktok.com/@ghosthearted1">TIKTOK</a>
+</div>
+<p class="legal">Real stories. Real people. Same heart. © 2026 GhostHeart Studios</p>
+</div>
+</footer>
+</body>
+</html>

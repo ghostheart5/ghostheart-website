@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Back-office automation concept for Thaw Records, by GhostHeart Studios</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet"><style>
+:root{--paper:#e9ece6;--card:#f6f7f3;--blue:#2f4fb5;--pink:#ff4fa3;--ink:#18181a;--mute:#5b6068;--line:#c9cec6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 'Newsreader',Georgia,serif}
+h1,h2,h3,.disp{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;line-height:.95;margin:0}
+button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.notice{background:var(--ink);color:#d8dbd4;font-size:14px;text-align:center;padding:6px 16px}.notice a{color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 18px}
+.logo{font:900 34px/1 'Big Shoulders Display';color:var(--blue);position:relative;display:inline-block}.logo span{position:absolute;left:2px;top:2px;color:var(--pink);mix-blend-mode:multiply}
+header h1{font-size:clamp(40px,5vw,64px);margin-top:6px}header p{margin:6px 0 0;color:var(--mute);max-width:40em}
+.clock{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.day{font:900 30px 'Big Shoulders Display';min-width:150px}
+.btn{border:2px solid var(--ink);background:none;padding:8px 16px;font:700 19px 'Big Shoulders Display';cursor:pointer}
+.btn.go{background:var(--ink);color:var(--paper)}.btn:disabled{opacity:.35;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:22px}
+.stats div{padding:12px 0}.stats b{display:block;font:900 44px/1 'Big Shoulders Display';color:var(--blue)}.stats span{font-size:15px;color:var(--mute)}
+.stats .warn b{color:var(--pink)}
+.cols{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:20px;align-items:start}
+.col h2{font-size:30px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}.col h2 small{font:400 15px Newsreader;color:var(--mute)}
+.item{background:var(--card);border-left:4px solid var(--line);padding:10px 12px;margin-bottom:8px;font-size:15.5px}
+.item b{display:block;font-size:16px}.item .t{font:700 14px 'Big Shoulders Display';color:var(--mute)}
+.item.hold{border-left-color:var(--blue)}.item.trade{border-left-color:var(--pink)}.item.stock{border-left-color:#c8a000}.item.event{border-left-color:var(--ink)}.item.pickup{border-left-color:#2f8f5b}
+.rule{background:var(--card);padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.rule h3{font-size:22px}.rule p{margin:0;font-size:15px;color:var(--mute);grid-column:1/2}.rule .n{font:900 26px 'Big Shoulders Display';color:var(--blue);grid-row:1/3;grid-column:2;text-align:right}
+.rule .n small{display:block;font:400 12px Newsreader;color:var(--mute)}
+.rule.off{opacity:.55}.rule.off .n{color:var(--mute)}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);grid-column:1/3;margin-top:4px}
+.sw input{appearance:none;width:38px;height:21px;border-radius:11px;background:#9aa0a6;position:relative;cursor:pointer;margin:0}
+.sw input::after{content:'';position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--blue)}.sw input:checked::after{left:20px}
+.flash{animation:fl .8s}@keyframes fl{from{background:#ff4fa333}to{background:var(--card)}}
+.appr{background:#fff;border:2px solid var(--ink);padding:12px;margin-bottom:10px}
+.appr b{display:block}.appr p{margin:4px 0 8px;font-size:15px}.appr .draft{font-style:italic;border-left:3px solid var(--pink);padding-left:8px;color:var(--mute)}
+.appr .acts{display:flex;gap:8px}.appr .acts button{border:2px solid var(--ink);background:none;padding:4px 12px;font:700 16px 'Big Shoulders Display';cursor:pointer}
+.appr .acts .ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.done{font-size:15px;color:var(--mute);padding:6px 0;border-bottom:1px solid var(--line)}
+.empty{color:var(--mute);font-size:15px;font-style:italic;padding:6px 0}
+.todo{background:#fff4f9;border-left:4px solid var(--pink);padding:9px 12px;margin-bottom:8px;font-size:15px}
+.log{margin-top:30px;border-top:3px solid var(--ink);padding-top:14px}
+.log h2{font-size:30px;margin-bottom:8px}.log ol{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto;font-size:15.5px}
+.log li{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.log li span{font:700 15px 'Big Shoulders Display';color:var(--mute)}
+.log li.a{color:var(--blue)}.log li.m{color:#b0006a}
+footer{padding:34px 0;color:var(--mute);font-size:14px}
+@media (max-width:980px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}*{transition:none!important}}
+</style><link rel="canonical" href="https://www.myghostheart.com/showcase/thaw-automation/">
+<meta name="description" content="A working simulation of small business automations with owner approval, designed and built by GhostHeart Studios.">
+<meta content="Small business automation concept | GhostHeart Studios" property="og:title">
+<meta content="A working simulation of small business automations with owner approval, designed and built by GhostHeart Studios." property="og:description">
+<meta content="https://www.myghostheart.com/showcase/thaw-automation/" property="og:url">
+<meta content="website" property="og:type">
+<meta content="https://www.myghostheart.com/assets/showcase-dec9/img/thaw-automation.jpg" property="og:image">
+<meta content="summary_large_image" name="twitter:card">
+<script defer id="ghostheart-metricool-loader" src="/assets/shared/ghostheart-metricool.js"></script>
+<script defer id="ghostheart-ga-loader" src="/assets/shared/ghostheart-ga.js" data-ga-id="G-7TK5DKFS5F"></script>
+<script defer id="gh-commercial-analytics" src="/assets/shared/ghostheart-commercial.js"></script>
+<meta name="ghostheart-design" content="showcase-dec9">
+</head><body>
+<div class="notice">Automation concept by <a href="/showcase/" target="_blank" rel="noopener">GhostHeart Studios™</a>. Thaw Records and its customers are made up. This is a simulation: no messages are sent.</div>
+<div class="wrap">
+<header><div><div class="logo" aria-hidden="true">THAW<span>THAW</span></div><h1>A week at the counter, handled</h1>
+<p>Five small automations take the routine work off the owner. Anything that spends money, books time or speaks for the shop in public waits for the owner's approval.</p></div>
+<div class="clock"><div class="day" id="day" aria-live="polite"></div><button class="btn go" id="step" type="button">Next day</button><button class="btn" id="all" type="button">Run the week</button><button class="btn" id="reset" type="button">Start over</button></div></header>
+<div class="stats"><div><b id="sAuto">0</b><span>jobs handled automatically</span></div><div><b id="sDraft">0</b><span>messages drafted</span></div><div class="warn"><b id="sAppr">0</b><span>waiting for your approval</span></div><div><b id="sMin">0</b><span>minutes saved (example estimate)</span></div></div>
+<div class="cols">
+<div class="col"><h2>Came in today <small id="inN"></small></h2><div id="inbox"></div><h2 style="margin-top:22px">Manual to-do <small>when a rule is off</small></h2><div id="todo"></div></div>
+<div class="col"><h2>Automations</h2><div id="rules"></div></div>
+<div class="col"><h2>Your approvals</h2><div id="appr"></div><div id="decided"></div></div>
+</div>
+<div class="log"><h2>What happened</h2><ol id="log" aria-live="polite"></ol></div>
+<footer>A business automation concept designed and built by GhostHeart Studios. The shop, customers, records and numbers are made up; minutes saved uses an example of 3 minutes per routine job. In a real build the drafts would go to the shop's own text and email tools, only after the owner turns each automation on.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const RULES=[
+ {id:'hold',name:'Hold confirmations',desc:'When a record is held, set it aside and draft a text to the customer.'},
+ {id:'expire',name:'Unclaimed holds',desc:'After three days, put the record back in the bin and draft a polite note.'},
+ {id:'stock',name:'Restock drafts',desc:'When a new release drops to two copies, draft a reorder for approval.'},
+ {id:'trade',name:'Trade-in replies',desc:'Small collections get an instant estimate. Big ones need the owner to book a time.'},
+ {id:'event',name:'Event reminders',desc:'The day before a show, draft a social post for approval.'}];
+const EVENTS=[ // day index 0-6
+ [0,'hold',{c:'J. M.',r:'Moraine, Kettle Choir'}],[0,'hold',{c:'A. P.',r:'Slow Ice, Odessa Vane Quartet'}],[0,'trade',{c:'R. T.',n:40}],
+ [1,'hold',{c:'S. K.',r:'Cedar Smoke, Mosswater'}],[1,'stock',{r:'Cedar Smoke, Mosswater',left:2}],
+ [2,'trade',{c:'D. L.',n:150}],[2,'pickup',{c:'A. P.',r:'Slow Ice, Odessa Vane Quartet'}],
+ [3,'hold',{c:'K. W.',r:'Snow Day, Polar Vortex Brass'}],
+ [4,'event',{e:'Mosswater, live in the shop, Saturday at 2 pm'}],[3,'pickup',{c:'S. K.',r:'Cedar Smoke, Mosswater'}],
+ [5,'trade',{c:'M. B.',n:25}],[6,'summary',{}]];
+let S;
+function init(){S={d:-1,on:Object.fromEntries(RULES.map(r=>[r.id,true])),count:Object.fromEntries(RULES.map(r=>[r.id,0])),auto:0,draft:0,appr:[],decided:[],todo:[],log:[],holds:[],today:[]};draw()}
+const log=(t,k='')=>S.log.unshift({d:S.d,t,k});
+function flash(id){const e=document.querySelector(`[data-r="${id}"]`);if(e){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}}
+function auto(rule,text,drafted){S.count[rule]++;S.auto++;if(drafted)S.draft++;log(text,'a');flash(rule)}
+function manual(rule,text){S.todo.push({d:S.d,t:text});log('To-do for the owner: '+text,'m')}
+function ask(rule,title,body,draft){S.count[rule]++;S.draft+=draft?1:0;S.appr.push({rule,title,body,draft,d:S.d});log('Waiting for approval: '+title);flash(rule)}
+function step(){if(S.d>=6)return;S.d++;S.today=[];const d=S.d;
+ for(const h of S.holds)if(!h.done&&d-h.d>=3){h.done=true;
+  if(S.on.expire)auto('expire',`${h.r} went back in the bin. Drafted a note to ${h.c}: "Your hold has ended, but we'd be glad to set it aside again."`,true);
+  else manual('expire',`${h.c}'s hold on ${h.r} is three days old. Put it back and let them know.`)}
+ for(const[ed,type,x]of EVENTS){if(ed!==d)continue;S.today.push([type,x]);
+  if(type=='hold'){S.holds.push({...x,d,done:false});
+   if(S.on.hold)auto('hold',`Set aside ${x.r} for ${x.c}. Drafted text: "Your record is at the counter for three days."`,true);
+   else manual('hold',`Pull ${x.r} for ${x.c} and text them.`)}
+  if(type=='pickup'){const h=S.holds.find(h=>h.c==x.c&&h.r==x.r);if(h)h.done=true;log(`${x.c} picked up ${x.r}. Marked as sold.`)}
+  if(type=='stock'){if(S.on.stock)ask('stock',`Reorder ${x.r}`,`Only ${x.left} copies left of a new release.`,`Draft order to the distributor: 10 more copies of ${x.r}.`);
+   else manual('stock',`${x.r} is down to ${x.left}. Decide whether to reorder.`)}
+  if(type=='trade'){if(!S.on.trade)manual('trade',`${x.c} wants to sell ${x.n} records. Reply with an estimate.`);
+   else if(x.n<=100)auto('trade',`${x.c} offered ${x.n} records. Sent the estimate range from the website calculator, as a draft.`,true);
+   else ask('trade',`Book a trade-in with ${x.c}`,`${x.n} records is a two-hour look. Pick a time.`,`Draft reply: "We'd love to see them. Could you bring them Thursday at 10?"`)}
+  if(type=='event'){if(S.on.event)ask('event','Post the show reminder',x.e,`Draft post: "Tomorrow at 2: Mosswater plays the shop. Free, all ages, signed copies of Cedar Smoke."`);
+   else manual('event',`Post a reminder about ${x.e}.`)}
+  if(type=='summary')log(`Weekly summary: ${S.auto} jobs handled automatically, ${S.decided.filter(a=>a.ok).length} approved by you, ${S.todo.length} done by hand.`,'a')}
+ draw()}
+function decide(i,ok){const a=S.appr.splice(i,1)[0];a.ok=ok;S.decided.unshift(a);log((ok?'You approved: ':'You declined: ')+a.title+(ok?'. Sent from the draft.':'. Nothing was sent.'),ok?'a':'');draw()}
+function draw(){const d=S.d;$('day').textContent=d<0?'Before opening':`Day ${d+1}, ${DAYS[d]}`;
+ $('step').disabled=d>=6;$('all').disabled=d>=6;$('step').textContent=d<0?'Open the shop':'Next day';
+ $('sAuto').textContent=S.auto;$('sDraft').textContent=S.draft;$('sAppr').textContent=S.appr.length;$('sMin').textContent=S.auto*3;
+ const lab={hold:'Hold request',trade:'Trade-in request',stock:'Low stock',event:'Upcoming show',pickup:'Pickup',summary:'End of week'};
+ $('inN').textContent=d<0?'':S.today.length+(S.today.length==1?' item':' items');
+ $('inbox').innerHTML=d<0?'<p class="empty">Open the shop to start the week.</p>':S.today.length?S.today.map(([t,x])=>`<div class="item ${t}"><span class="t">${lab[t]}</span><b>${esc(x.c||x.r||x.e||'Weekly summary')}</b>${x.r&&x.c?esc(x.r):x.n?x.n+' records':x.left?x.left+' copies left':''}</div>`).join(''):'<p class="empty">A quiet day.</p>';
+ $('todo').innerHTML=S.todo.length?S.todo.map(t=>`<div class="todo">${esc(t.t)}</div>`).join(''):'<p class="empty">Nothing. Switch an automation off to see what lands here.</p>';
+ $('rules').innerHTML=RULES.map(r=>`<div class="rule${S.on[r.id]?'':' off'}" data-r="${r.id}"><h3>${r.name}</h3><div class="n">${S.count[r.id]}<small>this week</small></div><p>${r.desc}</p><label class="sw"><input type="checkbox" data-t="${r.id}" ${S.on[r.id]?'checked':''}>${S.on[r.id]?'On':'Off: goes to manual to-do'}</label></div>`).join('');
+ $('appr').innerHTML=S.appr.length?S.appr.map((a,i)=>`<div class="appr"><b>${esc(a.title)}</b><p>${esc(a.body)}</p><p class="draft">${esc(a.draft)}</p><div class="acts"><button class="ok" type="button" data-ok="${i}">Approve</button><button type="button" data-no="${i}">Decline</button></div></div>`).join(''):'<p class="empty">Nothing waiting. Money, bookings and public posts always stop here first.</p>';
+ $('decided').innerHTML=S.decided.map(a=>`<div class="done">${a.ok?'Approved':'Declined'}: ${esc(a.title)}</div>`).join('');
+ $('log').innerHTML=S.log.length?S.log.map(l=>`<li class="${l.k}"><span>Day ${l.d+1}</span>${esc(l.t)}</li>`).join(''):'<li><span></span>Nothing yet.</li>'}
+document.addEventListener('change',e=>{const t=e.target.dataset.t;if(t){S.on[t]=e.target.checked;log(`You turned ${RULES.find(r=>r.id==t).name} ${e.target.checked?'on':'off'}.`);draw()}});
+document.addEventListener('click',e=>{const o=e.target.dataset.ok,n=e.target.dataset.no;if(o!==undefined)decide(+o,true);if(n!==undefined)decide(+n,false)});
+$('step').onclick=step;$('all').onclick=()=>{while(S.d<6)step()};$('reset').onclick=init;init();
+</script></body></html>

@@ -89,5 +89,7 @@ runpy.run_path(str(ROOT/'.github/scripts/apply_sitemap_dates.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_protector_design.py'),run_name='__main__')
 # Dom's approved steel redesign, Dec 8, 2026: 20 pages, each approved one by one. Runs last so nothing rewrites them.
 runpy.run_path(str(ROOT/'.github/scripts/apply_redesign_dec8.py'))
+# Showcase, Dec 9, 2026: five working builds for LinkedIn under /showcase/ (Dom: "yes" to a draft pull request).
+runpy.run_path(str(ROOT/'.github/scripts/apply_showcase_dec9.py'))
 runpy.run_path(str(ROOT/'.github/scripts/build_sitemap.py'))
 runpy.run_path(str(ROOT/'.github/scripts/apply_sitemap_dates.py'))

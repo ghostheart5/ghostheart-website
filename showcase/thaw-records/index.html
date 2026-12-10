@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thaw Records, a concept website by GhostHeart Studios</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"><style>
+:root{--paper:#e9ece6;--paper2:#dfe3dc;--blue:#2f4fb5;--pink:#ff4fa3;--ink:#18181a;--mute:#5b6068}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 'Newsreader',Georgia,serif}
+h1,h2,h3,.disp{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;line-height:.92;margin:0;letter-spacing:.005em}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.notice{background:var(--ink);color:#d8dbd4;font-size:14px;text-align:center;padding:6px 16px}
+.notice a{color:#fff}
+nav{display:flex;align-items:center;gap:26px;padding:18px 0}
+.logo{font:900 46px/1 'Big Shoulders Display';color:var(--blue);text-decoration:none;position:relative}
+.logo span{position:absolute;left:3px;top:3px;color:var(--pink);mix-blend-mode:multiply}
+nav .links{display:flex;gap:22px;margin-left:auto;font:700 20px 'Big Shoulders Display'}
+nav .links a{text-decoration:none}nav .links a:hover{color:var(--blue)}
+.holdbtn{border:2px solid var(--ink);background:none;padding:6px 14px;font:700 19px 'Big Shoulders Display';cursor:pointer}
+.holdbtn b{background:var(--pink);color:#fff;padding:0 7px;margin-left:6px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding:30px 0 70px}
+.hero h1{font-size:clamp(64px,9vw,128px);color:var(--blue);position:relative}
+.hero h1 .ov{position:absolute;inset:0;color:var(--pink);mix-blend-mode:multiply;transform:translate(5px,5px);pointer-events:none}
+.hero p{max-width:30em;margin:22px 0 0;font-size:20px}
+.crate{position:relative;height:470px;outline:none}
+.crate .box{position:absolute;left:4%;right:4%;bottom:0;min-height:150px;padding-top:44px!important;background:var(--blue);z-index:50;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 18px;color:var(--paper)}
+.crate .box::before{content:'';position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 30px,#0003 30px 34px)}
+.crate .box .disp{font-size:34px;line-height:1}.crate .box small{display:block;font:400 17px Newsreader,serif;opacity:.9;margin-top:4px}.crate .box .lab{position:absolute;left:18px;top:18px;font:700 16px "Big Shoulders Display";opacity:.75}.slot .nm{display:none}
+.ctrls{display:flex;gap:8px}.ctrls button{flex:none;display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--paper);background:none;color:var(--paper);font:900 24px 'Big Shoulders Display';cursor:pointer}
+.ctrls button:hover{background:var(--paper);color:var(--blue)}
+.slot{position:absolute;left:50%;bottom:120px;width:300px;height:300px;margin-left:-150px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;cursor:pointer}
+.slot .cov{box-shadow:0 6px 18px #0003}
+.cap{position:absolute;left:0;right:0;top:-74px;text-align:center;transition:opacity .3s}
+.cap .disp{font-size:30px}.cap small{display:block;color:var(--mute);font-size:16px}
+.cov{width:100%;aspect-ratio:1;position:relative;overflow:hidden;background:var(--paper2);isolation:isolate}
+.cov i{position:absolute;display:block;mix-blend-mode:multiply}
+.cov .nm{position:absolute;left:8%;bottom:7%;right:8%;font:900 clamp(13px,1.6vw,22px)/1 'Big Shoulders Display';color:var(--ink);z-index:2;text-transform:none}
+section{padding:70px 0;border-top:3px solid var(--ink)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.head h2{font-size:clamp(52px,7vw,92px)}
+.head p{max-width:28em;margin:0;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.tools input,.tools select{border:2px solid var(--ink);background:var(--paper);padding:9px 12px;font-size:17px}
+.tools input{flex:1;min-width:220px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{border:2px solid var(--ink);background:none;padding:5px 13px;font:700 18px 'Big Shoulders Display';cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.count{color:var(--mute);font-size:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 22px}
+.card{background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.card:hover .cov{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--blue)}.card .cov{transition:transform .15s,box-shadow .15s}
+.card h3{font-size:24px;margin:10px 0 2px}.card .meta{font-size:15px;color:var(--mute)}
+.card .price{font:900 22px 'Big Shoulders Display';color:var(--blue)}
+.tag{display:inline-block;font:700 14px 'Big Shoulders Display';background:var(--pink);color:#fff;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.none{padding:40px 0;font-size:20px}
+.events{display:grid;gap:0}
+.ev{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid #0003}
+.ev .d{font:900 54px/0.9 'Big Shoulders Display';color:var(--blue)}.ev .d small{display:block;font-size:20px;color:var(--ink)}
+.ev h3{font-size:34px}.ev p{margin:4px 0 0;color:var(--mute)}.ev .free{font:700 20px 'Big Shoulders Display'}
+.ev.past{opacity:.45}
+.sell{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.est fieldset{border:0;padding:0;margin:0 0 20px}.est legend,.est label.l{font:700 22px 'Big Shoulders Display';margin-bottom:8px;display:block}
+.est input[type=range]{width:100%;accent-color:var(--blue)}
+.opt{display:flex;gap:8px;flex-wrap:wrap}.opt label{border:2px solid var(--ink);padding:6px 12px;cursor:pointer;font-size:16px}
+.opt input{position:absolute;opacity:0}.opt input:checked+span{font-weight:600}.opt label:has(input:checked){background:var(--blue);color:#fff;border-color:var(--blue)}
+.opt label:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
+.out{background:var(--blue);color:var(--paper);padding:30px}
+.out .big{font:900 clamp(48px,6vw,80px)/1 'Big Shoulders Display';margin:6px 0}
+.out p{margin:0 0 6px}.out small{opacity:.8;font-size:15px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.open{font:900 38px 'Big Shoulders Display';margin-bottom:12px}.open.yes{color:var(--blue)}.open.no{color:var(--pink)}
+table{border-collapse:collapse;width:100%;font-size:18px}td{padding:8px 0;border-bottom:1px solid #0002}td:last-child{text-align:right}
+tr.today td{font-weight:600}
+.addr{font-size:22px}
+footer{background:var(--ink);color:#c9ccc5;padding:40px 0;font-size:16px}footer a{color:#fff}
+dialog{border:3px solid var(--ink);background:var(--paper);padding:0;max-width:760px;width:calc(100% - 32px)}
+dialog::backdrop{background:#18181acc}
+.dlg{display:grid;grid-template-columns:300px 1fr;gap:26px;padding:26px}
+.dlg h3{font-size:42px}.dlg .by{font-size:22px;margin:4px 0 14px}.dlg dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 14px;font-size:17px}
+.dlg dt{color:var(--mute)}.dlg dd{margin:0}.note{font-style:italic;border-left:4px solid var(--pink);padding-left:12px;margin:0 0 18px}
+.x{position:absolute;right:10px;top:8px;border:0;background:none;font:900 30px 'Big Shoulders Display';cursor:pointer}
+.primary{background:var(--ink);color:var(--paper);border:0;padding:11px 20px;font:700 21px 'Big Shoulders Display';cursor:pointer}
+.primary:hover{background:var(--blue)}
+.drawer{padding:26px}.drawer h3{font-size:42px;margin-bottom:10px}
+.hl{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #0002}
+.hl button{border:0;background:none;text-decoration:underline;cursor:pointer;font-size:16px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--paper);padding:10px 18px;font-size:17px;transition:transform .25s;z-index:99}
+.toast{visibility:hidden}.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+@media (max-width:860px){
+ nav{flex-wrap:wrap;gap:12px}nav .links{order:3;width:100%;margin:0;justify-content:space-between}
+ .hero,.sell,.visit{grid-template-columns:1fr}.hero{padding-bottom:40px}
+ .crate{height:420px}.crate .box{gap:12px}.crate .box .disp{font-size:28px}.crate .box small{font-size:15px}.slot{width:230px;height:230px;margin-left:-115px;bottom:100px}
+ .ev{grid-template-columns:84px 1fr}.ev .free{grid-column:2}.ev .d{font-size:42px}
+ .dlg{grid-template-columns:1fr}.dlg .cov{max-width:260px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:24px 14px}.card h3{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style><link rel="canonical" href="https://www.myghostheart.com/showcase/thaw-records/">
+<meta name="description" content="A concept website for a made-up Wisconsin record shop, designed and built by GhostHeart Studios.">
+<meta content="Thaw Records, a concept website | GhostHeart Studios" property="og:title">
+<meta content="A concept website for a made-up Wisconsin record shop, designed and built by GhostHeart Studios." property="og:description">
+<meta content="https://www.myghostheart.com/showcase/thaw-records/" property="og:url">
+<meta content="website" property="og:type">
+<meta content="https://www.myghostheart.com/assets/showcase-dec9/img/thaw-records.jpg" property="og:image">
+<meta content="summary_large_image" name="twitter:card">
+<script defer id="ghostheart-metricool-loader" src="/assets/shared/ghostheart-metricool.js"></script>
+<script defer id="ghostheart-ga-loader" src="/assets/shared/ghostheart-ga.js" data-ga-id="G-7TK5DKFS5F"></script>
+<script defer id="gh-commercial-analytics" src="/assets/shared/ghostheart-commercial.js"></script>
+<meta name="ghostheart-design" content="showcase-dec9">
+</head><body>
+<div class="notice">Concept design by <a href="/showcase/" target="_blank" rel="noopener">GhostHeart Studios™</a>. Thaw Records, its town, artists and albums are made up.</div>
+<div class="wrap"><nav aria-label="Main"><a class="logo" href="#top" aria-label="Thaw Records, home">THAW<span aria-hidden="true">THAW</span></a>
+<div class="links"><a href="#bins">Bins</a><a href="#events">Events</a><a href="#sell">Sell</a><a href="#visit">Visit</a></div>
+<button class="holdbtn" id="openHolds" type="button">Holds<b id="hc">0</b></button></nav>
+<div class="hero" id="top"><div><h1>Records for the long winter<span class="ov" aria-hidden="true">Records for the long winter</span></h1>
+<p>New and used vinyl on Harbor Street, Port Ellery, Wisconsin. Dig through this week's arrivals, then come in and listen before you buy.</p></div>
+<div class="crate" id="crate" tabindex="0" aria-roledescription="carousel" aria-label="New arrivals crate. Use the arrow keys to flip.">
+<div id="slots"></div><div class="box"><div class="lab">New this week</div><div id="boxcap"></div><div class="ctrls"><button type="button" id="prev" aria-label="Previous record"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M12 2 5 9l7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button><button type="button" id="next" aria-label="Next record"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m6 2 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button></div></div>
+<p class="sr" id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p></div></div></div>
+
+<section id="bins"><div class="wrap"><div class="head"><h2>The bins</h2><p>Every record is graded by hand and played before it goes out. Tap one for details or to hold it.</p></div>
+<div class="tools"><label class="sr" for="q" style="position:absolute;left:-9999px">Search</label><input id="q" type="search" placeholder="Search artist or album">
+<label for="fmt" style="position:absolute;left:-9999px">Format</label><select id="fmt"><option value="">All formats</option><option>LP</option><option>12 inch</option><option>7 inch</option></select>
+<label for="cond" style="position:absolute;left:-9999px">Condition</label><select id="cond"><option value="">Any condition</option><option>New</option><option value="used">Used only</option></select>
+<label for="sort" style="position:absolute;left:-9999px">Sort</label><select id="sort"><option value="new">Newest arrivals</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="az">Artist A to Z</option></select></div>
+<div class="chips" id="chips" role="group" aria-label="Genre"></div><div class="count" id="count" aria-live="polite"></div><div class="grid" id="grid"></div></div></section>
+
+<section id="events"><div class="wrap"><div class="head"><h2>In the shop</h2><p>Free unless it says otherwise. Bring a friend, leave with a record.</p></div><div class="events" id="evs"></div></div></section>
+
+<section id="sell"><div class="wrap"><div class="head"><h2>Sell us your records</h2><p>Get a rough idea before you haul the boxes in. We pay cash or a little more in store credit.</p></div>
+<div class="sell"><form class="est" id="est" onsubmit="return false">
+<label class="l" for="n">How many records? <span id="nv">50</span></label><input type="range" id="n" min="5" max="500" step="5" value="50">
+<fieldset><legend>What shape are they in?</legend><div class="opt">
+<label><input type="radio" name="c" value="1" checked><span>Mostly clean</span></label><label><input type="radio" name="c" value=".6"><span>A mix</span></label><label><input type="radio" name="c" value=".25"><span>Well loved</span></label></div></fieldset>
+<fieldset><legend>Mostly what kind?</legend><div class="opt">
+<label><input type="radio" name="g" value="1.3"><span>Jazz and soul</span></label><label><input type="radio" name="g" value="1" checked><span>Rock and pop</span></label><label><input type="radio" name="g" value=".4"><span>Easy listening</span></label></div></fieldset></form>
+<div class="out" aria-live="polite"><p>Cash, roughly</p><div class="big" id="cash"></div><p>Or store credit, roughly <b id="credit"></b></p><small>Example numbers for this concept. A real shop would set its own.</small></div></div></div></section>
+
+<section id="visit"><div class="wrap"><div class="head"><h2>Come dig</h2></div><div class="visit">
+<div><div class="open" id="open"></div><table id="hours"></table></div>
+<div><p class="addr">118 Harbor Street<br>Port Ellery, Wisconsin</p><p>Two doors down from the bait shop. Street parking, and the turntable by the window is yours to use.</p><p style="color:var(--mute)">Port Ellery is a made-up town, so there is no map.</p></div></div></div></section>
+<footer><div class="wrap">Thaw Records is a concept website designed and built by <a href="/showcase/" target="_blank" rel="noopener">GhostHeart Studios™</a>. The shop, its artists, albums and events are made up. Holds are kept in your browser only; nothing is sent anywhere.</div></footer>
+<dialog id="dlg"></dialog><dialog id="holds"></dialog><div class="toast" id="toast" role="status"></div>
+<script>
+const RECS=[{"a": "Marigold Teeth", "t": "Ferris Wheel in February", "g": "Rock", "f": "LP", "c": "New", "p": 28, "y": 2026, "l": false, "n": "Fuzz guitars and a carnival organ. The loudest thing in the shop this month."}, {"a": "Kettle Choir", "t": "Moraine", "g": "Folk", "f": "LP", "c": "New", "p": 26, "y": 2025, "l": true, "n": "Recorded in a barn twenty minutes north of here. Twelve voices, one microphone."}, {"a": "Odessa Vane Quartet", "t": "Slow Ice", "g": "Jazz", "f": "LP", "c": "VG+", "p": 24, "y": 1968, "l": false, "n": "Our listening-night pick. Side two is a whole winter in eighteen minutes."}, {"a": "Juniper Static", "t": "Low Signal", "g": "Electronic", "f": "LP", "c": "New", "p": 30, "y": 2026, "l": false, "n": ""}, {"a": "Big Lake Revue", "t": "Supper Club Sundays", "g": "Soul", "f": "LP", "c": "VG", "p": 14, "y": 1972, "l": false, "n": "Horn section, handclaps, a little surface noise. Worth it."}, {"a": "North Pier Ciphers", "t": "Breakwater", "g": "Hip-hop", "f": "LP", "c": "New", "p": 29, "y": 2024, "l": false, "n": ""}, {"a": "Mosswater", "t": "Cedar Smoke", "g": "Rock", "f": "LP", "c": "New", "p": 27, "y": 2026, "l": true, "n": "Playing the shop on Dec 12. Signed copies while they last."}, {"a": "Polar Vortex Brass", "t": "Snow Day", "g": "Jazz", "f": "LP", "c": "New", "p": 25, "y": 2026, "l": true, "n": "A ten-piece brass band from the high school alumni. Pure joy."}, {"a": "The Lantern Gauge", "t": "Cold Front Hymns", "g": "Folk", "f": "LP", "c": "VG+", "p": 18, "y": 2014, "l": false, "n": ""}, {"a": "DJ Harbor Light", "t": "Pier Lights (Extended)", "g": "Electronic", "f": "12 inch", "c": "New", "p": 16, "y": 2025, "l": false, "n": ""}, {"a": "Wren and the Waterline", "t": "Ice Shanty Radio", "g": "Country", "f": "LP", "c": "VG+", "p": 15, "y": 1979, "l": false, "n": "Pedal steel for long drives on empty roads."}, {"a": "Calloway Pines", "t": "Long Way Round", "g": "Soul", "f": "7 inch", "c": "VG+", "p": 9, "y": 1969, "l": false, "n": ""}, {"a": "Violet Teller", "t": "Paper Moons", "g": "Jazz", "f": "LP", "c": "Near mint", "p": 32, "y": 1959, "l": false, "n": "Rare to find this clean. Ask to hear it at the counter."}, {"a": "The Sundial Arms", "t": "Gravel Road Gospel", "g": "Rock", "f": "LP", "c": "VG", "p": 12, "y": 1976, "l": false, "n": ""}, {"a": "Port Ellery High Jazz Band", "t": "Live at the Armory", "g": "Jazz", "f": "LP", "c": "VG+", "p": 10, "y": 1988, "l": true, "n": "Somebody's uncle is on trumpet. Probably yours."}, {"a": "Hazel Orbit", "t": "Satellite Supper", "g": "Electronic", "f": "LP", "c": "Near mint", "p": 22, "y": 1999, "l": false, "n": ""}, {"a": "Dottie Brannigan", "t": "Thaw", "g": "Country", "f": "7 inch", "c": "VG", "p": 6, "y": 1964, "l": false, "n": "The single the shop is named after."}, {"a": "Lucius Grey Trio", "t": "After the Ferry", "g": "Jazz", "f": "LP", "c": "VG+", "p": 20, "y": 1962, "l": false, "n": ""}, {"a": "Glasshouse Bloom", "t": "Grow Lights", "g": "Soul", "f": "LP", "c": "New", "p": 31, "y": 2025, "l": false, "n": ""}, {"a": "Rook Ellison", "t": "Corner Store Philosophy", "g": "Hip-hop", "f": "12 inch", "c": "Near mint", "p": 14, "y": 2003, "l": false, "n": ""}, {"a": "The Frost Heaves", "t": "Pothole Season", "g": "Rock", "f": "7 inch", "c": "New", "p": 8, "y": 2026, "l": true, "n": "Three songs, six minutes, zero patience."}, {"a": "Amberline", "t": "Harbor at Dusk", "g": "Folk", "f": "LP", "c": "Near mint", "p": 19, "y": 2011, "l": false, "n": ""}, {"a": "Tidewater Socialites", "t": "Dance Card", "g": "Soul", "f": "LP", "c": "VG+", "p": 17, "y": 1975, "l": false, "n": ""}, {"a": "Signal Fires", "t": "Night Shift", "g": "Electronic", "f": "LP", "c": "VG+", "p": 21, "y": 1997, "l": false, "n": ""}].map((r,i)=>({...r,id:i}));
+const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const B='var(--blue)',P='var(--pink)';
+function cover(r){const i=r.id,k=i%6,s=(i*37)%60;let h='';
+ if(k==0)h=`<i style="width:62%;height:62%;left:${8+s/4}%;top:12%;border-radius:50%;background:${B}"></i><i style="width:55%;height:55%;right:6%;top:${26+s/6}%;border-radius:50%;background:${P}"></i>`;
+ if(k==1)h=`<i style="inset:0;background:repeating-linear-gradient(0deg,${P} 0 ${10+s%8}px,transparent 0 ${22+s%8}px)"></i><i style="width:58%;height:58%;left:21%;top:14%;border-radius:50%;background:${B}"></i>`;
+ if(k==2)h=`<i style="inset:0;background:radial-gradient(${B} 32%,transparent 34%) 0 0/14px 14px"></i><i style="width:64%;height:44%;left:18%;top:18%;background:${P};transform:rotate(${s-30}deg)"></i>`;
+ if(k==3)h=`<i style="inset:0;background:${P}"></i><i style="inset:8% 10% 22% 10%;background:${B};clip-path:polygon(50% 0,100% 100%,0 100%)"></i>`;
+ if(k==4)h=`<i style="inset:-10%;background:repeating-radial-gradient(circle at ${30+s/2}% 40%,${B} 0 6px,transparent 6px 16px)"></i><i style="left:0;right:0;top:${50+s/5}%;height:16%;background:${P}"></i>`;
+ if(k==5)h=`<i style="inset:0;background:${B}"></i><i style="width:70%;height:70%;left:15%;top:8%;border-radius:50%;background:repeating-linear-gradient(45deg,${P} 0 8px,transparent 8px 16px)"></i>`;
+ const dark=k==5||k==3;return `<div class="cov" aria-hidden="true">${h}<div class="nm" style="${dark?'color:#e9ece6':''}">${esc(r.t)}</div></div>`}
+// holds
+let holds=[];try{holds=JSON.parse(localStorage.getItem('thaw-holds'))||[]}catch(e){}
+function saveHolds(){try{localStorage.setItem('thaw-holds',JSON.stringify(holds))}catch(e){}$('hc').textContent=holds.length}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function hold(id){if(!holds.includes(id)){holds.push(id);saveHolds();toast(`Held: ${RECS[id].t}`)}else toast('Already on your holds list')}
+// crate
+const NEW=RECS.slice(0,8);let ci=0;
+function drawCrate(){ $('slots').innerHTML=NEW.map((r,j)=>{const d=(j-ci+NEW.length)%NEW.length;const vis=d<4;
+  const tf=d==0?'translateY(0) rotate(0)':`translateY(${-d*34}px) scale(${1-d*.05}) rotate(${(j%2?1:-1)*d*1.5}deg)`;
+  return `<div class="slot" data-j="${j}" style="z-index:${40-d};transform:${tf};opacity:${vis?1:0};pointer-events:${d==0?'auto':'none'}" ${d==0?'':'aria-hidden="true"'}>${cover(r)}</div>`}).join('');
+  $('boxcap').innerHTML=`<div class="disp">${esc(NEW[ci].a)}</div><small>${esc(NEW[ci].t)}, $${NEW[ci].p}</small>`;$('live').textContent=`${NEW[ci].a}, ${NEW[ci].t}, ${NEW[ci].p} dollars`;
+  $('slots').querySelector('[data-j="'+ci+'"]').onclick=()=>openRec(NEW[ci].id)}
+function flip(d){ci=(ci+d+NEW.length)%NEW.length;drawCrate()}
+$('next').onclick=()=>flip(1);$('prev').onclick=()=>flip(-1);
+$('crate').addEventListener('keydown',e=>{if(e.key=='ArrowRight'){flip(1);e.preventDefault()}if(e.key=='ArrowLeft'){flip(-1);e.preventDefault()}if(e.key=='Enter'&&e.target.id=='crate')openRec(NEW[ci].id)});
+// bins
+const G=['All','Rock','Soul','Jazz','Folk','Country','Electronic','Hip-hop','Local'];let genre='All';
+$('chips').innerHTML=G.map(g=>`<button class="chip" type="button" aria-pressed="${g==genre}" data-g="${g}">${g}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;genre=b.dataset.g;$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.g==genre));drawBins()};
+['q','fmt','cond','sort'].forEach(id=>$(id).addEventListener('input',drawBins));
+function drawBins(){const q=$('q').value.trim().toLowerCase(),f=$('fmt').value,c=$('cond').value,s=$('sort').value;
+ let L=RECS.filter(r=>(genre=='All'||(genre=='Local'?r.l:r.g==genre))&&(!f||r.f==f)&&(!c||(c=='used'?r.c!='New':r.c==c))&&(!q||(r.a+' '+r.t).toLowerCase().includes(q)));
+ if(s=='lo')L.sort((a,b)=>a.p-b.p);if(s=='hi')L.sort((a,b)=>b.p-a.p);if(s=='az')L.sort((a,b)=>a.a.localeCompare(b.a));
+ $('count').textContent=L.length==1?'1 record':`${L.length} records`;
+ $('grid').innerHTML=L.length?L.map(r=>`<button class="card" type="button" data-id="${r.id}">${cover(r)}<h3>${esc(r.t)}</h3><div class="meta">${esc(r.a)}${r.l?'<span class="tag">Local</span>':''}</div><div class="meta">${r.f}, ${r.c}${r.c=='New'?'':', '+r.y}</div><div class="price">$${r.p}</div></button>`).join('')
+  :`<p class="none">Nothing in that bin. Try another genre, or <button class="chip" type="button" id="reset">clear the filters</button></p>`;
+ const rs=$('reset');if(rs)rs.onclick=()=>{$('q').value='';$('fmt').value='';$('cond').value='';genre='All';$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.g=='All'));drawBins()}}
+$('grid').onclick=e=>{const c=e.target.closest('.card');if(c)openRec(+c.dataset.id)};
+function openRec(id){const r=RECS[id],d=$('dlg');
+ d.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><div class="dlg">${cover(r)}<div><h3>${esc(r.t)}</h3><div class="by">${esc(r.a)}${r.l?'<span class="tag">Local</span>':''}</div>
+ <dl><dt>Genre</dt><dd>${r.g}</dd><dt>Format</dt><dd>${r.f}</dd><dt>Condition</dt><dd>${r.c}</dd><dt>Year</dt><dd>${r.y}</dd><dt>Price</dt><dd><b>$${r.p}</b></dd></dl>
+ ${r.n?`<p class="note">${esc(r.n)}</p>`:''}<button class="primary" type="button" id="hb">${holds.includes(id)?'On your holds list':'Hold for pickup'}</button></div></div>`;
+ d.querySelector('.x').onclick=()=>d.close();$('hb').onclick=()=>{hold(id);$('hb').textContent='On your holds list'};d.showModal()}
+for(const d of [$('dlg'),$('holds')])d.addEventListener('click',e=>{if(e.target===d)d.close()});
+function drawHolds(){const d=$('holds');
+ d.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><div class="drawer"><h3>Your holds</h3>${holds.length?holds.map(id=>{const r=RECS[id];return `<div class="hl"><div style="width:60px">${cover(r)}</div><div><b>${esc(r.t)}</b><br>${esc(r.a)}, $${r.p}</div><button type="button" data-rm="${id}">Remove</button></div>`}).join('')+`<p>Total $${holds.reduce((a,id)=>a+RECS[id].p,0)}. In a live shop these would be set aside for three days at the counter.</p>`
+ :'<p>Nothing held yet. Tap a record in the bins and choose Hold for pickup.</p>'}</div>`;
+ d.querySelector('.x').onclick=()=>d.close();d.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{holds=holds.filter(x=>x!=+b.dataset.rm);saveHolds();drawHolds()})}
+$('openHolds').onclick=()=>{drawHolds();$('holds').showModal()};
+// events
+const EV=[['2026-12-12','Mosswater, live in the shop','A short acoustic set from the Cedar Smoke record, then signing.','2 pm, free'],
+ ['2026-12-17','Listening night: Slow Ice','The whole Odessa Vane Quartet album, start to finish, lights low.','7 pm, free'],
+ ['2026-12-19','Crate swap','Bring ten records you are done with, leave with ten you are not.','11 am, free'],
+ ['2027-01-09','Half-off winter bin','Two hundred used records, half price, all day.','Open to close']];
+const today=new Date();today.setHours(0,0,0,0);const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+$('evs').innerHTML=EV.map(([d,t,p,w])=>{const dt=new Date(d+'T12:00');const past=dt<today;
+ return `<div class="ev${past?' past':''}"><div class="d">${dt.getDate()}<small>${MO[dt.getMonth()]} ${dt.getFullYear()}</small></div><div><h3>${t}</h3><p>${p}</p></div><div class="free">${past?'Already happened':w}</div></div>`}).join('');
+// sell
+function est(){const n=+$('n').value,c=+document.querySelector('[name=c]:checked').value,g=+document.querySelector('[name=g]:checked').value;
+ $('nv').textContent=n;const lo=Math.round(n*1.5*c*g),hi=Math.round(n*3*c*g);
+ $('cash').textContent=`$${lo} to $${hi}`;$('credit').textContent=`$${Math.round(lo*1.25)} to $${Math.round(hi*1.25)}`}
+$('est').addEventListener('input',est);est();
+// hours
+const H=[['Sunday',12,17],['Monday',0,0],['Tuesday',11,19],['Wednesday',11,19],['Thursday',11,19],['Friday',11,19],['Saturday',10,18]];
+const fmt=h=>h==12?'12 pm':h>12?(h-12)+' pm':h+' am';
+function hours(){const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,[,o,c]=H[d],op=c&&h>=o&&h<c;
+ $('open').className='open '+(op?'yes':'no');$('open').textContent=op?`Open now, until ${fmt(c)}`:'Closed right now';
+ $('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i==d?'today':''}"><td>${H[i][0]}</td><td>${H[i][2]?fmt(H[i][1])+' to '+fmt(H[i][2]):'Closed'}</td></tr>`).join('')}
+hours();setInterval(hours,60000);
+saveHolds();drawCrate();drawBins();
+</script></body></html>
