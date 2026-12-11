@@ -100,7 +100,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 .foot .wrap{max-width:1180px;display:flex;flex-wrap:wrap;align-items:center;gap:22px;min-height:76px}
 .foot .nav{flex:1}
 .foot .nav a{padding:6px 12px}
-.social{display:flex;gap:16px;padding-left:22px;border-left:1px solid #3d4145}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 20px;width:100%;padding-top:14px;border-top:1px solid #222}
 .social a{font:600 12px/1 var(--serif);letter-spacing:.12em;text-decoration:none;color:#ddd}
 .social a:hover{color:var(--crimson-hi)}
 .legal{width:100%;text-align:center;font-size:14px;color:var(--muted);padding:0 0 70px}
@@ -118,7 +118,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
   .now{grid-template-columns:1fr;gap:10px}
   .res{grid-template-columns:1fr;gap:10px}
   .exit{right:10px;bottom:10px}
-  .social{border:0;padding:0}
+  .social{padding:14px 0 4px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -313,6 +313,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 <a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">SPOTIFY</a>
 <a href="https://www.instagram.com/ghostheart131517/">INSTAGRAM</a>
 <a href="https://www.tiktok.com/@ghosthearted1">TIKTOK</a>
+<a href="https://www.facebook.com/profile.php?id=61597532481726">FACEBOOK</a>
+<a href="https://www.linkedin.com/in/ghost-heart-ba809643a">LINKEDIN</a>
+<a href="https://www.pinterest.com/ghostheart131517/">PINTEREST</a>
+<a href="https://bsky.app/profile/myghostheart.com">BLUESKY</a>
+<a href="https://x.com/ghostheartgp">X</a>
+<a href="https://www.reddit.com/user/Ghostheart131517/">REDDIT</a>
 </div>
 <p class="legal">Real stories. Real people. Same heart. © 2026 GhostHeart Studios</p>
 </div>
