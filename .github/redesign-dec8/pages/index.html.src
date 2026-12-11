@@ -111,7 +111,7 @@ a{color:inherit} img{display:block;max-width:100%}
 .foot{background:#070809;border-top:1px solid #222}
 .foot .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:22px;min-height:76px}
 .foot .nav{flex:1}
-.social{display:flex;gap:16px;padding-left:22px;border-left:1px solid #3d4145}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 20px;width:100%;padding-top:14px;border-top:1px solid #222}
 .social a{font:600 12px/1 var(--serif);letter-spacing:.12em;text-decoration:none;color:#ddd}
 .social a:hover{color:var(--crimson-hi)}
 .legal{width:100%;text-align:center;font-size:14px;color:var(--muted);padding:0 0 16px}
@@ -137,7 +137,7 @@ a{color:inherit} img{display:block;max-width:100%}
   .tiles{grid-template-columns:1fr 1fr;gap:10px}
   .tile span{font-size:15px;letter-spacing:.14em;padding:22px 0 10px}
   .tile span i{width:80px;margin-top:6px}
-  .social{border:0;padding:0}
+  .social{padding:14px 0 4px}
 }
 </style>
 <link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script></head>
@@ -220,6 +220,10 @@ a{color:inherit} img{display:block;max-width:100%}
 <a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">SPOTIFY</a>
 <a href="https://www.instagram.com/ghostheart131517/">INSTAGRAM</a>
 <a href="https://www.tiktok.com/@ghosthearted1">TIKTOK</a>
+<a href="https://www.facebook.com/profile.php?id=61597532481726">FACEBOOK</a>
+<a href="https://www.linkedin.com/in/ghost-heart-ba809643a">LINKEDIN</a>
+<a href="https://www.pinterest.com/ghostheart131517/">PINTEREST</a>
+<a href="https://bsky.app/profile/myghostheart.com">BLUESKY</a>
 </div>
 <p class="legal">Real stories. Real people. Same heart. © 2026 GhostHeart Studios</p>
 </div>
