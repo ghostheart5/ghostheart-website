@@ -74,7 +74,7 @@ a{color:inherit} img{display:block;max-width:100%}
 .wave{display:block;width:100%;max-width:440px;height:22px;margin-top:12px}
 
 /* ===== info row: featured week / work with / daily quote ===== */
-.info{display:grid;grid-template-columns:1.2fr 1.55fr 1.05fr;gap:18px;align-items:center;margin:30px 0 26px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin:30px 0 26px}
 .week{display:grid;grid-template-columns:auto 1fr 78px;gap:12px;align-items:center;padding:16px 0 16px 18px;min-height:122px;text-decoration:none}
 .week svg{width:36px;height:36px;stroke:#ddd;fill:none;stroke-width:1.3}
 .week h2,.quote h2{margin:0 0 6px;font:500 16px/1 var(--serif);letter-spacing:.12em;white-space:nowrap;color:#fff}
@@ -119,7 +119,6 @@ a{color:inherit} img{display:block;max-width:100%}
 /* ===== tablet / phone ===== */
 @media (max-width:980px){
   .info{grid-template-columns:1fr 1fr}
-  .work{grid-column:1/-1;order:-1}
   .tiles{grid-template-columns:1fr 1fr}
   .quick a{padding:12px 20px}
 }
@@ -128,6 +127,7 @@ a{color:inherit} img{display:block;max-width:100%}
   .site-head .wrap{flex-wrap:wrap;gap:8px;padding:10px 14px}
   .brand{border-right:0}
   .quick{flex-direction:column;align-items:stretch}.quick::before,.quick::after{display:none}
+  .quick a.not-phone{display:none}
   .quick a{border-left:0;border-top:1px solid #2a2d30;justify-content:center;padding:10px}
   .hero{background-size:auto 45%;background-position:right bottom;align-items:flex-start;min-height:0}
   .hero::before{background:linear-gradient(180deg,#060708 0%,#060708 55%,rgba(6,7,8,.4) 100%)}
@@ -139,6 +139,7 @@ a{color:inherit} img{display:block;max-width:100%}
   .tile span i{width:80px;margin-top:6px}
   .social{border:0;padding:0}
 }
+.work-end{max-width:640px;margin:0 auto 34px}
 </style>
 <link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script></head>
 <body>
@@ -158,8 +159,8 @@ a{color:inherit} img{display:block;max-width:100%}
 <!-- QUICK LINKS (real: the three buttons on the live homepage) -->
 <nav aria-label="Explore GhostHeart Studios" class="quick" id="merch">
 <a href="shop.html"><svg viewbox="0 0 24 24"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"></path></svg>SHOP APPAREL</a>
-<a href="apps.html"><svg viewbox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></svg>EXPLORE APPS</a>
-<a href="work.html"><svg viewbox="0 0 24 24"><path d="m2 11 4-4 4 2 3-2 3 1 6 3-3 4-6 4-3-2-4-2-4-1z"></path><path d="m10 9 4 4M8 13l3 3"></path></svg>HIRE GHOSTHEART</a>
+<a class="not-phone" href="apps.html"><svg viewbox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></svg>EXPLORE APPS</a>
+<a class="not-phone" href="work.html"><svg viewbox="0 0 24 24"><path d="m2 11 4-4 4 2 3-2 3 1 6 3-3 4-6 4-3-2-4-2-4-1z"></path><path d="m10 9 4 4M8 13l3 3"></path></svg>HIRE GHOSTHEART</a>
   <a href="wake.html"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0"/><path d="M12 6V3M5.6 9.6 3.5 7.5M18.4 9.6l2.1-2.1"/></svg>WAKE THE HEART</a>
 </nav>
 <!-- HERO (design: fortress banner) -->
@@ -167,7 +168,7 @@ a{color:inherit} img{display:block;max-width:100%}
 <div class="wrap">
 <div class="hero-copy">
 <h1><b class="metal">GHOSTHEART</b><small>STUDIOS</small></h1>
-<p class="kicker">CREATIVE VISION. TECHNICAL CRAFT.</p>
+<p class="kicker">CREATED WITH HEART.</p>
 <p>Meaningful apparel. Useful apps. Websites built for real people.</p>
 <div class="actions" id="story">
 <a class="btn" href="portfolio.html">EXPLORE OUR WORK</a>
@@ -185,11 +186,6 @@ a{color:inherit} img{display:block;max-width:100%}
 <div><h2>FEATURED WEEK</h2><p id="week-text"></p></div>
 <img alt="" src="img/home-week.jpg"/>
 </a>
-<div class="panel work">
-<h2 class="metal">WORK WITH GHOSTHEART</h2>
-<p>Websites. Apps. Systems. Stories. Bring me the idea you want to put into the world.</p>
-<a class="btn" href="work.html">START A PROJECT</a>
-</div>
 <div class="panel quote" id="vault">
 <h2>DAILY QUOTE</h2>
 <blockquote id="quote"></blockquote>
@@ -203,6 +199,11 @@ a{color:inherit} img{display:block;max-width:100%}
 <a class="tile" href="apps.html"><img alt="" src="img/home-apps.jpg"/><span>APPS <em>›</em><i></i></span></a>
 <a class="tile" href="portfolio.html"><img alt="" src="img/home-portfolio.jpg"/><span>PORTFOLIO <em>›</em><i></i></span></a>
 </nav>
+<div class="panel work work-end">
+<h2 class="metal">WORK WITH GHOSTHEART</h2>
+<p>Websites. Apps. Systems. Stories. Bring me the idea you want to put into the world.</p>
+<a class="btn" href="work.html">START A PROJECT</a>
+</div>
 </main>
 <footer class="foot">
 <div class="wrap">
