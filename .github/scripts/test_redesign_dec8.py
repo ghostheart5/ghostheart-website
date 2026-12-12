@@ -55,7 +55,7 @@ for relative, path in PAGES.items():
     rest = TRIBUTE.sub('', raw).lower()
     assert SONG not in rest and SONG.replace(' ', '-') not in rest, relative
     for form in doc.select('form'):
-        if form.get('id') in ('help-form', 'calc'):  # order form sends by script; Deal Vector calculator stays on the page
+        if form.get('id') == 'help-form':  # order form sends by script
             continue
         assert form['action'] == MAILCHIMP and form['method'] == 'post', relative
         assert form.select_one('input[type=email][name=EMAIL][required]'), relative
@@ -94,6 +94,16 @@ assert not missing, missing
 # App pages keep the store links; Deal Vector's privacy policy keeps its address and effective date.
 assert page('apps/deal-vector/index.html').select_one('a[href*="play.google.com/store/apps/details?id=com.ghostheart.flipmath"]')
 assert page('apps/axiomara/index.html').select_one('a[href*="play.google.com/store/apps/details?id=com.ghostheart5.chronospark"]')
+# The public demo offers a single fixed example. Custom entries belong to the app.
+dv = page('apps/deal-vector/index.html')
+demo = page('apps/deal-vector/demo/index.html')
+assert not dv.select('form#calc, #dv-tool, input[type="number"], script[src*="calculator.js"]')
+assert dv.select_one('.hero a[href="/apps/deal-vector/demo/"]') and dv.select_one('#how #run')
+assert demo.select_one('link[rel="canonical"]')['href'] == 'https://www.myghostheart.com/apps/deal-vector/demo/'
+assert demo.select_one('a[href="/apps/deal-vector/"]') and demo.select_one('a[href="/GhostHeart_Privacy.html"]')
+assert not demo.select('form, input, textarea, select, [contenteditable]')
+for loader in ('ghostheart-ga-loader', 'ghostheart-metricool-loader', 'gh-commercial-analytics'):
+    assert len(demo.select('#' + loader)) == 1, loader
 dv_privacy = page('apps/deal-vector/privacy/index.html').get_text(' ', strip=True)
 assert 'Effective date: November 26, 2026' in dv_privacy and 'ghostheart131517@gmail.com' in dv_privacy
 
