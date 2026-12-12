@@ -62,8 +62,12 @@ for word in ('prototype', 'Prototype'):
 
 wake = page('wake-the-heart/index.html')
 assert not wake.select_one('meta[http-equiv=refresh]') and wake.select_one('h1'), 'wake-the-heart page is live'
-# Dom, Dec 8 2026: "add it to music and home" (quick link on Home, button in the Music banner).
-assert 'href="/wake-the-heart/"' in (ROOT / 'index.html').read_text(encoding='utf-8')
+# Home now uses a single primary menu. Wake the Heart remains available from Music.
+home = page('index.html')
+assert not home.select_one('nav.quick, a[href="/wake-the-heart/"]')
+assert [a['href'] for a in home.select('header nav[aria-label="Main"] a')] == [
+    '/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHeart_Resources.html',
+]
 assert 'href="/wake-the-heart/"' in (ROOT / 'music/index.html').read_text(encoding='utf-8')
 assert '/wake-the-heart/' in (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
 moved = page('journal/wake-the-heart-week.html')  # old post about the retired album
