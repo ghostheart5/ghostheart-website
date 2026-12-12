@@ -57,17 +57,43 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   await page.waitForFunction(() => document.getElementById('answer').textContent.trim().length > 0);
   await page.close();
 
-  // Deal Vector calculator: the same sums as before the redesign.
-  page = await open('/apps/deal-vector/');
-  assert.equal(await page.locator('#o-profit').innerText(), '—');
-  for (const [field, value] of [['sale', '100'], ['buy', '40'], ['ship', '5'], ['pct', '13.25'], ['fixed', '0.30']]) {
-    await page.locator('#' + field).fill(value);
+  // Deal Vector keeps personal estimates in the Android app.
+  for (const width of [320, 390, 1280]) {
+    page = await open('/apps/deal-vector/', width);
+    const play = 'https://play.google.com/store/apps/details?id=com.ghostheart.flipmath';
+    assert.equal(await page.locator('.hero a.btn').first().getAttribute('href'), play);
+    assert.equal(await page.locator('#calc, input[type=number]').count(), 0);
+    await page.getByRole('link', {name: /Try the interactive demo/i}).first().click();
+    await page.waitForURL(base + '/apps/deal-vector/demo/');
+    await page.locator('#pages button[aria-current="step"]').waitFor();
+    assert.equal(new URL(page.url()).pathname, '/apps/deal-vector/demo/');
+    assert.equal(await page.locator('input, textarea, select, [contenteditable]').count(), 0);
+    assert.equal(await page.locator('#pages button').count(), 7);
+    const profit = page.locator('#profit');
+    for (const [step, expected] of ['$14.00', '$10.00', '$10.00', '$10.00', '−$0.80', '$10.00', '$5.50'].entries()) {
+      assert.equal(await profit.innerText(), expected);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'demo overflow at ' + width);
+      if (step === 4) {
+        const prices = page.locator('#prices button');
+        assert.deepEqual(await prices.allTextContents(), ['$28', '$28.89', '$30', '$35', '$40']);
+        for (const [index, value] of ['−$0.80', '$0.00', '$1.00', '$5.50', '$10.00'].entries()) {
+          await prices.nth(index).click();
+          assert.equal(await profit.innerText(), value);
+          assert.equal(await prices.nth(index).getAttribute('aria-pressed'), 'true');
+        }
+      }
+      if (step === 6) {
+        assert.ok(await page.locator('#purchase a').isVisible());
+        assert.equal(await page.locator('#purchase a').getAttribute('href'), play);
+      }
+      await page.click('#next');
+    }
+    assert.equal(await profit.innerText(), '$14.00');
+    await page.click('.return');
+    assert.equal(new URL(page.url()).pathname, '/apps/deal-vector/');
+    await page.close();
   }
-  await page.click('#run');
-  assert.match(await page.locator('#o-profit').innerText(), /41\.45/);
-  assert.match(await page.locator('#o-fees').innerText(), /13\.55/);
-  assert.match(await page.locator('#o-be').innerText(), /52\.22/);
-  await page.close();
+
 
   // Silver Thread signup on Mission: posts the email straight to Mailchimp.
   page = await open('/GhostHeart_Version_Mission.html');
@@ -80,5 +106,5 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
 
   assert.deepEqual(errors, []);
   await browser.close();
-  console.log('PASS redesign browser: 20 pages at phone and laptop width, old addresses forward, Quote Vault links, How\'s Your Heart, Deal Vector sums, Mailchimp signup.');
+  console.log('PASS redesign browser: 20 pages at phone and laptop width, old addresses forward, Quote Vault links, How\'s Your Heart, Deal Vector fixed offers, Mailchimp signup.');
 })().catch(e => { console.error(e); process.exit(1); });

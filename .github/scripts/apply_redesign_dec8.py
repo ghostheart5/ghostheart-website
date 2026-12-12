@@ -120,6 +120,12 @@ def main() -> None:
         new = new.replace('</head>', '\n'.join(tags) + '\n</head>', 1)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(new, encoding='utf-8', newline='\n')
+    # The guided demo has its own design. Rebuild from its source even on a clean checkout.
+    demo = (SRC / 'pages/deal-vector-demo.html.src').read_text(encoding='utf-8')
+    demo = demo.replace('</head>', '\n'.join(index_loaders) + '\n</head>', 1)
+    demo_path = ROOT / 'apps/deal-vector/demo/index.html'
+    demo_path.parent.mkdir(parents=True, exist_ok=True)
+    demo_path.write_text(demo, encoding='utf-8', newline='\n')
     print(f'Redesign Dec 8: {len(PAGES)} approved pages placed at their public addresses.')
 
 

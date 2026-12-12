@@ -124,7 +124,7 @@ APP_PAGES = {
     },
     'deal-vector': {
         'title': 'Deal Vector Profit Calculator | GhostHeart Studios',
-        'description': 'Check your own resale numbers. Calculate selling fees, estimated profit and a break-even sale price, then explore Deal Vector on Android.',
+        'description': 'Try five sample offers on a $20 jacket. See the effect of shipping and fees, then check your own deals with Deal Vector on Android.',
         'icon': '/assets/portfolio/deal-vector-icon.png',
         'share_image': '/apps/deal-vector/assets/deal-vector-feature.png',
     },
@@ -140,8 +140,6 @@ for slug, product in APP_PAGES.items():
     scripts = '\n'.join(str(tag) for tag in previous_head.select('script#ghostheart-ga-loader, script#gh-commercial-analytics'))
     content = read(f'.github/new-home/{slug}.part').strip()
     title, description = product['title'], product['description']
-    calculator_css = ('<link rel="stylesheet" href="/apps/deal-vector/assets/calculator.css"/>'
-                      if slug == 'deal-vector' else '')
     write(page_path, f'''<!doctype html>
 <html lang="en">
 <head>
@@ -163,7 +161,6 @@ for slug, product in APP_PAGES.items():
 <link rel="stylesheet" href="/assets/wake-v3/site.css"/>
 <link rel="stylesheet" href="/assets/new-look/pages.css"/>
 <link rel="stylesheet" href="/assets/new-look/studio-app.css"/>
-{calculator_css}
 {VIEWER}
 <link rel="stylesheet" href="/assets/shared/size-caps.css" id="gh-size-caps"/>
 {scripts}
