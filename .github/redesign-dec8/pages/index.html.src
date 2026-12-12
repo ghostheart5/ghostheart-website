@@ -51,6 +51,14 @@ a{color:inherit} img{display:block;max-width:100%}
 .site-head .wrap{justify-content:center}
 .site-head .brand{padding-right:0;border-right:0}
 .home-menu{display:grid;grid-template-columns:repeat(6,1fr);padding:0 max(12px,calc((100% - 1080px)/2));background:linear-gradient(180deg,#0c0d0f,#060708);border-bottom:1px solid #2a2d30}
+.home-menu{position:relative}
+.home-menu::before{
+  content:"";position:absolute;inset:-4px 0 auto;height:9px;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent, #a71417 20%,var(--crimson-hi) 50%,#a71417 80%,transparent) center/100% 1px no-repeat,
+    radial-gradient(ellipse at center,rgba(211,35,29,.34),transparent 72%),
+    linear-gradient(90deg,transparent,#45474a 50%,transparent) center 5px/100% 1px no-repeat;
+}
 .home-menu a{display:grid;place-items:center;min-height:48px;padding:0 4px;font-size:clamp(12px,1.5vw,15px);letter-spacing:.1em}
 .home-menu a[aria-current]::after,.home-menu a:hover::after{bottom:0}
 @media(max-width:640px){
