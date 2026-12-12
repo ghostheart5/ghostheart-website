@@ -145,7 +145,6 @@ a{color:inherit} img{display:block;max-width:100%}
 <div class="wrap">
 <a class="brand" href="index.html"><img alt="" src="img/logo-heart.jpg"/><span><b class="metal">GHOSTHEART</b><small>STUDIOS</small></span></a>
 </div>
-</header>
 <nav aria-label="Main" class="nav home-menu" id="merch">
 <a aria-current="page" href="index.html">HOME</a>
 <a href="music.html">MUSIC</a>
@@ -154,6 +153,7 @@ a{color:inherit} img{display:block;max-width:100%}
 <a href="shop.html">SHOP</a>
 <a href="support.html">SUPPORT</a>
 </nav>
+</header>
 <!-- HERO (design: fortress banner) -->
 <section class="hero" id="home">
 <div class="wrap">
