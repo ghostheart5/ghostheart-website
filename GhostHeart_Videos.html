@@ -136,6 +136,7 @@ section{margin:0 0 24px}
   .wakes .in{padding:18px 16px}
   .social{padding:14px 0 4px}
 }
+.feat[hidden],.film[hidden]{display:none!important}
 </style>
 <link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script><link rel="canonical" href="https://www.myghostheart.com/GhostHeart_Videos.html">
 <meta content="https://www.myghostheart.com/GhostHeart_Videos.html" property="og:url">
@@ -175,10 +176,10 @@ section{margin:0 0 24px}
 </div>
 <div class="hero-art"><img alt="" src="/assets/redesign-dec8/img/films-hero.jpg"/></div>
 </div>
-<!-- FEATURED FILM: the newest video (the current Featured Week) -->
+<!-- FEATURED FILM: the newest video (the current Featured Week). Heart Before Law shows from Sun Dec 13, 4 PM Central; Freedom until then. -->
 <section aria-labelledby="ff">
 <div class="sec-head"><h2 id="ff">FEATURED FILM</h2></div>
-<div class="panel feat">
+<div class="panel feat" data-from="2026-12-13 16:00" hidden>
 <button aria-label="Play Heart Before Law" class="player" data-yt="LlNwjZnweAA" type="button">
 <img alt="" src="https://i.ytimg.com/vi/LlNwjZnweAA/hqdefault.jpg"/><span class="play"></span>
 </button>
@@ -189,12 +190,23 @@ section{margin:0 0 24px}
 <a class="btn" href="https://www.youtube.com/watch?v=LlNwjZnweAA">WATCH ON YOUTUBE</a>
 </div>
 </div>
+<div class="panel feat" data-until="2026-12-13 16:00">
+<button aria-label="Play Freedom Belongs to Everyone" class="player" data-yt="9OXkrmGihLk" type="button">
+<img alt="" src="https://i.ytimg.com/vi/9OXkrmGihLk/hqdefault.jpg"/><span class="play"></span>
+</button>
+<div class="txt">
+<h3 class="metal">FREEDOM BELONGS TO EVERYONE</h3>
+<span class="chip">MUSIC VIDEO</span>
+<p>For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.</p>
+<a class="btn" href="https://www.youtube.com/watch?v=9OXkrmGihLk">WATCH ON YOUTUBE</a>
+</div>
+</div>
 </section>
 <!-- ALL FILMS: the other six -->
 <section aria-labelledby="af">
 <div class="sec-head"><h2 id="af">ALL FILMS</h2></div>
 <div class="films">
-<div class="film">
+<div class="film" data-from="2026-12-13 16:00" hidden>
 <button aria-label="Play Freedom Belongs to Everyone" class="player" data-yt="9OXkrmGihLk" type="button"><img alt="" src="https://i.ytimg.com/vi/9OXkrmGihLk/hqdefault.jpg"/><span class="play"></span></button>
 <div class="t"><h3>FREEDOM BELONGS TO EVERYONE</h3><p>For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.</p><a href="https://www.youtube.com/watch?v=9OXkrmGihLk">WATCH ON YOUTUBE</a></div>
 </div>
@@ -260,6 +272,9 @@ section{margin:0 0 24px}
 </div>
 </footer>
 <script>
+// Time switch (Central): data-from shows at that time, data-until hides at that time.
+function ctNow(){try{var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return p.year+"-"+p.month+"-"+p.day+" "+p.hour+":"+p.minute}catch(e){return new Date().toISOString().slice(0,16).replace("T"," ")}}
+(function(){var n=ctNow();document.querySelectorAll("[data-from]").forEach(function(e){e.hidden=n<e.dataset.from});document.querySelectorAll("[data-until]").forEach(function(e){e.hidden=n>=e.dataset.until})})();
 // Click a thumbnail to play it here. YouTube only loads after the click.
 document.querySelectorAll('.player[data-yt]').forEach(function(b){
   b.addEventListener('click',function(){

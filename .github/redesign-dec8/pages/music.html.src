@@ -275,7 +275,7 @@ button.cat{cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%}
 <script>
 /* ===== EDIT YOUR SONGS HERE. Add a song = add one line. Both tabs update themselves. ===== */
 const SONGS = [
-  {title:"Heart Before Law", about:"About the right to marry the person you love, and the things a law can’t make a family do.", yt:"LlNwjZnweAA"},
+  {title:"Heart Before Law", about:"About the right to marry the person you love, and the things a law can’t make a family do.", yt:"LlNwjZnweAA", from:"2026-12-13 16:00"},
   {title:"Freedom Belongs to Everyone", about:"For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.", yt:"9OXkrmGihLk"},
   {title:"Why Didn’t You Call",         about:"Released for Grief Awareness Week. For the friend who was hurting, and for everyone still carrying the question.", yt:"drIAlxNMWTo"},
   {title:"Too Small",                   about:"Told through the eyes of a little boy in a house that does not feel safe.", yt:"-ZtyZCxKBM8"},
@@ -283,11 +283,14 @@ const SONGS = [
   {title:"The Man Beneath the Moon",    about:"Back as a new music video.", yt:"l_ftyUginiA"},
   {title:"The Parts You Hide",          about:"A Country and Americana song, released for Trans Awareness Week.", yt:"XfF_B-_ZNxM"},
 ];
+/* A song with from:"YYYY-MM-DD HH:MM" (Central) stays hidden until then. */
+function ctNow(){try{var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return p.year+"-"+p.month+"-"+p.day+" "+p.hour+":"+p.minute}catch(e){return new Date().toISOString().slice(0,16).replace("T"," ")}}
+const SHOWN = SONGS.filter(s => !s.from || ctNow() >= s.from);
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const watch = id => `https://www.youtube.com/watch?v=${id}`;
 
 /* Original Music: the song list (words only) */
-document.getElementById('songlist').innerHTML = SONGS.map((s,i) => `
+document.getElementById('songlist').innerHTML = SHOWN.map((s,i) => `
   <div class="row n">
     <span class="num">${i+1}</span>
     <div><h3>${esc(s.title.toUpperCase())}</h3><p>${esc(s.about)}</p></div>
@@ -295,7 +298,7 @@ document.getElementById('songlist').innerHTML = SONGS.map((s,i) => `
   </div>`).join('');
 
 /* Visual Music: the videos (pictures only) */
-document.getElementById('videos').innerHTML = SONGS.map(s => `
+document.getElementById('videos').innerHTML = SHOWN.map(s => `
   <a class="video" href="${watch(s.yt)}" aria-label="Play ${esc(s.title)} on YouTube">
     <img src="https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg" alt="" loading="lazy"><i class="play"></i><span>${esc(s.title.toUpperCase())}</span>
   </a>`).join('');
