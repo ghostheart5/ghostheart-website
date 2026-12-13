@@ -45,8 +45,9 @@ assert awakening.select_one('meta[http-equiv="refresh"]')["content"] == "0; url=
 assert page("journal/how-we-got-here.html").select_one('meta[http-equiv="refresh"]')["content"].endswith("/GhostHeart_Story.html")
 # Dom, Nov 8 2026: older films are off the site; Films points to The Heart Wakes premiere (apply_week1_songs_only.py).
 # Dom, Dec 8 2026 (steel redesign): Films keeps the same six music videos, each with its own link, and the channel.
+# Dec 13 2026: Heart Before Law (LlNwjZnweAA) becomes the featured film for its week; Freedom moves into All Films.
 videos = sorted({a['href'] for a in films.select('a[href^="https://www.youtube.com/watch?v="]')})
-assert [v.split('=')[1] for v in videos] == sorted(['-ZtyZCxKBM8', '9OXkrmGihLk', 'XfF_B-_ZNxM', 'drIAlxNMWTo', 'l_ftyUginiA', 'z00btt9OHWg']), videos
+assert [v.split('=')[1] for v in videos] == sorted(['-ZtyZCxKBM8', '9OXkrmGihLk', 'LlNwjZnweAA', 'XfF_B-_ZNxM', 'drIAlxNMWTo', 'l_ftyUginiA', 'z00btt9OHWg']), videos
 assert films.select_one('a[href="https://www.youtube.com/@GhostHeart-M95RTK"]')
 recordings = page('GhostHeart_Songs.html')
 assert recordings.select_one('meta[http-equiv="refresh"]')['content'] == '0; url=/music/'
