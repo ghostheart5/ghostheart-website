@@ -123,6 +123,9 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
     await next('Save task');
     assert.equal(await page.locator('#status').innerText(), 'In sample schedule');
     await next('Open schedule');
+    const tip = await page.locator('#tip').innerText();
+    assert.match(tip, /Insights → Future outcomes → Try a custom what-if/);
+    assert.match(tip, /return to Schedule and tap Complete/);
     for (const option of ['Complete', 'Delay', 'Remove']) {
       await page.getByRole('button', {name: option, exact: true}).click();
       assert.ok((await page.locator('#outcome').innerText()).startsWith(option));

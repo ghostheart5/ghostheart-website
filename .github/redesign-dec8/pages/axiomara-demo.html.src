@@ -258,16 +258,16 @@ footer nav { display:flex; flex-wrap:wrap; gap:20px }
     {
       title: 'Task added',
       heading: 'There’s one thing on the schedule.',
-      intro: 'Open the sample schedule to see where your step landed and explore what happens if your evening changes.',
+      intro: 'Your step is set for six. Open the sample schedule, then see how Insights can help if your plans change.',
       tip: 'Open schedule takes you to the timeline where you can find the task you just saved.',
       detail: 'The example task is ready for 6:00 PM.',
       action: 'Open schedule'
     },
     {
-      title: 'Preview your options',
+      title: 'Insights · Future outcomes',
       heading: 'What if your plans change?',
-      intro: 'Compare the three choices. These previews leave the sample schedule alone. When you’re ready, try finishing the original step.',
-      tip: 'Preview Complete, Delay or Remove before you decide. Once you’ve done the work, mark it complete in Schedule.',
+      intro: 'Your 6:00 PM step is on the schedule. Preview each choice in Insights without changing the plan, then try marking the sample step complete.',
+      tip: 'Go to Insights → Future outcomes → Try a custom what-if. After you do the work, return to Schedule and tap Complete.',
       detail: 'Try each option to see its effect.',
       action: 'Mark sample step complete'
     },
