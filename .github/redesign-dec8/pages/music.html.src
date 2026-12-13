@@ -275,6 +275,7 @@ button.cat{cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%}
 <script>
 /* ===== EDIT YOUR SONGS HERE. Add a song = add one line. Both tabs update themselves. ===== */
 const SONGS = [
+  {title:"Heart Before Law", about:"About the right to marry the person you love, and the things a law can’t make a family do.", yt:"LlNwjZnweAA"},
   {title:"Freedom Belongs to Everyone", about:"For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.", yt:"9OXkrmGihLk"},
   {title:"Why Didn’t You Call",         about:"Released for Grief Awareness Week. For the friend who was hurting, and for everyone still carrying the question.", yt:"drIAlxNMWTo"},
   {title:"Too Small",                   about:"Told through the eyes of a little boy in a house that does not feel safe.", yt:"-ZtyZCxKBM8"},
