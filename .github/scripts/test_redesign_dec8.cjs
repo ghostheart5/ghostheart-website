@@ -57,6 +57,29 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   await page.waitForFunction(() => document.getElementById('answer').textContent.trim().length > 0);
   await page.close();
 
+  // Apps directory: store, direct walkthrough and product details stay with the right app.
+  for (const width of [320, 390, 1280]) {
+    page = await open('/apps/', width);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'apps overflow at ' + width);
+    for (const [slug, app, id] of [
+      ['axiomara', 'Axiomara', 'com.ghostheart5.chronospark'],
+      ['deal-vector', 'Deal Vector', 'com.ghostheart.flipmath'],
+    ]) {
+      const links = page.locator('section[aria-labelledby="' + slug.replace('-', '') + '"] .actions');
+      const product = '/apps/' + slug + '/';
+      assert.equal(await links.locator('a').first().getAttribute('href'), 'https://play.google.com/store/apps/details?id=' + id);
+      assert.equal(await links.getByText('LEARN MORE').getAttribute('href'), product);
+      const demo = links.getByRole('link', {name: 'Try demo for ' + app});
+      assert.equal(await demo.getAttribute('href'), product + 'demo/');
+      await demo.click();
+      await page.waitForURL(base + product + 'demo/');
+      await page.locator('#next').waitFor();
+      await page.goBack();
+      await page.waitForURL(base + '/apps/');
+    }
+    await page.close();
+  }
+
   // Deal Vector keeps personal estimates in the Android app.
   for (const width of [320, 390, 1280]) {
     page = await open('/apps/deal-vector/', width);
