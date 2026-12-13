@@ -136,6 +136,7 @@ section{margin:0 0 24px}
   .wakes .in{padding:18px 16px}
   .social{padding:14px 0 4px}
 }
+.feat[hidden],.film[hidden]{display:none!important}
 </style>
 <link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script></head>
 <body>
