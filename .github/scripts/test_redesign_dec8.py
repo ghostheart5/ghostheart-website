@@ -94,6 +94,19 @@ assert not missing, missing
 # App pages keep the store links; Deal Vector's privacy policy keeps its address and effective date.
 assert page('apps/deal-vector/index.html').select_one('a[href*="play.google.com/store/apps/details?id=com.ghostheart.flipmath"]')
 assert page('apps/axiomara/index.html').select_one('a[href*="play.google.com/store/apps/details?id=com.ghostheart5.chronospark"]')
+# Axiomara demonstrates authored examples only, with no input or account connection.
+ax = page('apps/axiomara/index.html')
+ax_demo = page('apps/axiomara/demo/index.html')
+assert ax.select_one('.hero a[href="/apps/axiomara/demo/"]')
+assert ax_demo.select_one('link[rel="canonical"]')['href'] == 'https://www.myghostheart.com/apps/axiomara/demo/'
+assert ax_demo.select_one('a[href="/apps/axiomara/"]')
+assert ax_demo.select_one('a[href="/GhostHeart_Privacy.html"]')
+assert ax_demo.select_one('a[href="https://ghostheart5.github.io/fantastic-guacamole/"]')
+assert ax_demo.select_one('a[href="https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark"]')
+assert not ax_demo.select('form, input, textarea, select, [contenteditable]')
+for loader in ('ghostheart-ga-loader', 'ghostheart-metricool-loader', 'gh-commercial-analytics'):
+    assert len(ax_demo.select('#' + loader)) == 1, loader
+
 # The public demo offers a single fixed example. Custom entries belong to the app.
 dv = page('apps/deal-vector/index.html')
 demo = page('apps/deal-vector/demo/index.html')

@@ -13,7 +13,7 @@ const PAGES = ['/', '/#story', '/#vault', '/#live', '/#merch', '/wake-the-heart/
   '/GhostHeart_Story.html', '/story/', '/journal/', '/vault/', '/here-to-help/', '/GhostHeart_Projects.html', '/follow/',
   '/GhostHeart_Resources.html', '/GhostHeart_Privacy.html', '/GhostHeart_Quotes.html',
   // Dom, Dec 8 2026 (steel redesign): the rest of the 20 approved pages.
-  '/shop/', '/start-a-project/', '/apps/', '/apps/axiomara/', '/apps/deal-vector/', '/apps/deal-vector/privacy/', '/GhostHeart_Version_Mission.html',
+  '/shop/', '/start-a-project/', '/apps/', '/apps/axiomara/', '/apps/axiomara/demo/', '/apps/deal-vector/', '/apps/deal-vector/privacy/', '/GhostHeart_Version_Mission.html',
   // Dom, Dec 9 2026: the Showcase page (steel design).
   '/showcase/'];
 // screen size, biggest text (px), tallest picture (px), longest page in screens for Home and About
