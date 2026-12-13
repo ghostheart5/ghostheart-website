@@ -127,7 +127,8 @@ section{margin:0 0 20px}
   .brand{border-right:0}
   .hero{grid-template-columns:1fr}
   .hero-art img{height:100px}
-  .app{grid-template-columns:1fr;padding:20px;gap:20px}
+  .app{grid-template-columns:minmax(0,1fr);padding:20px;gap:20px}
+  .shots img{min-width:0;overflow-wrap:anywhere}
   .app.flip .shots{order:0}
   .social{padding:14px 0 4px}
 }
