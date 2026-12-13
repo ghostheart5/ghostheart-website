@@ -95,6 +95,50 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   }
 
 
+  // Axiomara walks through fixed examples. Previewing a choice never completes a step.
+  for (const [width, sample] of [[320, 0], [390, 1], [1280, 2]]) {
+    page = await open('/apps/axiomara/', width);
+    const store = 'https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark';
+    assert.equal(await page.locator('.hero a.btn').first().getAttribute('href'), store);
+    await page.locator('.hero a[href="/apps/axiomara/demo/"]').click();
+    await page.waitForURL(base + '/apps/axiomara/demo/');
+    await page.locator('#tasks button').first().waitFor();
+    assert.equal(await page.locator('input, textarea, select, [contenteditable]').count(), 0);
+    assert.equal(await page.locator('#tasks button').count(), 3);
+    await page.locator('#tasks button').nth(sample).click();
+    const next = async label => {
+      assert.equal(await page.locator('#next').innerText(), label);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await page.click('#next');
+    };
+    await next('Get a suggestion');
+    const original = await page.locator('#choice').innerText();
+    await page.click('#shrink');
+    assert.notEqual(await page.locator('#choice').innerText(), original);
+    assert.match(await page.locator('#duration').innerText(), /^1 minute/);
+    await next('Use this plan');
+    assert.equal(await page.locator('#status').innerText(), 'Draft');
+    await next('Review before saving');
+    assert.equal(await page.locator('#status').innerText(), 'Draft');
+    await next('Save task');
+    assert.equal(await page.locator('#status').innerText(), 'In sample schedule');
+    await next('Open schedule');
+    for (const option of ['Complete', 'Delay', 'Remove']) {
+      await page.getByRole('button', {name: option, exact: true}).click();
+      assert.ok((await page.locator('#outcome').innerText()).startsWith(option));
+      assert.equal(await page.locator('#finish').isVisible(), false);
+    }
+    await next('Mark sample step complete');
+    assert.equal(await page.locator('#title').innerText(), 'Task completed');
+    assert.ok(await page.locator('#finish a').isVisible());
+    assert.equal(await page.locator('#finish a').getAttribute('href'), store);
+    await page.click('#restart');
+    assert.equal(await page.locator('#next').innerText(), 'Get a suggestion');
+    await page.click('.return');
+    await page.waitForURL(base + '/apps/axiomara/');
+    await page.close();
+  }
+
   // Silver Thread signup on Mission: posts the email straight to Mailchimp.
   page = await open('/GhostHeart_Version_Mission.html');
   await page.locator('form[action*="list-manage.com"] input[name=EMAIL]').fill('reader@example.com');
@@ -106,5 +150,5 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
 
   assert.deepEqual(errors, []);
   await browser.close();
-  console.log('PASS redesign browser: 20 pages at phone and laptop width, old addresses forward, Quote Vault links, How\'s Your Heart, Deal Vector fixed offers, Mailchimp signup.');
+  console.log('PASS redesign browser: 20 pages at phone and laptop width, old addresses forward, Quote Vault links, How\'s Your Heart, Deal Vector fixed offers, Axiomara guided steps, Mailchimp signup.');
 })().catch(e => { console.error(e); process.exit(1); });
