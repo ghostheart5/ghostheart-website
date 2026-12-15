@@ -353,6 +353,8 @@ function d(s){var p=s.split("-");return {m:+p[1]-1,d:+p[2]}}
 function short(s){var x=d(s);return MON[x.m]+" "+x.d}
 function rng(a,b){return short(a)+" to "+(d(a).m===d(b).m?d(b).d:short(b))}
 function nowCT(){try{var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return p.year+"-"+p.month+"-"+p.day+" "+p.hour+":"+p.minute}catch(e){return new Date().toISOString().slice(0,16).replace("T"," ")}}
+// Dom, Dec 14, 2026: every week after Still Me shows "Coming soon" instead of a date.
+var SOON=WEEKS.map(function(w){return w.nm}).indexOf("Still Me")+1;
 var NOW=nowCT(),live=-1;WEEKS.forEach(function(w,i){if(NOW>=(w.at||w.up+(w.up>"2026-12-06"?" 10:00":" 19:00")))live=i});
 var feat=live>=0?live:0,isUp=live>=0,left=WEEKS.length-1-feat;
 function songLi(x,up){var a=up&&AUDIO[x];if(!a)return '<li><b>'+x+'</b></li>';
@@ -370,11 +372,11 @@ function showWeek(i){var box=document.getElementById('featured-wake');box.innerH
 var tr=document.getElementById('track');
 WEEKS.forEach(function(w,i){var li=document.createElement('li'),open=i<=feat,cur=i===feat,b=document.createElement('button');b.type='button';b.dataset.i=i;
  b.className='tk'+(cur?' cur':'')+(open?' open':'');if(!open)b.disabled=true;
- var st=cur?(isUp?"This week":"Opens Sun night"):open?"Revisit":"Opens "+short(w.up);
+ var st=cur?(isUp?"This week":"Opens Sun night"):open?"Revisit":(i>=SOON?"Coming soon":"Opens "+short(w.up));
  b.innerHTML='<span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(open?'<span class="t">'+w.nm+'</span>':'<span class="sr">Week '+(i+1)+'</span>')+'<span class="s">'+st+'</span>';
  if(open)b.addEventListener('click',function(){showWeek(i);document.getElementById('featured-wake').scrollIntoView({behavior:'smooth',block:'center'})});li.appendChild(b);tr.appendChild(li)});
-var nx=WEEKS[feat+1];document.getElementById('j-next').innerHTML=nx?'Next week opens <b>Sunday, '+short(nx.up)+'</b>, at '+(function(h){h=+h;return (h%12||12)+(h<12?" AM":" PM")})((nx.at||(nx.up>"2026-12-06"?"x 10:00":"x 19:00")).split(" ")[1].split(":")[0])+' Central':"All "+WEEKS.length+" weeks are open";
-document.getElementById('ahead').innerHTML=left>0?'<b class="metal big">+'+left+'</b><p><strong>'+left+' more weeks.</strong> They open one Sunday morning at a time.</p>':'<p><strong>All '+WEEKS.length+' weeks are open.</strong></p>';
+var nx=WEEKS[feat+1];document.getElementById('j-next').innerHTML=(nx&&feat+1>=SOON)?'Next week: <b>coming soon</b>':nx?'Next week opens <b>Sunday, '+short(nx.up)+'</b>, at '+(function(h){h=+h;return (h%12||12)+(h<12?" AM":" PM")})((nx.at||(nx.up>"2026-12-06"?"x 10:00":"x 19:00")).split(" ")[1].split(":")[0])+' Central':"All "+WEEKS.length+" weeks are open";
+document.getElementById('ahead').innerHTML=left>0?'<b class="metal big">+'+left+'</b><p><strong>'+left+' more weeks.</strong> '+(feat+1<SOON?'They open one Sunday morning at a time. The rest are coming soon.':'Coming soon.')+'</p>':'<p><strong>All '+WEEKS.length+' weeks are open.</strong></p>';
 showWeek(feat);
 })();
 </script>
