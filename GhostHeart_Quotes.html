@@ -297,7 +297,10 @@ document.getElementById('copy').onclick=function(){var t='“'+Q[i]+'” — Gho
  navigator.clipboard.writeText(t).then(function(){note.textContent='Copied. Paste it anywhere.'}).catch(function(){var r=document.createRange();r.selectNodeContents(qt);var s=getSelection();s.removeAllRanges();s.addRange(r);note.textContent='Selected. Press Ctrl+C to copy.'})};
 grid.addEventListener('click',function(e){var b=e.target.closest('.qc');if(b)show(+b.dataset.i,true)});
 addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
-var m=location.hash.match(/^#(?:q|quote-)(\d\d)$/);show(m?Math.min(Q.length,Math.max(1,+m[1]))-1:0);
+var m=location.hash.match(/^#(?:q|quote-)(\d\d)$/);
+// Dom, Dec 14, 2026: the quote changes daily. Without a #quote-NN link it opens on today's quote, the same one Home shows (Central time, counted from Dec 4, 2026).
+function today(){var day=0;try{var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});day=Math.floor((Date.parse(p.year+'-'+p.month+'-'+p.day)-Date.parse('2026-12-04'))/864e5)}catch(e){day=Math.floor((Date.now()-6*36e5-Date.parse('2026-12-04'))/864e5)}return ((day%Q.length)+Q.length)%Q.length}
+show(m?Math.min(Q.length,Math.max(1,+m[1]))-1:today());
 if(m){if('scrollRestoration' in history)history.scrollRestoration='manual';addEventListener('load',function(){scrollTo(0,0)});scrollTo(0,0);}
 })();
 </script>
