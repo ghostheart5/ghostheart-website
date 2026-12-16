@@ -1,0 +1,59 @@
+name: Fourthwall catalog
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/scripts/shop_catalog.py'
+      - '.github/workflows/shop-catalog.yml'
+      - '.github/redesign-dec8/pages/shop.html.src'
+permissions:
+  contents: read
+concurrency:
+  group: catalog-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install beautifulsoup4==4.13.5
+      - run: python3 .github/scripts/shop_catalog.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-catalog
+          path: catalog.json
+          retention-days: 2
+  publish:
+    needs: read
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-catalog
+          path: /tmp/catalog
+      - name: Update only the public catalog data branch
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin shop-data; then
+            git fetch --depth=1 origin refs/heads/shop-data
+            git checkout -B shop-data FETCH_HEAD
+          else
+            git switch --orphan shop-data
+          fi
+          cp /tmp/catalog/catalog.json catalog.json
+          git add -f catalog.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh public Fourthwall product list'
+            git push origin HEAD:refs/heads/shop-data
+          fi
