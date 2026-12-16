@@ -32,12 +32,14 @@ while url:
         label = a.get_text(' ', strip=True).split('$')[0].strip()
         if img:
             label = img.get('alt','').strip() or label
-            for attr in ('data-src','src','data-srcset','srcset'):
+            for attr in ('src','srcset','data-src','data-srcset'):
                 src = (img.get(attr) or '').strip()
                 if not src:
                     continue
                 src = urljoin(SHOP,src.split()[0].rstrip(','))
                 host = urlsplit(src).hostname or ''
+                if '{' in src or '%7B' in src.upper():
+                    continue
                 if src.startswith('https://') and host == 'imgproxy.fourthwall.dev':
                     item['image'] = src
                     break
@@ -72,6 +74,10 @@ if os.environ.get('GITHUB_EVENT_NAME') == 'pull_request':
                 if not doc.title or urlsplit(response.url).path.rstrip('/') != urlsplit(url).path:
                     raise ValueError('wrong page')
                 print('Product:',item['slug'],doc.title.get_text(strip=True)[:90])
+            if item['slug']==next(iter(products)):
+                print('Image sample:',item.get('image','')[:150], 'name:',item['name'])
+                meta = doc.select_one('meta[property="og:image"]')
+                print('Social image:',meta.get('content','')[:150] if meta else 'none')
             if 'image' in item:
                 with urlopen(item['image'],timeout=20) as image:
                     if not image.headers.get_content_type().startswith('image/') or not image.read(16):
