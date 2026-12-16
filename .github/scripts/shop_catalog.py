@@ -60,34 +60,26 @@ if not any('image' in p for p in products.values()):
     raise ValueError('No product images, retaining previous data')
 if len(products) < max(1, len(expected)*0.8):
     raise ValueError('Unexpectedly short collection, retaining last published data')
-Path('catalog.json').write_text(json.dumps(list(products.values()),ensure_ascii=False,indent=2)+'\n')
-
-# Check public product destinations only in review, never call checkout or mutate a cart.
+# Fourthwall exposes a separate share photo for embedding on other websites.
+from concurrent.futures import ThreadPoolExecutor
 import os
-if os.environ.get('GITHUB_EVENT_NAME') == 'pull_request':
-    from concurrent.futures import ThreadPoolExecutor
-    def verify(item):
-        url = SHOP + '/products/' + item['slug']
-        try:
-            with urlopen(url, timeout=20) as response:
-                doc = BeautifulSoup(response.read(), 'html.parser')
-                if not doc.title or urlsplit(response.url).path.rstrip('/') != urlsplit(url).path:
-                    raise ValueError('wrong page')
-                print('Product:',item['slug'],doc.title.get_text(strip=True)[:90])
-            if item['slug']==next(iter(products)):
-                print('Image sample:',item.get('image','')[:150], 'name:',item['name'])
-                meta = doc.select_one('meta[property="og:image"]')
-                print('Social image:',meta.get('content','')[:150] if meta else 'none')
-            if 'image' in item:
-                with urlopen(item['image'],timeout=20) as image:
-                    if not image.headers.get_content_type().startswith('image/') or not image.read(16):
-                        raise ValueError('invalid image')
-            return True
-        except Exception as e:
-            print('Check failed:',item['slug'],type(e).__name__,str(e)[:80])
-            return False
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        results = list(pool.map(verify, products.values()))
-    print('Verified listings:',sum(results),'of',len(results))
-    if not all(results):
-        raise RuntimeError('Check product and image failures')
+def verify(item):
+    url = SHOP + '/products/' + item['slug']
+    with urlopen(url, timeout=20) as response:
+        doc = BeautifulSoup(response.read(), 'html.parser')
+        if not doc.title or urlsplit(response.url).path.rstrip('/') != urlsplit(url).path:
+            raise ValueError('wrong product page: ' + item['slug'])
+        item['name'] = doc.title.get_text(strip=True).split(' | ')[0][:140]
+        meta = doc.select_one('meta[property="og:image"]')
+        if meta and meta.get('content','').startswith('https://imgproxy.fourthwall.dev/'):
+            item['image'] = meta['content']
+    if os.environ.get('GITHUB_EVENT_NAME') == 'pull_request':
+        with urlopen(Request(item['image'],headers={'Accept':'image/webp,image/png,image/jpeg,image/*'}),timeout=20) as image:
+            if not image.headers.get_content_type().startswith('image/') or not image.read(16):
+                raise ValueError('invalid image: ' + item['slug'])
+    return item
+
+with ThreadPoolExecutor(max_workers=3) as pool:
+    verified = list(pool.map(verify,products.values()))
+print('Verified listings:',len(verified))
+Path('catalog.json').write_text(json.dumps(verified,ensure_ascii=False,indent=2)+'\n')
