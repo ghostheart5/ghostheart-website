@@ -344,7 +344,7 @@ section{margin:0 0 24px}
         link.setAttribute('aria-label','View '+item.name);
         box.append(title,link);card.append(box);extra.append(card);
       }
-      if(card && !card.querySelector('img') && /^https:\/\/[a-z0-9.-]+\.(fourthwall|fourthwallcdn)\.(com|net)\//i.test(item.image||'')){
+      if(card && !card.querySelector('img') && /^https:\/\/imgproxy\.fourthwall\.dev\//i.test(item.image||'')){
         var img=document.createElement('img');img.className='product';img.alt=item.name;
         img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=function(){img.remove()};
         img.src=item.image;card.prepend(img);
