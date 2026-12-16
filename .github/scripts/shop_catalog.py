@@ -19,6 +19,7 @@ while url:
         if urlsplit(res.url).netloc != urlsplit(SHOP).netloc:
             raise ValueError('Unexpected redirect')
         page = BeautifulSoup(res.read(), 'html.parser')
+    print('Public image hosts:',sorted({urlsplit(urljoin(SHOP,str(img.get(attr)).split()[0])).hostname or '' for img in page.select('img,source') for attr in ('data-src','src','srcset','data-srcset') if str(img.get(attr,'')).strip()}))
     before = len(products)
     for a in page.select('a[href*="/products/"]'):
         href = urlsplit(urljoin(SHOP, a['href']))
@@ -27,6 +28,8 @@ while url:
         slug = href.path.rstrip('/').split('/')[-1]
         item = products.setdefault(slug, {'slug':slug, 'name':slug.replace('-', ' ').title()})
         img = a.find('img')
+        if not img and a.parent and len({l['href'] for l in a.parent.select('a[href*="/products/"]')}) == 1:
+            img = a.parent.find('img')
         label = a.get_text(' ', strip=True).split('$')[0].strip()
         if img:
             label = img.get('alt','').strip() or label
