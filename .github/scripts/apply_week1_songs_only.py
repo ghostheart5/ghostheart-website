@@ -227,7 +227,11 @@ def main() -> None:
         rel = f.relative_to(ROOT).as_posix()
         if rel.startswith(('.github/', 'node_modules/')) or '/node_modules/' in rel:
             continue
-        v = shown(f.read_text(encoding='utf-8'))
+        html = f.read_text(encoding='utf-8')
+        if rel == 'shop/index.html':
+            # The Human Too mug collection is merchandise, not a song listing.
+            html = html.replace('<h3>HUMAN TOO</h3>', '')
+        v = shown(html)
         if 'http-equiv="refresh"' in f.read_text(encoding='utf-8')[:2000]:
             continue
         if rel.startswith('apps/'):  # app pages (e.g. the Love Is Not Rebellion app) are not song listings

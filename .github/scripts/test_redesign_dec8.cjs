@@ -165,6 +165,35 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
     await page.close();
   }
 
+  // Offline fallback, then a delayed refresh while filtering on a phone.
+  page = await open('/shop/');
+  const expected = {all:27,tee:6,sweat:5,mug:7,beanie:3,sticker:4,poster:2};
+  for (const [type,count] of Object.entries(expected)) {
+    await page.click('[data-f="'+type+'"]');
+    assert.equal(await page.locator('.pill[data-type]:visible').count(),count);
+    assert.equal(await page.innerText('#n'),String(count));
+  }
+  const items = await page.locator('.pill[data-type]').evaluateAll(links =>
+    links.map(a => ({slug:a.href.split('/').pop(),name:a.textContent})));
+  assert.equal(new Set(items.map(p=>p.slug)).size,27);
+  let release;
+  const delayed = new Promise(resolve => {release=resolve});
+  await page.route('https://raw.githubusercontent.com/**', async route => {
+    await delayed;
+    await route.fulfill({json:[{slug:'new-design-mug',name:'A new design'},...items,items[0]],
+      headers:{'access-control-allow-origin':'*'}});
+  });
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.click('[data-f="mug"]');
+  release();
+  await page.waitForSelector('a[href$="/new-design-mug"]:visible',{timeout:5000});
+  assert.equal(await page.innerText('#n'),'8');
+  await page.click('[data-f="all"]');
+  assert.equal(await page.innerText('#n'),'28');
+  assert.equal(await page.locator('a[href="https://ghostheart-studios-shop.fourthwall.com/collections/all"]').count(),2);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.close();
+
   // Silver Thread signup on Mission: posts the email straight to Mailchimp.
   page = await open('/GhostHeart_Version_Mission.html');
   await page.locator('form[action*="list-manage.com"] input[name=EMAIL]').fill('reader@example.com');
