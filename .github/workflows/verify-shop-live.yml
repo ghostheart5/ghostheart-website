@@ -1,0 +1,21 @@
+name: Verify live Shop (read-only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install existing verification dependencies
+        run: python3 -m pip install beautifulsoup4==4.13.5 playwright==1.55.0
+      - name: Run offline regression tests
+        env:
+          SHOP_BROWSER_FIXTURE: "1"
+        run: python3 .github/scripts/test_shop_verification.py
+      - name: Compare live public catalog, feed and mobile/desktop pages
+        run: python3 .github/scripts/verify_shop_live.py
