@@ -73,13 +73,32 @@ def verify(item):
         meta = doc.select_one('meta[property="og:image"]')
         if meta and meta.get('content','').startswith('https://imgproxy.fourthwall.dev/'):
             item['image'] = meta['content']
-    if os.environ.get('GITHUB_EVENT_NAME') == 'pull_request':
-        with urlopen(Request(item['image'],headers={'Accept':'image/webp,image/png,image/jpeg,image/*'}),timeout=20) as image:
-            if not image.headers.get_content_type().startswith('image/') or not image.read(16):
-                raise ValueError('invalid image: ' + item['slug'])
     return item
 
 with ThreadPoolExecutor(max_workers=3) as pool:
     verified = list(pool.map(verify,products.values()))
 print('Verified listings:',len(verified))
 Path('catalog.json').write_text(json.dumps(verified,ensure_ascii=False,indent=2)+'\n')
+
+# Verify using the same browser image element as the customer-facing page.
+if os.environ.get('GITHUB_EVENT_NAME') == 'pull_request':
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(channel='chrome')
+        page = browser.new_page()
+        page.goto('https://www.myghostheart.com/shop/',wait_until='domcontentloaded')
+        failed = page.evaluate("""async items => {
+          const bad = [];
+          for (const item of items) {
+            const img = new Image();
+            img.referrerPolicy = 'no-referrer';
+            img.src = item.image;
+            try { await img.decode(); if (!img.naturalWidth) bad.push(item.slug); }
+            catch { bad.push(item.slug); }
+          }
+          return bad;
+        }""",verified)
+        browser.close()
+        print('Browser image failures:',failed)
+        if failed:
+            raise RuntimeError('Photo verification failed')
