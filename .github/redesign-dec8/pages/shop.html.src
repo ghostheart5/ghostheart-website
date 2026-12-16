@@ -130,6 +130,7 @@ section{margin:0 0 24px}
   .filters .count{width:100%;margin:2px 0 0}
   .social{padding:14px 0 4px}
 }
+.col{min-width:0;overflow-wrap:anywhere}.col img.product{object-fit:contain;height:210px}.pill{max-width:100%;white-space:normal}section[hidden]{display:none}
 </style>
 <link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script></head>
 <body>
@@ -152,17 +153,18 @@ section{margin:0 0 24px}
 <h1 class="metal">SHOP</h1>
 <div class="rule"></div>
 <p>Original GhostHeart designs, grouped by collection.</p>
+<a class="btn" href="https://ghostheart-studios-shop.fourthwall.com/collections/all">SHOP ALL ON FOURTHWALL</a>
 </div>
 <div class="hero-art"><img alt="" src="img/shop-hero.jpg"/></div>
 </div>
-<!-- FEATURED DROP: newest collection -->
+<!-- Curated feature -->
 <section aria-labelledby="fd">
 <div class="sec-head"><h2 id="fd">FEATURED DROP</h2></div>
 <div class="panel drop">
 <img alt="Call Me, I Will Answer: the Neon and Street lettering in purple on black" src="https://www.myghostheart.com/assets/protector/merch-call-me.jpg"/>
 <div class="txt">
 <h3 class="metal">CALL ME, I WILL ANSWER</h3>
-<span class="chip">NEW DROP</span>
+<span class="chip">FEATURED</span>
 <p>Purple on black. CALL ME, I WILL ANSWER on the front and #988 on the back, in two looks: Neon and Street.</p>
 <div class="pills">
 <a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-neon-tee">NEON TEE</a>
@@ -184,9 +186,16 @@ section{margin:0 0 24px}
 <button aria-pressed="false" data-f="mug" type="button">MUGS</button>
 <button aria-pressed="false" data-f="sticker" type="button">STICKERS</button>
 <button aria-pressed="false" data-f="poster" type="button">POSTERS</button>
-<span aria-live="polite" class="count"><span id="n">22</span> products</span>
+<span aria-live="polite" class="count"><span id="n">27</span> products</span>
 </div>
 <div class="cols">
+<!-- Public catalog fallback -->
+<article class="col"><div class="t"><h3>YOU CAN’T CHANGE US</h3><div class="pills"><a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/you-cant-change-us-heavyweight-tee">HEAVYWEIGHT TEE</a>
+<a class="pill" data-type="sweat" href="https://ghostheart-studios-shop.fourthwall.com/products/you-cant-change-us-hoodie">HOODIE</a>
+<a class="pill" data-type="sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/you-cant-change-us-sticker">STICKER</a></div></div></article>
+<article class="col"><div class="t"><h3>HUMAN TOO</h3><div class="pills"><a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/human-too-black-mug-11-oz">BLACK MUG</a>
+<a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/human-too-gothic-pride-mug-11-oz">GOTHIC PRIDE MUG</a></div></div></article>
+
 <article class="col">
 <img alt="Freedom Belongs to Everyone in red, white and blue: the Neon, Street and Heart designs" src="https://www.myghostheart.com/assets/protector/merch-freedom.jpg"/>
 <div class="t">
@@ -245,7 +254,7 @@ section{margin:0 0 24px}
 </div>
 <div class="shopnote">
 <span>Fourthwall lists current prices, sizes and shipping.</span>
-<a class="btn" href="https://ghostheart-studios-shop.fourthwall.com/">OPEN FOURTHWALL SHOP</a>
+<a class="btn" href="https://ghostheart-studios-shop.fourthwall.com/collections/all">ALL PRODUCTS ON FOURTHWALL</a>
 </div>
 </section>
 </main>
@@ -282,15 +291,58 @@ section{margin:0 0 24px}
   function apply(f){
     var shown=0;
     document.querySelectorAll('.pill[data-type]').forEach(function(p){
-      var on=(f==='all'||p.dataset.type===f); p.hidden=!on; if(on) shown++;
+      var on=!p.hasAttribute('data-retired') && (f==='all'||p.dataset.type===f); p.hidden=!on; if(on) shown++;
     });
     document.querySelectorAll('.col').forEach(function(c){
       c.hidden=!c.querySelector('.pill[data-type]:not([hidden])');
     });
+    var feature=document.querySelector('section[aria-labelledby="fd"]');
+    feature.hidden=!feature.querySelector('.pill:not([hidden])');
     n.textContent=shown;
     btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f?'true':'false')});
   }
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.f)})});
+  apply("all");
+  // Keep the curated collections usable even if the public data branch is offline.
+  var shop='https://ghostheart-studios-shop.fourthwall.com/products/';
+  function productType(slug){
+    var types={tee:/\b(tee|t-shirt|shirt)\b/,sweat:/hoodie|sweatshirt|crewneck/,beanie:/beanie/,mug:/mug/,sticker:/sticker/,poster:/poster/};
+    return Object.keys(types).find(function(k){return types[k].test(slug)}) || 'other';
+  }
+  function render(items){
+    if(!Array.isArray(items)||!items.length||!items.every(function(i){
+      return i && /^[a-zA-Z0-9_-]+$/.test(i.slug) && typeof i.name==='string';
+    })) return;
+    var links=new Map(Array.from(document.querySelectorAll('.pill[data-type]'),function(p){return [p.href,p]}));
+    var live=new Set(), extra=document.createDocumentFragment();
+    items.forEach(function(item){
+      var href=shop+item.slug;
+      if(live.has(href)) return;
+      live.add(href);
+      var link=links.get(href), card;
+      if(link){
+        card=link.closest('.col');
+      }else{
+        card=document.createElement('article');card.className='col';
+        var box=document.createElement('div');box.className='t';
+        var title=document.createElement('h3');title.textContent=item.name;
+        link=document.createElement('a');link.href=href;link.className='pill';
+        link.dataset.type=productType(item.slug);link.textContent='VIEW PRODUCT';
+        link.setAttribute('aria-label','View '+item.name);
+        box.append(title,link);card.append(box);extra.append(card);
+      }
+      if(card && !card.querySelector('img') && /^https:\/\/[a-z0-9.-]+\.(fourthwall|fourthwallcdn)\.(com|net)\//i.test(item.image||'')){
+        var img=document.createElement('img');img.className='product';img.alt=item.name;
+        img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=function(){img.remove()};
+        img.src=item.image;card.prepend(img);
+      }
+    });
+    links.forEach(function(link,href){if(!live.has(href)) link.setAttribute('data-retired','')});
+    document.querySelector('.cols').prepend(extra);
+    apply(document.querySelector('.filters [aria-pressed="true"]').dataset.f);
+  }
+  fetch('https://raw.githubusercontent.com/ghostheart5/ghostheart-website/shop-data/catalog.json',{credentials:'omit',referrerPolicy:'no-referrer'})
+    .then(function(r){if(r.ok)return r.json()}).then(render).catch(function(){/* Static catalog remains available. */});
 })();
 </script>
 </body>
