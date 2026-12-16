@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - run: python3 -m pip install playwright==1.55.0
+      - run: python3 -m pip install playwright==1.55.0 beautifulsoup4==4.13.5
       - name: Read public storefronts as a shopper
         run: |
           python3 - <<'PY'
@@ -17,11 +17,16 @@ jobs:
               browser = pw.chromium.launch(channel='chrome')
               page = browser.new_page()
               root = 'https://ghostheart-studios-shop.fourthwall.com'
-              page.goto(root+'/collections/all',wait_until='domcontentloaded')
-              catalog = set(page.locator('a[href*="/products/"]').evaluate_all('els=>els.map(a=>a.href.split("?")[0])'))
+              from bs4 import BeautifulSoup
+              from urllib.request import Request,urlopen
+              from urllib.parse import urljoin
+              def links_at(url):
+                  with urlopen(Request(url,headers={'User-Agent':'GhostHeartStudios-Catalog/1.0'}),timeout=25) as r:
+                      doc=BeautifulSoup(r.read(),'html.parser')
+                      return {urljoin(root,a['href']).split('?')[0] for a in doc.select('a[href*="/products/"]')}
+              catalog=links_at(root+'/collections/all')
               print('Fourthwall listings',len(catalog))
-              page.goto(root,wait_until='domcontentloaded')
-              print('Fourthwall landing page products',len(set(page.locator('a[href*="/products/"]').evaluate_all('els=>els.map(a=>a.href)'))))
+              print('Fourthwall landing page products',len(links_at(root)))
               for width in [390,1280]:
                   page.set_viewport_size({'width':width,'height':850})
                   with page.expect_response('https://raw.githubusercontent.com/ghostheart5/ghostheart-website/shop-data/catalog.json') as feed:
