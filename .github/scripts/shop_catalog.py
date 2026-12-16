@@ -19,7 +19,6 @@ while url:
         if urlsplit(res.url).netloc != urlsplit(SHOP).netloc:
             raise ValueError('Unexpected redirect')
         page = BeautifulSoup(res.read(), 'html.parser')
-    print('Public image hosts:',sorted({urlsplit(urljoin(SHOP,str(img.get(attr)).split()[0])).hostname or '' for img in page.select('img,source') for attr in ('data-src','src','srcset','data-srcset') if str(img.get(attr,'')).strip()}))
     before = len(products)
     for a in page.select('a[href*="/products/"]'):
         href = urlsplit(urljoin(SHOP, a['href']))
@@ -39,7 +38,7 @@ while url:
                     continue
                 src = urljoin(SHOP,src.split()[0].rstrip(','))
                 host = urlsplit(src).hostname or ''
-                if src.startswith('https://') and host.endswith(('.fourthwall.com','.fourthwallcdn.com','.fourthwallcdn.net')):
+                if src.startswith('https://') and host == 'imgproxy.fourthwall.dev':
                     item['image'] = src
                     break
         if 4 <= len(label) <= 140:
@@ -55,6 +54,34 @@ fallback = BeautifulSoup(Path('shop/index.html').read_text(), 'html.parser')
 expected = {a['href'].split('/')[-1] for a in fallback.select('a[data-type][href]')}
 print('Products:',len(products),'Images:',sum('image' in p for p in products.values()),'Pages:',len(seen))
 print('Missing from public listing:',sorted(expected-products.keys()))
+if not any('image' in p for p in products.values()):
+    raise ValueError('No product images, retaining previous data')
 if len(products) < max(1, len(expected)*0.8):
     raise ValueError('Unexpectedly short collection, retaining last published data')
 Path('catalog.json').write_text(json.dumps(list(products.values()),ensure_ascii=False,indent=2)+'\n')
+
+# Check public product destinations only in review, never call checkout or mutate a cart.
+import os
+if os.environ.get('GITHUB_EVENT_NAME') == 'pull_request':
+    from concurrent.futures import ThreadPoolExecutor
+    def verify(item):
+        url = SHOP + '/products/' + item['slug']
+        try:
+            with urlopen(url, timeout=20) as response:
+                doc = BeautifulSoup(response.read(), 'html.parser')
+                if not doc.title or urlsplit(response.url).path.rstrip('/') != urlsplit(url).path:
+                    raise ValueError('wrong page')
+                print('Product:',item['slug'],doc.title.get_text(strip=True)[:90])
+            if 'image' in item:
+                with urlopen(item['image'],timeout=20) as image:
+                    if not image.headers.get_content_type().startswith('image/') or not image.read(16):
+                        raise ValueError('invalid image')
+            return True
+        except Exception as e:
+            print('Check failed:',item['slug'],type(e).__name__,str(e)[:80])
+            return False
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(verify, products.values()))
+    print('Verified listings:',sum(results),'of',len(results))
+    if not all(results):
+        raise RuntimeError('Check product and image failures')
