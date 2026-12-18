@@ -230,7 +230,8 @@ def main() -> None:
         html = f.read_text(encoding='utf-8')
         if rel == 'shop/index.html':
             # The Human Too mug collection is merchandise, not a song listing.
-            html = html.replace('<h3>HUMAN TOO</h3>', '')
+            for mug in ('HUMAN TOO', 'Human Too — Black Mug (11 oz)', 'Human Too — Gothic Pride Mug (11 oz)'):
+                html = html.replace(f'<h3>{mug}</h3>', '')
         v = shown(html)
         if 'http-equiv="refresh"' in f.read_text(encoding='utf-8')[:2000]:
             continue
