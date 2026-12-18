@@ -430,8 +430,9 @@ section{margin:0 0 24px}
     if (!Array.isArray(items) || !items.length || !items.every(i => i &&
         typeof i.slug === 'string' && /^[a-zA-Z0-9_-]+$/.test(i.slug) &&
         typeof i.name === 'string' && i.name.trim() &&
-        typeof i.image === 'string' && /^https:\/\/imgproxy\.fourthwall\.dev\/\S+$/.test(i.image)) ||
-        new Set(items.map(i => i.slug)).size !== items.length) return;
+        typeof i.image === 'string' && /^https:\/\/imgproxy\.fourthwall\.dev\/\S+$/.test(i.image))) return;
+    const seen = new Set();
+    items = items.filter(({slug}) => !seen.has(slug) && seen.add(slug));
     const cards = document.createDocumentFragment();
     const previews = document.createDocumentFragment();
     const drop = feature.querySelector('.drop').cloneNode(true);

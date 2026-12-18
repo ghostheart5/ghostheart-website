@@ -174,13 +174,13 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
     assert.equal(await page.innerText('#n'),String(count));
   }
   const items = await page.locator('.pill[data-type]').evaluateAll(links =>
-    links.map(a => ({slug:a.href.split('/').pop(),name:a.textContent})));
+    links.map(a => ({slug:a.href.split('/').pop(),name:a.closest('.col,.drop').querySelector('h3').textContent,image:a.closest('.col,.drop').querySelector('img').src})));
   assert.equal(new Set(items.map(p=>p.slug)).size,27);
   let release;
   const delayed = new Promise(resolve => {release=resolve});
   await page.route('https://raw.githubusercontent.com/**', async route => {
     await delayed;
-    await route.fulfill({json:[{slug:'new-design-mug',name:'A new design'},...items,items[0]],
+    await route.fulfill({json:[{slug:'new-design-mug',name:'A new design',image:'https://imgproxy.fourthwall.dev/new-design.jpg'},...items,items[0]],
       headers:{'access-control-allow-origin':'*'}});
   });
   await page.reload({waitUntil:'domcontentloaded'});
