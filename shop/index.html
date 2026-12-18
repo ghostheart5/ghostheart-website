@@ -58,13 +58,13 @@ section{margin:0 0 24px}
 .hero h1{margin:0;font:600 clamp(34px,4.6vw,50px)/1 var(--serif);letter-spacing:.02em}
 .hero h1+.rule{width:90px;height:3px;background:var(--crimson-hi);box-shadow:0 0 8px var(--crimson);margin:5px 0 8px}
 .hero p{margin:0;font:italic 500 17px/1.3 var(--body)}
-.hero-art{border:1px solid var(--edge);clip-path:polygon(4% 0,100% 0,100% 100%,0 100%);box-shadow:0 0 30px #000}
-.hero-art img{width:100%;height:120px;object-fit:cover}
+.hero-art{display:flex;min-width:0;justify-content:center;border:1px solid var(--edge);clip-path:polygon(4% 0,100% 0,100% 100%,0 100%);box-shadow:0 0 30px #000}
+.hero-art img{width:25%;height:120px;object-fit:contain}
 
 /* ===== featured drop ===== */
 .drop{display:grid;grid-template-columns:200px 1fr;gap:0;padding:0;overflow:hidden}
-.drop img{width:100%;height:100%;min-height:0;max-height:200px;object-fit:cover}
-.drop .txt{padding:16px 26px;align-self:center}
+.drop img{width:100%;height:100%;min-height:0;max-height:200px;object-fit:contain}
+.drop .txt{min-width:0;overflow-wrap:anywhere;padding:16px 26px;align-self:center}
 .drop h3{margin:0;font:600 clamp(22px,2.6vw,27px)/1.05 var(--serif);letter-spacing:.06em}
 .chip{display:inline-block;margin:7px 0 8px;padding:5px 12px;border:1px solid var(--crimson-hi);font:600 11px/1 var(--serif);letter-spacing:.24em;color:#fff;background:rgba(211,35,29,.15)}
 .drop p{margin:0 0 12px;font-size:16px}
@@ -165,26 +165,23 @@ section{margin:0 0 24px}
 <div>
 <h1 class="metal">SHOP</h1>
 <div class="rule"></div>
-<p>Original GhostHeart designs, grouped by collection.</p>
+<p>Original GhostHeart designs in Fourthwall store order.</p>
 <a class="btn" href="https://ghostheart-studios-shop.fourthwall.com/collections/all">SHOP ALL ON FOURTHWALL</a>
 </div>
-<div class="hero-art"><img alt="" src="/assets/redesign-dec8/img/shop-hero.jpg"/></div>
+<div class="hero-art" aria-hidden="true">
+<img class="product" alt="" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/bdfEsh8qM9QMcX8SJkIZbZcgLEqLZWFe9ilRcBs7x_g/w:720/sm:1/enc/ZBhqoBeH3XW-6ynp/8dg7d14XWXKZO6Ds/ssnLa4a-s3ioYura/Hlpyg-wu9cpJA7Xt/9FdmmsJ_YWoVb_tQ/U3PYdQhEI8h3-kW1/LBWPq89nQgYfTGYh/f7XzeM7ggixoZSHK/rGJv5a0Ww7iZiZ2P/Uq3Z9i3wVHwrWeCT/khHgrywmtks3EiHG/8Qv0XIX8AYLVVfQJ/Y4K0j2uBkDl2r9hg/rM8w-L9mGjDkRZNF/XfLI8hyYJPY.jpg"/>
+<img class="product" alt="" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/jvxVHND1qwlm9NIca2f7k8O1VL2hE0GOyapJ5l6xVs8/w:720/sm:1/enc/GEiUN9Lorpel0C1V/2isgCx2jHVLQKhJ-/E2sXaqTdTs7FRstk/WWrF9apVH5Why7H5/XstHwpBmMbmO6zQs/cgkzgC9G0LyJP50Y/A8eG8_mt1QyOaKD7/Rb_JWUYaa5EvnhBh/TcxK5cYiMihX4YuK/rFldX19BFntTD61U/UtOf0fVWkKGXQ9sU/M0soSedtz_zz6WzU/OCXwk56daI1eSQRL/72TMFaJ8O_GDAPCm/ZuI2NtTkV1o.jpg"/>
+<img class="product" alt="" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/BqAHKneUhAAf1FXtVYxgLtKaMPzEFLGd46KGGxRIlVs/w:720/sm:1/enc/CJpHwxf9WDRqiOl2/HRFeBwyBPCnP9y3_/8OnlrhqXhXeEbtiI/Mz_dK_QzBiLtao9i/fAdX3spO5sSoFNyt/P84eAOdDF8zNSyxR/YCriNAFGGnOt5l3Y/gYnqr6RY1kZK1Pi8/EL3223ZN3VCEHt_7/v_wizPQ2HBYu_Swb/dleDJCNSY6ZHD3N0/L3Qz4a4ZvCD5xCiV/uUWrAilo06JPT-dl/xI6vTqN-7IcXweGO/m46eU8sE_QI.jpg"/>
+<img class="product" alt="" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/xe5GmbSH2gnCNs8sr2O3jAq2oNYE62dn3kVG_Qrm8fc/w:720/sm:1/enc/YoRB8dHGDegKHmbi/jLkxAKne2tG6F1JQ/RCwOb8CO2fdXSZDe/GrzrB6AgCB2F8hJr/bRf7ugIE6hLG5vCm/NvZlOKm74aOOsdJ2/Yj_Y9w59k0im9VSS/HMRGsWB3hOYu0SBu/VQ7AJitIJipSKWAl/zSV1fb57Vcx9NVpY/qyrBo7UWGBtlK_4W/jx-XgMzJO_NlmMsd/bNR-nznZyGkvyc6T/u4tM1frRZX3lhtE7/4u9nKOy0ud4.jpg"/>
 </div>
-<!-- Curated feature -->
+</div>
 <section aria-labelledby="fd">
 <div class="sec-head"><h2 id="fd">FEATURED DROP</h2></div>
 <div class="panel drop">
-<img alt="Call Me, I Will Answer: the Neon and Street lettering in purple on black" src="/assets/protector/merch-call-me.jpg"/>
+<img class="product" alt="Freedom Belongs to Everyone Mug (Heart)" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/bdfEsh8qM9QMcX8SJkIZbZcgLEqLZWFe9ilRcBs7x_g/w:720/sm:1/enc/ZBhqoBeH3XW-6ynp/8dg7d14XWXKZO6Ds/ssnLa4a-s3ioYura/Hlpyg-wu9cpJA7Xt/9FdmmsJ_YWoVb_tQ/U3PYdQhEI8h3-kW1/LBWPq89nQgYfTGYh/f7XzeM7ggixoZSHK/rGJv5a0Ww7iZiZ2P/Uq3Z9i3wVHwrWeCT/khHgrywmtks3EiHG/8Qv0XIX8AYLVVfQJ/Y4K0j2uBkDl2r9hg/rM8w-L9mGjDkRZNF/XfLI8hyYJPY.jpg"/>
 <div class="txt">
-<h3 class="metal">CALL ME, I WILL ANSWER</h3>
-<span class="chip">FEATURED</span>
-<p>Purple on black. CALL ME, I WILL ANSWER on the front and #988 on the back, in two looks: Neon and Street.</p>
-<div class="pills">
-<a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-neon-tee">NEON TEE</a>
-<a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-street-tee">STREET TEE</a>
-<a class="pill" data-type="sweat" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-neon-sweatshirt">NEON SWEATSHIRT</a>
-<a class="pill" data-type="sweat" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-street-sweatshirt">STREET SWEATSHIRT</a>
-</div>
+<h3 class="metal">Freedom Belongs to Everyone Mug (Heart)</h3><span class="chip">FEATURED</span>
+<div class="pills"><a class="pill" data-type="mug" aria-label="View Freedom Belongs to Everyone Mug (Heart)" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-heart">VIEW PRODUCT</a></div>
 </div>
 </div>
 </section>
@@ -202,66 +199,188 @@ section{margin:0 0 24px}
 <span aria-live="polite" class="count"><span id="n">27</span> products</span>
 </div>
 <div class="cols">
-<!-- Public catalog fallback -->
-<article class="col"><div class="t"><h3>YOU CAN’T CHANGE US</h3><div class="pills"><a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/you-cant-change-us-heavyweight-tee">HEAVYWEIGHT TEE</a>
-<a class="pill" data-type="sweat" href="https://ghostheart-studios-shop.fourthwall.com/products/you-cant-change-us-hoodie">HOODIE</a>
-<a class="pill" data-type="sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/you-cant-change-us-sticker">STICKER</a></div></div></article>
-<article class="col"><div class="t"><h3>HUMAN TOO</h3><div class="pills"><a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/human-too-black-mug-11-oz">BLACK MUG</a>
-<a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/human-too-gothic-pride-mug-11-oz">GOTHIC PRIDE MUG</a></div></div></article>
-
 <article class="col">
-<img alt="Freedom Belongs to Everyone in red, white and blue: the Neon, Street and Heart designs" src="/assets/protector/merch-freedom.jpg"/>
+<img class="product" alt="Freedom Belongs to Everyone Mug (Neon)" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/jvxVHND1qwlm9NIca2f7k8O1VL2hE0GOyapJ5l6xVs8/w:720/sm:1/enc/GEiUN9Lorpel0C1V/2isgCx2jHVLQKhJ-/E2sXaqTdTs7FRstk/WWrF9apVH5Why7H5/XstHwpBmMbmO6zQs/cgkzgC9G0LyJP50Y/A8eG8_mt1QyOaKD7/Rb_JWUYaa5EvnhBh/TcxK5cYiMihX4YuK/rFldX19BFntTD61U/UtOf0fVWkKGXQ9sU/M0soSedtz_zz6WzU/OCXwk56daI1eSQRL/72TMFaJ8O_GDAPCm/ZuI2NtTkV1o.jpg"/>
 <div class="t">
-<h3>FREEDOM BELONGS TO EVERYONE</h3>
-<p>Red, white and blue, from the song of the same name, on a black cuffed beanie and a black mug. Three looks: Neon, Street and Heart.</p>
-<div class="pills">
-<a class="pill" data-type="beanie" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-neon-2">NEON BEANIE</a>
-<a class="pill" data-type="beanie" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-street-2">STREET BEANIE</a>
-<a class="pill" data-type="beanie" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-heart-2">HEART BEANIE</a>
-<a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-neon">NEON MUG</a>
-<a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-street">STREET MUG</a>
-<a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-heart">HEART MUG</a>
-</div>
-</div>
-</article>
-
-<!-- VETERANS TRIBUTE MERCH (Dom, Dec 2, 2026) --><article class="col">
-        <img src="/assets/protector/merch-ttws.jpg" alt="To Those Who Served in worn steel and crimson letters, a heartbeat line, and You shouldn’t stand alone">
-        <div class="t">
-          <h3>TO THOSE WHO SERVED</h3>
-          <p>A veterans tribute. TO THOSE WHO SERVED in worn steel and crimson, with a heartbeat line and “You shouldn’t stand alone.”</p>
-          <div class="pills">
-            <a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-heavyweight-tee">HEAVYWEIGHT TEE</a>
-            <a class="pill" data-type="sweat" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-hoodie">HOODIE</a>
-            <a class="pill" data-type="poster" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-poster">POSTER</a>
-            <a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-black-mug-11-oz">MUG</a>
-            <a class="pill" data-type="sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-sticker">STICKER</a>
-          </div>
-        </div>
-      </article><!-- /VETERANS TRIBUTE MERCH -->
-<article class="col">
-<img alt="A cracked crimson heart glowing on black" src="/assets/protector/merch-cracked-heart.jpg"/>
-<div class="t">
-<h3>THE CRACKED HEART</h3>
-<p>The cracked crimson heart GhostHeart wears on his chest.</p>
-<div class="pills">
-<a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/ghostheart-cracked-heart-heavyweight-tee">HEAVYWEIGHT TEE</a>
-<a class="pill" data-type="sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/ghostheart-cracked-heart-sticker">STICKER</a>
-</div>
+<h3>Freedom Belongs to Everyone Mug (Neon)</h3>
+<div class="pills"><a class="pill" data-type="mug" aria-label="View Freedom Belongs to Everyone Mug (Neon)" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-neon">VIEW PRODUCT</a></div>
 </div>
 </article>
 <article class="col">
-<img alt="Trans Heart tee: a cracked heart in light blue, pink and white with paint drips" src="/assets/protector/merch-trans-heart.jpg"/>
+<img class="product" alt="Freedom Belongs to Everyone Mug (Street)" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/BqAHKneUhAAf1FXtVYxgLtKaMPzEFLGd46KGGxRIlVs/w:720/sm:1/enc/CJpHwxf9WDRqiOl2/HRFeBwyBPCnP9y3_/8OnlrhqXhXeEbtiI/Mz_dK_QzBiLtao9i/fAdX3spO5sSoFNyt/P84eAOdDF8zNSyxR/YCriNAFGGnOt5l3Y/gYnqr6RY1kZK1Pi8/EL3223ZN3VCEHt_7/v_wizPQ2HBYu_Swb/dleDJCNSY6ZHD3N0/L3Qz4a4ZvCD5xCiV/uUWrAilo06JPT-dl/xI6vTqN-7IcXweGO/m46eU8sE_QI.jpg"/>
 <div class="t">
-<h3>TRANS HEART</h3>
-<p>A cracked heart in the trans flag colors, light blue, pink and white, with paint drips and a crack down the middle.</p>
-<div class="pills">
-<a class="pill" data-type="tee" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-heavyweight-tee">HEAVYWEIGHT TEE</a>
-<a class="pill" data-type="sweat" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-hoodie">HOODIE</a>
-<a class="pill" data-type="poster" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-poster">POSTER</a>
-<a class="pill" data-type="mug" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-black-mug-11-oz">MUG</a>
-<a class="pill" data-type="sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-sticker">STICKER</a>
+<h3>Freedom Belongs to Everyone Mug (Street)</h3>
+<div class="pills"><a class="pill" data-type="mug" aria-label="View Freedom Belongs to Everyone Mug (Street)" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-mug-street">VIEW PRODUCT</a></div>
 </div>
+</article>
+<article class="col">
+<img class="product" alt="Freedom Belongs to Everyone Beanie (Heart)" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/xe5GmbSH2gnCNs8sr2O3jAq2oNYE62dn3kVG_Qrm8fc/w:720/sm:1/enc/YoRB8dHGDegKHmbi/jLkxAKne2tG6F1JQ/RCwOb8CO2fdXSZDe/GrzrB6AgCB2F8hJr/bRf7ugIE6hLG5vCm/NvZlOKm74aOOsdJ2/Yj_Y9w59k0im9VSS/HMRGsWB3hOYu0SBu/VQ7AJitIJipSKWAl/zSV1fb57Vcx9NVpY/qyrBo7UWGBtlK_4W/jx-XgMzJO_NlmMsd/bNR-nznZyGkvyc6T/u4tM1frRZX3lhtE7/4u9nKOy0ud4.jpg"/>
+<div class="t">
+<h3>Freedom Belongs to Everyone Beanie (Heart)</h3>
+<div class="pills"><a class="pill" data-type="beanie" aria-label="View Freedom Belongs to Everyone Beanie (Heart)" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-heart-2">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Freedom Belongs to Everyone Beanie (Street)" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/eH0aKlZi5wIyYgauElSMIC5WoXOSDOfVeia274krQSw/w:720/sm:1/enc/2cP11H5h7VFiK3k6/TbxgPxp9VfOyV5fM/gKH-uvqTiBnx8Kel/d4pwH_1pSFMdaKSJ/Xa_skoKHqzkrmmP9/WuGM5nDTwWvMaVfl/cxjqEyJr246OyBnI/mSm8I-tEW2oQ9E6g/NNMcxHM4IFqw5ToS/DHPQY4zt3vHrV_VU/CnRG4y5hTvD54NIU/Fg8VQeztZtFjSsXr/yHiTuEnQtW9iO-5_/mVF6u2kcYZ1X1mZJ/1702vbTGaLg.jpg"/>
+<div class="t">
+<h3>Freedom Belongs to Everyone Beanie (Street)</h3>
+<div class="pills"><a class="pill" data-type="beanie" aria-label="View Freedom Belongs to Everyone Beanie (Street)" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-street-2">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Freedom Belongs to Everyone Beanie (Neon)" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/ZatfQNm2n5wjvecBYMhvgruQyXGBa2S_ccUTT75IKU4/w:720/sm:1/enc/1J5SdxCv4pi0TFrL/lPdBNmW3KKf-i-FO/0L0sdjNCCKkBJNH4/MXnHbgmmBiKvesCQ/Dd5bClYgK1uB_7Hu/XD8HulttUUvxWupu/RlfqjZ2dZ4NLl6QC/aMwHQIDiRm-0tuV5/gSOJnpukkaBdBC3x/yH9p6u-jAYlv8isK/aowSHGKlebPgZC4y/gJ2n-eXpaAaEqcBp/qFNB-0pfRm93Oiv3/cOmjvYsHZFDGgWCV/iPiNXuBUpg8.jpg"/>
+<div class="t">
+<h3>Freedom Belongs to Everyone Beanie (Neon)</h3>
+<div class="pills"><a class="pill" data-type="beanie" aria-label="View Freedom Belongs to Everyone Beanie (Neon)" href="https://ghostheart-studios-shop.fourthwall.com/products/freedom-belongs-to-everyone-beanie-neon-2">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Call Me, I Will Answer Street Sweatshirt" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/9saUJX3zYwFwlcWAJKN4lork-ncZ-9thQEMnHYO-YhM/w:720/sm:1/enc/w2dWWC-JCoO_rMTv/bPZOMQM3ASsmjkRp/z1E0a7Xll8egP5G2/4oF3d01P9e7pux_f/pOC-7_bDe8pVetZ9/y8ojd4G0nUcDZNH8/vvzJ7MHOKQFq5n5e/gbp-0W9FtZ70j3I4/OpEf8KJU5wok0o9f/tk36ciLUq_p9QM8N/84kfX3erWzqPSEbx/SHZ1cistIXkERZpo/_OGzCDJJtsy4XSr1/LR3WLshPn-3j0g-E/IVljRGtsAUs.jpg"/>
+<div class="t">
+<h3>Call Me, I Will Answer Street Sweatshirt</h3>
+<div class="pills"><a class="pill" data-type="sweat" aria-label="View Call Me, I Will Answer Street Sweatshirt" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-street-sweatshirt">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Call Me, I Will Answer Neon Sweatshirt" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/yefVpZgpsc_D5Otm4-tMunNTBDfxfj-8ujqzUqlvdtc/w:720/sm:1/enc/2tKlj3DKsT981Lb-/RWdM5WmLDP8vD1qA/U3aJ5W6nIBwoqoZF/F2IU43R_f14x9sdP/s_kXqmwTeLRiU-70/A-Rc_S0W38vXBjrS/Oi4GwfwSLkvvtMbz/58yyNeXjok9HISlc/sC0nOEWPiHkrdLO5/S08TVYjSraqS-lJ3/czUYWNhJ-npHJa0u/QoilqDYe8vff8F8p/XgAq7IrTv9KB-hmJ/GAgIYzcr078omwyq/zDX50X8b71c.jpg"/>
+<div class="t">
+<h3>Call Me, I Will Answer Neon Sweatshirt</h3>
+<div class="pills"><a class="pill" data-type="sweat" aria-label="View Call Me, I Will Answer Neon Sweatshirt" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-neon-sweatshirt">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Call Me, I Will Answer Street Tee" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/txss1Q71g6iT5_XhivJuYULuxLLddt8dYR-jUycvURI/w:720/sm:1/enc/YJRNyMeFjjXgjVdA/YiQT5lZJAqTuolMV/1rjkxrBYB94K94dq/XZ54bQjaB8MdsnXo/rosQdtS39lz0w_F7/KqmaxdFVsWZ3DxBt/jqkH4grWGTOn-Z0X/XatGWZj0ET_2SUTM/PDd2bcLeWsn-LXnw/up7bUaArw634NaFQ/0jiREINEuo4UukoG/0xn88_eimlvAocaN/hKrMBOat0X5MaE1B/Hp3IARKG3XAACgP5/2h8Hw7XRyyg.jpg"/>
+<div class="t">
+<h3>Call Me, I Will Answer Street Tee</h3>
+<div class="pills"><a class="pill" data-type="tee" aria-label="View Call Me, I Will Answer Street Tee" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-street-tee">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Call Me, I Will Answer Neon Tee" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/QzxDheA2Wju04UVJJo6DCL-xn5H0AYfjZmH2P2bXaIk/w:720/sm:1/enc/scybTPe8wDjXYxJ0/rE2YintxM-liJXib/zNDfT4j23Lu0UfXj/gPSGhScpO07Cn60H/EaIS8oO5MDj4ZeAv/GvRa469lYvb32qp0/mFhzvauBBY6OFtpe/8tFV370Nrd5NcLnX/EMx7IujbOf82Zdjw/JAw9PqH-yR0z7gCr/_rDkIUWNpP-wuCI6/Saxt17ayNsNDmDTz/gF3LuM9RoWUR7JM3/nYHgE8OMkRGftIXQ/1g6RAnbqI8E.jpg"/>
+<div class="t">
+<h3>Call Me, I Will Answer Neon Tee</h3>
+<div class="pills"><a class="pill" data-type="tee" aria-label="View Call Me, I Will Answer Neon Tee" href="https://ghostheart-studios-shop.fourthwall.com/products/call-me-i-will-answer-neon-tee">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="You Can’t Change Us Sticker" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/Zo1VwPtyI2mlv5ZB5l1rLoxukEKum2WRZMwRTH1lKDQ/w:720/sm:1/enc/ixtvMzzUJLQLW6iN/LDSA0bVFhYdoqNyz/AIOnrJphJoiJdWwv/O1eJB1y8qwlnviN4/8VGT3m3pM0WXeR5e/KFCfwOv4JbJkTxrp/67IQmSgXR8rx6pdA/As0sYoH_qKIflWrP/3UPfHtpuumUlzerg/TCRVfJV_ftlYA9XL/-gKesshVIhjrD1ey/sUo4Yp8AfoCY1QGp/uTRucYBfhuvVCOE6/NBvauMsvxtVkcEJG/ZeQvK7dXZj0.jpg"/>
+<div class="t">
+<h3>You Can’t Change Us Sticker</h3>
+<div class="pills"><a class="pill" data-type="sticker" aria-label="View You Can’t Change Us Sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/you-cant-change-us-sticker">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="You Can’t Change Us Hoodie" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/x_msimuysDiK6WuvsGlwqBCLAviJZWzNM7nYd6HuUPk/w:720/sm:1/enc/FvAKv3RkB90oTkix/rFJ2JmZMD1U80I2w/pxcA734Ud9dGRM6b/_U2LIoGX0JMc6tUX/5wGaqVbVEXbKYjIE/SwKwCByB-kd93chp/_sQAGbQ9ifLdLjye/1VMXSS1nNFwy9dfY/-kpIeNqN_YnbZZG2/Jh3tIfgK2i4iKVLe/Nk36WPoEcYzwm9Xk/OZ7m1BT-nvoUWnkz/m4n9HyRXBrAeLI1M/wMQdREjf4iWVA_X6/EDCFKNGlWeA.jpg"/>
+<div class="t">
+<h3>You Can’t Change Us Hoodie</h3>
+<div class="pills"><a class="pill" data-type="sweat" aria-label="View You Can’t Change Us Hoodie" href="https://ghostheart-studios-shop.fourthwall.com/products/you-cant-change-us-hoodie">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="GhostHeart Cracked Heart Heavyweight Tee" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/grecNhoRA43Tgl7Q0N1tsgFbChCAAwZA5LeRq33VioA/w:720/sm:1/enc/gFE30q8Po0hJhIZ1/BpepT_yTYTItZQNp/0QL8Wr3KujFwBOjB/Ny904bHJSLtLO4xk/E7Wo2dehVhwrxtvW/4rrl4zkjhqGkRiqw/w8xCOV-cTd_lPCXe/d3ja6kpOYnnR2kus/kje97tpobuF482ed/d8hV2d3ngFeu9XO3/9zIqeHWqoS0U09a7/3UNmJHGKdGCDQPU9/veJYerkRHGOzbcE3/ykXGh_xf6u9KAUhC/DQ7Cwwl7UiU.jpg"/>
+<div class="t">
+<h3>GhostHeart Cracked Heart Heavyweight Tee</h3>
+<div class="pills"><a class="pill" data-type="tee" aria-label="View GhostHeart Cracked Heart Heavyweight Tee" href="https://ghostheart-studios-shop.fourthwall.com/products/ghostheart-cracked-heart-heavyweight-tee">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Trans Heart — Poster" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/-OwasySk4wqSzJqiXOKiJrGxrNTuxeJ7_Era1Yx9KoE/w:720/sm:1/enc/q5pq80i-T8k4Z9wN/MfFOfE5uVT_865sm/VhRyglEOppDzgFoU/tkMklu8TfuQe4oCp/O3UDbZT5CtTrShsn/wt07YVoZbG_WgduO/2quh7IeoVWz2iSbd/tkZkIyYgbXSMpSlm/rsql_I6t0JktRvZG/NnjFhI04tQHvPU0f/OygjmIa8tKpSzVhZ/mk2vxLf_uCdKebY_/urjTBFkE9BPgYjoB/kR40A-L2gZguS6XZ/d5p8uaavLqY.jpg"/>
+<div class="t">
+<h3>Trans Heart — Poster</h3>
+<div class="pills"><a class="pill" data-type="poster" aria-label="View Trans Heart — Poster" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-poster">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Trans Heart Heavyweight Tee" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/X_ETJ_whp91CT6SNXYB6ml_9xjn-X6qvvi5QlVEuOJE/w:720/sm:1/enc/Q1cuXxS36wAmIlvR/9XEdX4lKZum1T1sm/TRJJWEDH1LCV7Z-S/LIMsFkdjBrmxtlD8/v2jHJnBaEnzWxi39/d-xb_PoJ8_-hVDzc/f5cCqlbfHaIaUypJ/odY1Sx0Fv5qAJgBd/UYP81Cdl1aVKkADK/2RtvTH-OXXeZ3vh5/8z58x7JIEG_ZTr1t/aX2kxVZVvAPp7wRE/wSjeOsxe1of-bRub/IdxgFjlj_R5Usin6/UwWUl3EApR4.jpg"/>
+<div class="t">
+<h3>Trans Heart Heavyweight Tee</h3>
+<div class="pills"><a class="pill" data-type="tee" aria-label="View Trans Heart Heavyweight Tee" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-heavyweight-tee">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Trans Heart — Hoodie" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/23v7CuKDd7UaNaJXZNaNsW1NND2BjrEbYPmTAAvqNLA/w:720/sm:1/enc/SqrcisGWo95SmYjw/iVnlsuuZuy2i6GdM/7NCpFr5uPgL0KoQP/rYyMGhNJ9RihjqU_/sGxxnzjIWJi8B46c/Id-PpMnkzCkbGwAU/2cGbXnUkg_zROtGM/z_LjOiZ9P5V5EpFR/EmVKKrFYHpo7xEVn/P5AjrXHwl7zDQO74/7OdcyNVAftRdSDOL/jPN1V8VV8Ul8PR8H/yrpPU922-PHnwoU2/sSC4uT-B2861EJ9e/uAAmVWY6G8w.jpg"/>
+<div class="t">
+<h3>Trans Heart — Hoodie</h3>
+<div class="pills"><a class="pill" data-type="sweat" aria-label="View Trans Heart — Hoodie" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-hoodie">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Trans Heart — Black Mug (11 oz)" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/QiVb2wpakUauNzjlWJ8JgRtoJZW1bbO0hf0Q1uCQ-sQ/w:720/sm:1/enc/hSTX8S1iGDLSKtwe/OMjiyk0BaNBCz9pU/U-O0kTm54jHEiYdu/EO-AhVjtfUSeUHzN/mzo0GZx6-QNuRt_G/OLMiWR62l33FKuu2/jpFQ1E7rHNdGOmiK/azHGAZW6OjsBrJIN/TgTbi5ZgNu15_jgO/BwM4yvODI0Q0mNFK/AA8Ot8c2rICHf121/yPnXK6RXLgXrg63d/kSQ0r5EZPadgnj9W/hHUJ-9vlPNEVNd3k/UxVo03ju6XI.jpg"/>
+<div class="t">
+<h3>Trans Heart — Black Mug (11 oz)</h3>
+<div class="pills"><a class="pill" data-type="mug" aria-label="View Trans Heart — Black Mug (11 oz)" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-black-mug-11-oz">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Trans Heart — Sticker" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/zNvru-5nIBPKXXQGlZYoO_112LJTIO7lFH4U3utxI80/w:720/sm:1/enc/J1tAimQUTZi4eqJE/doR6TJkeVmLuMT73/9UP87xB7nZA5rUie/njoPHrKm3-yLbMuu/S23qL9QtFgdEUob_/qDcmOTLNWGLnz8uf/OuMa2_5m16sRHjUT/d2_fZ778dYAPYJKh/kcR2xk3g97gcEXWM/LnHyRaiJIXcajiu8/0tcAutLqmaPJHOBi/6kQ6plQzox7gr6Tg/MIKjud0-5q6RX2g-/DZ78Vbr27ZEoCmdW/YcnqKSE7wCo.jpg"/>
+<div class="t">
+<h3>Trans Heart — Sticker</h3>
+<div class="pills"><a class="pill" data-type="sticker" aria-label="View Trans Heart — Sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/trans-heart-sticker">VIEW PRODUCT</a></div>
+</div>
+</article>
+<!-- VETERANS TRIBUTE MERCH (Dom, Dec 2, 2026) -->
+<article class="col">
+<img class="product" alt="To Those Who Served — Black Mug (11 oz)" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/blVkRaxjV8rCpog8TRehPrRFic4DEood40S2Kgqxyt4/w:720/sm:1/enc/R9zypS2llJM3EOam/-zeBnPIyyfL51QLG/hbZe2rcahFHcoZlA/H7UdQjY0OKJV0gT1/SUVtCuU3h_o70T2w/iErjD8ahG6aKsAng/zM1uY7QMAZuJeopp/Lwv-Wn4Z6853higw/r7nRGlmPEhUm6KaH/kCf5FKEQGurmK0oV/KSggqvnuetg6-qXH/HD_kAuOuT6jj12bv/VjqrjLzA2Sr4IqsM/dSLDBRHckh3qCsaQ/TE_JrnhRxHg.jpg"/>
+<div class="t">
+<h3>To Those Who Served — Black Mug (11 oz)</h3>
+<div class="pills"><a class="pill" data-type="mug" aria-label="View To Those Who Served — Black Mug (11 oz)" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-black-mug-11-oz">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="To Those Who Served — Poster" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/Mos1_f6oGVrZ8XxASUGQ5tNHKA-Jb2v5xDCTlkmw6eI/w:720/sm:1/enc/udGjvE_ijNxEuaiG/3igXnCuPromq0djv/VWJ7c4lwtT1J6QVE/oCJ37JLPWSf-wmWp/YQUaWIqRaC14vCAI/zNPycOJQaASCgz0t/xQeGXqfd0Y3kEac5/hCXsyK98wa4ReZNV/VW2s-NGfRtyUmskq/Z5Da7xAJa5Wuf3Gs/ottUKrYk42zhWEop/X_dbqSmh4u5r-Tbv/5Otjmo0_MvPgfj0_/DyHCUR6Hsy5L_vAh/mrhN5lStCJA.jpg"/>
+<div class="t">
+<h3>To Those Who Served — Poster</h3>
+<div class="pills"><a class="pill" data-type="poster" aria-label="View To Those Who Served — Poster" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-poster">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="To Those Who Served — Sticker" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/Renr0_lbSE9Dvar2a_ruFH1RJXPhlpIWd6Kz6bequTs/w:720/sm:1/enc/nKmyOiXNswQnyCAd/Tut_RoZQ_0tmSSLD/NT1qIEAONYDJbDcf/ztw_NSiJ7OOOeG9B/5AUlmEys4dpZemVZ/ZVq5m77tQWR1M1vH/og5S33nR7kSoPh3t/ECuLu0B5BO5uTCR2/Ydiskh43UoqEvC8a/oehU444QEwKHTGqp/o-xAgAbti_p-kh9d/fWvrV7y3gF_-y9ha/Hu75uq53PQNVBhuo/is4xpEHiJtc5ZslT/E3-VKERWfUI.jpg"/>
+<div class="t">
+<h3>To Those Who Served — Sticker</h3>
+<div class="pills"><a class="pill" data-type="sticker" aria-label="View To Those Who Served — Sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-sticker">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="To Those Who Served — Hoodie" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/TTv76U3Tq-Imme9SFXIGCLcZlzY093rOOPxyjoWxOQc/w:720/sm:1/enc/zl9agwnIKlgTUKsq/yp-rRiKvJSBhsIWb/fPK8v4wBLgh-6ZXK/zaLZBnt3jZb__MX-/s0vGigG9KeInFFi4/we7ultK2xLZMAeZd/jEXRbF5qHJjYCAzs/c2elCTZHjpds3cR5/wj9wSHv8XEYPadCO/s56ytl99KItA0xOx/TX8B3EWxwj5KzZ1n/188hmqbEBholQquz/obgRmfJcWsjIu_d5/78YM9RBUa7J-9HFw/XNRGYx-SIAk.jpg"/>
+<div class="t">
+<h3>To Those Who Served — Hoodie</h3>
+<div class="pills"><a class="pill" data-type="sweat" aria-label="View To Those Who Served — Hoodie" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-hoodie">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="To Those Who Served — Heavyweight Tee" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/5MwsyvutNk8bfk3p-pd8FVs8N9WDEj5VVWMIa3-sOws/w:720/sm:1/enc/wz__Ze0ODRe9P7xH/EBN_Q-LffCrLzUu3/H_jr6fzPKZvtOjzW/h5_rW0X2hp_4jNE9/kQFPEii9wf3Nn8CV/GWPu29yJ6L4YgqTR/DZDzcsaS1InxgQkX/OwDzGite3rjirgAu/QxVM5Ucpkwp5mYEq/Mwd8McmFAfsE4btQ/uKKdCX_B9aMQrOBu/39YYCYchuJuWp_o3/BoYoSRMJ8m2CgIY3/YeXnOqAd-hETs_OO/JTcudiLj6Q8.jpg"/>
+<div class="t">
+<h3>To Those Who Served — Heavyweight Tee</h3>
+<div class="pills"><a class="pill" data-type="tee" aria-label="View To Those Who Served — Heavyweight Tee" href="https://ghostheart-studios-shop.fourthwall.com/products/to-those-who-served-heavyweight-tee">VIEW PRODUCT</a></div>
+</div>
+</article>
+<!-- /VETERANS TRIBUTE MERCH -->
+<article class="col">
+<img class="product" alt="Human Too — Black Mug (11 oz)" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/0oGGnYzWO_dfFC0_lCUVsyugaplDODwr_diAcM2wE0o/w:720/sm:1/enc/xKCRwtlo9CKptGdw/UY2oxeerzmqpR3xc/p9iHwi-gGOL99fJR/M69XbStx7pkDck2r/MKd7h9eR3fe_XTF8/zDpI7iW30O6AGhvs/XvnTocn_DzyFfgxW/1CgPjXEJbPKVMxsF/92GgUzgZ0EGevN_n/YX39R-nfiSVt8ft_/GdhoKeKRRNh7bdlj/J51hz7VNQzOq_R00/Ufmp-HQHCYtZQCf8/NeGCCQ9vTxSl0aX6/XCNDH0YkUFI.jpg"/>
+<div class="t">
+<h3>Human Too — Black Mug (11 oz)</h3>
+<div class="pills"><a class="pill" data-type="mug" aria-label="View Human Too — Black Mug (11 oz)" href="https://ghostheart-studios-shop.fourthwall.com/products/human-too-black-mug-11-oz">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="You Can’t Change Us Heavyweight Tee" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/MVXxKfhhDiPLPWdAQB8qYZmq7082_4GxQDaTtGFZK30/w:720/sm:1/enc/QidRdx31HoXBWkDW/a08QzGVOHfCOca1B/td9Wq2Zs2-cO8aPb/bp_L2y9OzmySZPoq/PiH7CaN4QBDUPIDd/RrOFN_X_4yC9P8lC/Lpr5rQ0GhNfB-OsN/x6EqKzp_P8WH7kFY/GDBKWLLs575PUNmI/8K4XeLiLJ9nlpyYF/t85E-WjaGhMaP5Ed/aEQHuOvzb9Y6pUR2/5Pe7Got-50ILPpEn/bD0xZeY9XuH5xIu4/AarC5-XrTf4.jpg"/>
+<div class="t">
+<h3>You Can’t Change Us Heavyweight Tee</h3>
+<div class="pills"><a class="pill" data-type="tee" aria-label="View You Can’t Change Us Heavyweight Tee" href="https://ghostheart-studios-shop.fourthwall.com/products/you-cant-change-us-heavyweight-tee">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="Human Too — Gothic Pride Mug (11 oz)" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/Ips8OPYVPcwoRN4o2u2CRF9j2nUg1J5qoG2nAZl8cVM/w:720/sm:1/enc/qAAen_z5uyWVJq5d/lFNTbF9ct_YOqowB/NqqBlOLZ8peF1Gi1/rrV_GOYMd9db1dT_/5AghqYRtqyFWHAt1/p2GOMw0r3UklJzZY/x0sSS8FzEH0heNZs/ooKnptlRVdBTHCiM/Ut8NCuyGuEq_YKzb/tec96E3u2ZogeaiG/d4jRa3oXLaJAyjP3/VQghUz-qJn_1swxa/_SXDb7UHzfOLDGUQ/S7O2MAj9GCcLMhnQ/RfrQZWWuNTk.jpg"/>
+<div class="t">
+<h3>Human Too — Gothic Pride Mug (11 oz)</h3>
+<div class="pills"><a class="pill" data-type="mug" aria-label="View Human Too — Gothic Pride Mug (11 oz)" href="https://ghostheart-studios-shop.fourthwall.com/products/human-too-gothic-pride-mug-11-oz">VIEW PRODUCT</a></div>
+</div>
+</article>
+<article class="col">
+<img class="product" alt="GhostHeart Cracked Heart Sticker" referrerpolicy="no-referrer" src="https://imgproxy.fourthwall.dev/pIuwrFih5D4V0TsUXHX_j17trUBkUDeAPcQ0cY12Ahk/w:720/sm:1/enc/mQdG-1UPMqTb_PRa/upHwlWGqbcBi6g3R/oyjEiItNwrXBWfjr/fWszTOwtPQpB27rP/xyAwRJp2Uu32G2QW/l7y6SyG1swzlcO15/PTIPciuKlyTeTPuR/a56-AtXspbhbR3j2/UiDw4aqXI_SSOrQG/WuwbD6anJEqXK_hi/0qJmsyBvUy5XvXw9/IbBqTSYSciyB8fgs/eubSKZnpqeV5PICw/v2efmkVRekJC-M7G/1a8DOhc_Rtg.jpg"/>
+<div class="t">
+<h3>GhostHeart Cracked Heart Sticker</h3>
+<div class="pills"><a class="pill" data-type="sticker" aria-label="View GhostHeart Cracked Heart Sticker" href="https://ghostheart-studios-shop.fourthwall.com/products/ghostheart-cracked-heart-sticker">VIEW PRODUCT</a></div>
 </div>
 </article>
 </div>
@@ -298,64 +417,63 @@ section{margin:0 0 24px}
 </div>
 </footer>
 <script>
-// Product-type filter: shows only matching product links; hides a collection with none.
+// Keep the server-rendered snapshot until a complete, validated feed is ready.
 (function(){
-  var btns=document.querySelectorAll('.filters button'), n=document.getElementById('n');
-  function apply(f){
-    var shown=0;
-    document.querySelectorAll('.pill[data-type]').forEach(function(p){
-      var on=!p.hasAttribute('data-retired') && (f==='all'||p.dataset.type===f); p.hidden=!on; if(on) shown++;
+  const root = 'https://ghostheart-studios-shop.fourthwall.com/products/';
+  const feature = document.querySelector('section[aria-labelledby="fd"]');
+  const grid = document.querySelector('.cols');
+  const buttons = document.querySelectorAll('.filters button');
+  const banner = document.querySelector('.hero-art');
+  const template = grid.querySelector('.col').cloneNode(true);
+  function apply(filter){
+    let count = 0;
+    document.querySelectorAll('.pill[data-type]').forEach(link => {
+      const match = filter === 'all' || link.dataset.type === filter;
+      link.hidden = !match;
+      (link.closest('.col') || feature).hidden = !match;
+      if (match) count++;
     });
-    document.querySelectorAll('.col').forEach(function(c){
-      c.hidden=!c.querySelector('.pill[data-type]:not([hidden])');
-    });
-    var feature=document.querySelector('section[aria-labelledby="fd"]');
-    feature.hidden=!feature.querySelector('.pill:not([hidden])');
-    n.textContent=shown;
-    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f?'true':'false')});
+    document.getElementById('n').textContent = count;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === filter)));
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.f)})});
-  apply("all");
-  // Keep the curated collections usable even if the public data branch is offline.
-  var shop='https://ghostheart-studios-shop.fourthwall.com/products/';
-  function productType(slug){
-    var types={tee:/\b(tee|t-shirt|shirt)\b/,sweat:/hoodie|sweatshirt|crewneck/,beanie:/beanie/,mug:/mug/,sticker:/sticker/,poster:/poster/};
-    return Object.keys(types).find(function(k){return types[k].test(slug)}) || 'other';
-  }
+  buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.f)));
+  const types = {sweat:/hoodie|sweatshirt|crewneck/, beanie:/beanie/, mug:/mug/,
+    sticker:/sticker/, poster:/poster/, tee:/\b(tee|t-shirt|shirt)\b/};
   function render(items){
-    if(!Array.isArray(items)||!items.length||!items.every(function(i){
-      return i && /^[a-zA-Z0-9_-]+$/.test(i.slug) && typeof i.name==='string';
-    })) return;
-    var links=new Map(Array.from(document.querySelectorAll('.pill[data-type]'),function(p){return [p.href,p]}));
-    var live=new Set(), extra=document.createDocumentFragment();
-    items.forEach(function(item){
-      var href=shop+item.slug;
-      if(live.has(href)) return;
-      live.add(href);
-      var link=links.get(href), card;
-      if(link){
-        card=link.closest('.col');
-      }else{
-        card=document.createElement('article');card.className='col';
-        var box=document.createElement('div');box.className='t';
-        var title=document.createElement('h3');title.textContent=item.name;
-        link=document.createElement('a');link.href=href;link.className='pill';
-        link.dataset.type=productType(item.slug);link.textContent='VIEW PRODUCT';
-        link.setAttribute('aria-label','View '+item.name);
-        box.append(title,link);card.append(box);extra.append(card);
+    if (!Array.isArray(items) || !items.length || !items.every(i => i &&
+        typeof i.slug === 'string' && /^[a-zA-Z0-9_-]+$/.test(i.slug) &&
+        typeof i.name === 'string' && i.name.trim() &&
+        typeof i.image === 'string' && /^https:\/\/imgproxy\.fourthwall\.dev\/\S+$/.test(i.image)) ||
+        new Set(items.map(i => i.slug)).size !== items.length) return;
+    const cards = document.createDocumentFragment();
+    const previews = document.createDocumentFragment();
+    const drop = feature.querySelector('.drop').cloneNode(true);
+    items.forEach((item, index) => {
+      const card = index ? template.cloneNode(true) : drop;
+      const link = card.querySelector('.pill');
+      link.href = root + item.slug;
+      link.dataset.type = Object.keys(types).find(k => types[k].test(item.slug.toLowerCase())) || 'other';
+      link.setAttribute('aria-label', 'View ' + item.name);
+      card.querySelector('h3').textContent = item.name;
+      const img = card.querySelector('img');
+      img.alt = item.name;
+      img.src = item.image;
+      if (index < 4) {
+        const preview = img.cloneNode();
+        preview.alt = '';
+        previews.append(preview);
       }
-      if(card && !card.querySelector('img') && /^https:\/\/imgproxy\.fourthwall\.dev\//i.test(item.image||'')){
-        var img=document.createElement('img');img.className='product';img.alt=item.name;
-        img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=function(){img.remove()};
-        img.src=item.image;card.prepend(img);
-      }
+      if (index) cards.append(card);
     });
-    links.forEach(function(link,href){if(!live.has(href)) link.setAttribute('data-retired','')});
-    document.querySelector('.cols').prepend(extra);
+    feature.querySelector('.drop').replaceWith(drop);
+    grid.replaceChildren(cards);
+    banner.replaceChildren(previews);
     apply(document.querySelector('.filters [aria-pressed="true"]').dataset.f);
+    grid.dataset.source = 'fourthwall';
   }
-  fetch('https://raw.githubusercontent.com/ghostheart5/ghostheart-website/shop-data/catalog.json',{credentials:'omit',referrerPolicy:'no-referrer'})
-    .then(function(r){if(r.ok)return r.json()}).then(render).catch(function(){/* Static catalog remains available. */});
+  fetch('https://raw.githubusercontent.com/ghostheart5/ghostheart-website/shop-data/catalog.json',
+    {credentials:'omit', referrerPolicy:'no-referrer', cache:'no-cache'})
+    .then(r => r.ok ? r.json() : null).then(render).catch(() => {});
 })();
 </script>
 </body>
