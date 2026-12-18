@@ -145,7 +145,11 @@ def check_website(browser, authoritative, width):
             "({root, selector, expected}) => { const current = new Set((" + VISIBLE_JS +
             ")({root, selector})); return current.size === expected.length && expected.every(s => current.has(s)); }",
             arg={'root': ROOT, 'selector': selector, 'expected': sorted(authoritative)}, timeout=20000)
+        page.wait_for_selector('.cols[data-source="fourthwall"]', state='attached')
         links = visible_slugs(page, selector)
+        photos = page.locator('.drop img, .col img').evaluate_all('els => els.map(el => el.src)')
+        if links != [i['slug'] for i in items] or photos != [i['image'] for i in items]:
+            raise ValueError('Shop order or product photos differ from the feed')
         equal_sets(authoritative, set(links), f'GhostHeart Shop at {width}px')
         if len(links) != len(set(links)) or page.locator('#n').inner_text() != str(len(links)):
             raise ValueError('Duplicate product links or incorrect visible count')

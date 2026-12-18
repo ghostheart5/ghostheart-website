@@ -20,13 +20,13 @@ while url:
             raise ValueError('Unexpected redirect')
         page = BeautifulSoup(res.read(), 'html.parser')
     before = len(products)
-    for a in page.select('a[href*="/products/"]'):
+    for a in (page.find('main') or page).select('a[href*="/products/"]'):
         href = urlsplit(urljoin(SHOP, a['href']))
         if href.netloc != urlsplit(SHOP).netloc or not re.fullmatch(r'/products/[a-zA-Z0-9_-]+/?', href.path):
             continue
         slug = href.path.rstrip('/').split('/')[-1]
         item = products.setdefault(slug, {'slug':slug, 'name':slug.replace('-', ' ').title()})
-        img = a.find('img')
+        img = a.select_one('img[data-preview="first"]') or a.find('img')
         if not img and a.parent and len({l['href'] for l in a.parent.select('a[href*="/products/"]')}) == 1:
             img = a.parent.find('img')
         label = a.get_text(' ', strip=True).split('$')[0].strip()
@@ -41,7 +41,7 @@ while url:
                 if '{' in src or '%7B' in src.upper():
                     continue
                 if src.startswith('https://') and host == 'imgproxy.fourthwall.dev':
-                    item['image'] = src
+                    item.setdefault('image', src)
                     break
         if 4 <= len(label) <= 140:
             item['name'] = label
@@ -49,7 +49,7 @@ while url:
         raise ValueError('No new product cards found')
     nxt = page.select_one('a[rel=next], a[aria-label*="next" i][href*="page="], a.pagination__next[href]')
     if not nxt:
-        nxt = next((a for a in page.select('a[href*="page="]') if re.search(r'[?&]page='+str(len(seen)+1)+r'(&|$)',a['href'])), None)
+        nxt = next((a for a in (page.find('main') or page).select('a[href*="page="]') if re.search(r'[?&]page='+str(len(seen)+1)+r'(&|$)',a['href'])), None)
     url = urljoin(url,nxt['href']) if nxt else None
 
 fallback = BeautifulSoup(Path('shop/index.html').read_text(), 'html.parser')
@@ -60,7 +60,7 @@ if not any('image' in p for p in products.values()):
     raise ValueError('No product images, retaining previous data')
 if len(products) < max(1, len(expected)*0.8):
     raise ValueError('Unexpectedly short collection, retaining last published data')
-# Fourthwall exposes a separate share photo for embedding on other websites.
+# Prefer the collection preview. Use the share photo only when the tile lacks an image.
 from concurrent.futures import ThreadPoolExecutor
 import os
 def verify(item):
@@ -72,7 +72,7 @@ def verify(item):
         item['name'] = doc.title.get_text(strip=True).split(' | ')[0][:140]
         meta = doc.select_one('meta[property="og:image"]')
         if meta and meta.get('content','').startswith('https://imgproxy.fourthwall.dev/'):
-            item['image'] = meta['content']
+            item.setdefault('image', meta['content'])
     return item
 
 with ThreadPoolExecutor(max_workers=3) as pool:

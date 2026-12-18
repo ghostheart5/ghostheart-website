@@ -87,6 +87,36 @@ class VerificationTests(unittest.TestCase):
             finally:
                 browser.close()
 
+    @unittest.skipUnless(os.environ.get('SHOP_BROWSER_FIXTURE') == '1', 'Requires Chromium')
+    def test_shop_mirrors_feed(self):
+        from pathlib import Path
+        from playwright.sync_api import sync_playwright
+        from verify_shop_live import FEED, SITE, check_filters
+        html = (Path(__file__).resolve().parents[2] / 'shop/index.html').read_text()
+        url = SITE + '/shop/'
+        with sync_playwright() as pw:
+            executable = os.environ.get('SHOP_CHROMIUM_EXECUTABLE')
+            browser = pw.chromium.launch(executable_path=executable) if executable else pw.chromium.launch(channel='chrome')
+            try:
+                for width in [390, 1440]:
+                    page = browser.new_page(viewport={'width': width, 'height': 850})
+                    page.route('**/*', lambda route: route.abort())
+                    page.route(url, lambda route: route.fulfill(content_type='text/html', body=html))
+                    slugs = ['new-hoodie', 'trans-heart-sticker', 'freedom-belongs-to-everyone-mug-heart']
+                    feed = [dict(item(s), image=f'https://imgproxy.fourthwall.dev/{s}.jpg') for s in slugs]
+                    page.route(FEED, lambda route: route.fulfill(json=feed, headers={'Access-Control-Allow-Origin':'*'}))
+                    page.goto(url)
+                    page.wait_for_selector('.cols[data-source="fourthwall"]', timeout=5000)
+                    selector = 'a.pill[data-type]'
+                    self.assertEqual(visible_slugs(page, selector), slugs)
+                    self.assertEqual(page.locator('.drop img, .col img').evaluate_all('els=>els.map(e=>e.src)'),
+                                     [i['image'] for i in feed])
+                    self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+                    check_filters(page, selector, set(slugs))
+                    page.close()
+            finally:
+                browser.close()
+
     def test_catalog_rejects_missing_or_duplicate_or_bad_image(self):
         for bad in [[], [item('a'), item('a')], [{**item('a'), 'name': ' '}],
                     [{**item('a'), 'image': None}], [{**item('a'), 'image': ' ' + item('a')['image']}],
