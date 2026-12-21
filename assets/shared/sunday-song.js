@@ -76,9 +76,6 @@
     card.id = 'story-' + item.id;
     card.dataset.release = item.date;
     card.querySelector('h3').textContent = item.title;
-    const link = card.querySelector('a');
-    link.href = watchURL(item.id);
-    link.setAttribute('aria-label','Watch ' + item.title);
     const lines = item.lyrics.trim().replace(/\r\n?/g,'\n');
     card.querySelector('blockquote').textContent = lines.split('\n').filter(Boolean).slice(0,2).join('\n');
     card.querySelector('p').textContent = item.story;
