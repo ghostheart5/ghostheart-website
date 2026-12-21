@@ -11,8 +11,8 @@ ALL = ROOT + "/collections/all"
 SITE = "https://www.myghostheart.com"
 FEED = "https://raw.githubusercontent.com/ghostheart5/ghostheart-website/shop-data/catalog.json"
 UA = "GhostHeartStudios-Catalog/1.0"
-FILTERS = {"all", "mug", "beanie"}
-SELECTION = ["freedom-belongs-to-everyone-mug-heart","freedom-belongs-to-everyone-mug-neon","freedom-belongs-to-everyone-mug-street","freedom-belongs-to-everyone-beanie-heart-2","freedom-belongs-to-everyone-beanie-street-2","freedom-belongs-to-everyone-beanie-neon-2"]
+FILTERS = {"all", "tee", "sticker", "mug", "beanie"}
+SELECTION = ["freedom-belongs-to-everyone-eagle-tee","love-beyond-labels-sticker","love-is-not-a-crime-sticker","crescent-watch-sticker","freedom-belongs-to-everyone-mug-heart","freedom-belongs-to-everyone-mug-neon","freedom-belongs-to-everyone-mug-street","freedom-belongs-to-everyone-beanie-heart-2","freedom-belongs-to-everyone-beanie-street-2","freedom-belongs-to-everyone-beanie-neon-2"]
 
 
 def slug_of(href, base=ROOT):
