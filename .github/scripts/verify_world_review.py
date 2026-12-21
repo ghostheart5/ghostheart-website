@@ -47,7 +47,7 @@ assert page("journal/how-we-got-here.html").select_one('meta[http-equiv="refresh
 # Dom, Dec 8 2026 (steel redesign): Films keeps the same six music videos, each with its own link, and the channel.
 # Dec 13 2026: Heart Before Law (LlNwjZnweAA) becomes the featured film for its week; Freedom moves into All Films.
 videos = sorted({a['href'] for a in films.select('a[href^="https://www.youtube.com/watch?v="]')})
-assert [v.split('=')[1] for v in videos] == sorted(['-ZtyZCxKBM8', '9OXkrmGihLk', 'LlNwjZnweAA', 'XfF_B-_ZNxM', 'drIAlxNMWTo', 'l_ftyUginiA', 'z00btt9OHWg']), videos
+assert [v.split('=')[1] for v in videos] == sorted(['-ZtyZCxKBM8', '9OXkrmGihLk', 'LlNwjZnweAA', 'XfF_B-_ZNxM', 'drIAlxNMWTo', 'l_ftyUginiA', 'z00btt9OHWg', 'xTg3u7pfwqc']), videos
 assert films.select_one('a[href="https://www.youtube.com/@GhostHeart-M95RTK"]')
 recordings = page('GhostHeart_Songs.html')
 assert recordings.select_one('meta[http-equiv="refresh"]')['content'] == '0; url=/music/'
@@ -94,6 +94,11 @@ for slug in ['broken-man', 'fatherhood', 'human-after-all', 'love-is-love', 'the
     assert page(f'albums/{slug}/index.html').select_one('meta[http-equiv="refresh"]')['content'] == '0; url=/music/', slug
 # Owner 2026-11-02: Music (/music/) is the one home for the 11 songs; /albums/ only forwards there.
 music = page('music/index.html')
+# Keep the newest weekly film in both Music tabs and the featured player.
+weekly = re.findall(r'from:"[0-9-]+ [0-9:]+", label:"Week [^\n]+?watch\?v=([\w-]+)"', str(home))
+assert weekly and weekly[-1] == films.select_one('.feat[data-from] .player')['data-yt'], weekly
+song_ids = re.findall(r'yt:"([\w-]+)"', str(music))
+assert song_ids and song_ids[0] == weekly[-1] and song_ids.count(weekly[-1]) == 1, song_ids
 assert page('albums/index.html').select_one('meta[http-equiv="refresh"]')['content'] == '0; url=/music/'
 ids = [element['id'] for element in music.select('[id]')]
 assert len(ids) == len(set(ids)), 'Duplicate Music IDs'
