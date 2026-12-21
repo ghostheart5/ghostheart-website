@@ -207,10 +207,33 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   assert.ok(mailchimp.some(body => body.includes('EMAIL=reader%40example.com')), mailchimp.join(' | '));
   await page.close();
 
+  // Approved Music entries must open directly, match their video and keep every sung line.
+  for (const width of [360,1440]) {
+    const lyricPage = await open('/music/#lyrics',width);
+    const cards = lyricPage.locator('#lyrics .song-story');
+    assert.equal(await cards.count(),8);
+    assert.ok(!(await lyricPage.locator('#lyrics').textContent()).includes('\\n'));
+    assert.ok(await lyricPage.locator('#lyrics').isVisible());
+    const counts = [69,48,72,49,45,63,92,42];
+    for (const [i,card] of (await cards.all()).entries()) {
+      assert.equal(await card.locator('a').getAttribute('href'),await lyricPage.locator('#songlist a').nth(i).getAttribute('href'));
+      assert.ok((await card.locator(':scope > p').textContent()).length > 60);
+      await card.locator('summary').click();
+      assert.ok(await card.locator('.words').isVisible());
+      assert.equal(await card.locator('.words p').evaluateAll(ps=>ps.reduce((n,p)=>n+1+p.querySelectorAll('br').length,0)),counts[i]);
+      assert.ok(await lyricPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await card.locator('summary').click();
+    }
+    await lyricPage.locator('#tab-visual').click();
+    await lyricPage.locator('#tab-lyrics').click();
+    assert.ok(await cards.first().isVisible());
+    await lyricPage.close();
+  }
+
   // Two Sundays, a delayed refresh, and an unrelated/future entry.
   const weeklyFeed = 'https://raw.githubusercontent.com/ghostheart5/ghostheart-website/sunday-data/songs.json';
   const releases = [
-    {id:'abc12345678', date:'2026-12-27', title:'Winter & Light'},
+    {id:'abc12345678', date:'2026-12-27', title:'Winter & Light',story:'A story <em>as text</em>',lyrics:'Line one\nLine two\n\nLine three'},
     {id:'xyz12345678', date:'2027-01-03', title:'Second Release'},
     {id:'future12345', date:'2027-01-10', title:'Future Release'}
   ];
@@ -224,6 +247,17 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
     assert.ok((await testPage.locator(selector).first().getAttribute('href')).endsWith('xyz12345678'));
     assert.equal(await testPage.locator('a[href$="future12345"]').count(),0);
     if(path==='/music/') {
+      const stories = testPage.locator('#lyrics .song-story');
+      await testPage.waitForSelector('#story-abc12345678',{state:'attached'});
+      assert.equal(await stories.count(),9);
+      assert.equal(await stories.first().locator('em').count(),0);
+      assert.equal(await stories.first().locator('.words p').count(),2);
+      Object.assign(releases[1],{story:'Second story',lyrics:'Another song\nAnother verse'});
+      await testPage.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+      await testPage.waitForSelector('#story-xyz12345678',{state:'attached'});
+      assert.equal(await stories.count(),10);
+      assert.equal(await stories.first().locator('h3').textContent(),'Second Release');
+      assert.equal(await testPage.locator('#story-future12345').count(),0);
       for(const list of ['#videos','#songlist']){
         assert.equal(await testPage.locator(list+' a').count(),10);
         assert.equal(await testPage.locator(list+' a[href$="abc12345678"]').count(),1);

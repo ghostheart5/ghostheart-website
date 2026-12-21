@@ -68,6 +68,32 @@
       current.replaceWith(next);
     }
   }
+  function addStory(item) {
+    const panel = document.querySelector('#lyrics .catalog');
+    if (!panel || !seen.has(item.id) || typeof item.story !== 'string' || !item.story.trim() ||
+        typeof item.lyrics !== 'string' || !item.lyrics.trim() || document.getElementById('story-' + item.id)) return;
+    const card = panel.querySelector('.song-story').cloneNode(true);
+    card.id = 'story-' + item.id;
+    card.dataset.release = item.date;
+    card.querySelector('h3').textContent = item.title;
+    const link = card.querySelector('a');
+    link.href = watchURL(item.id);
+    link.setAttribute('aria-label','Watch ' + item.title);
+    const lines = item.lyrics.trim().replace(/\r\n?/g,'\n');
+    card.querySelector('blockquote').textContent = lines.split('\n').filter(Boolean).slice(0,2).join('\n');
+    card.querySelector('p').textContent = item.story;
+    card.querySelector('details').open = false;
+    card.querySelector('summary span').textContent = ' · ' + item.title;
+    const words = card.querySelector('.words');
+    words.replaceChildren();
+    for (const stanza of lines.split(/\n\s*\n/)) {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = stanza;
+      words.append(paragraph);
+    }
+    const next = Array.from(panel.querySelectorAll('.song-story')).find(el => !el.dataset.release || el.dataset.release < item.date);
+    panel.insertBefore(card, next || null);
+  }
   async function sync() {
     try {
       const res = await fetch(feed, {cache:'no-cache', credentials:'omit',referrerPolicy:'no-referrer'});
@@ -81,6 +107,10 @@
         add(item, 8+i);
         seen.add(item.id);
         latest = item.date;
+      }
+      // Lyrics can arrive after the public video. Revisit previously seen releases too.
+      if (songs) for (const item of list) {
+        if (item && item.date <= today && typeof item.title === 'string' && item.title.trim()) addStory(item);
       }
     } catch { /* Leave the last rendered release in place. */ }
   }
