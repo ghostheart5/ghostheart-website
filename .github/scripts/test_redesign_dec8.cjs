@@ -216,7 +216,8 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
     assert.ok(await lyricPage.locator('#lyrics').isVisible());
     const counts = [69,48,72,49,45,63,92,42];
     for (const [i,card] of (await cards.all()).entries()) {
-      assert.equal(await card.locator('a').getAttribute('href'),await lyricPage.locator('#songlist a').nth(i).getAttribute('href'));
+      assert.equal(await card.getAttribute('id'),'story-' + (await lyricPage.locator('#songlist a').nth(i).getAttribute('href')).split('v=')[1]);
+      assert.equal(await card.locator('a, video, iframe, embed, object').count(),0);
       assert.ok((await card.locator(':scope > p').textContent()).length > 60);
       await card.locator('summary').click();
       assert.ok(await card.locator('.words').isVisible());
@@ -256,6 +257,7 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
       await testPage.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
       await testPage.waitForSelector('#story-xyz12345678',{state:'attached'});
       assert.equal(await stories.count(),10);
+      assert.equal(await testPage.locator('#lyrics .song-story a, #lyrics video, #lyrics iframe, #lyrics embed, #lyrics object, #lyrics a[href*="youtu"]').count(),0);
       assert.equal(await stories.first().locator('h3').textContent(),'Second Release');
       assert.equal(await testPage.locator('#story-future12345').count(),0);
       for(const list of ['#videos','#songlist']){
