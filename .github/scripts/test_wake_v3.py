@@ -36,10 +36,9 @@ SONG = base64.b64decode('VG8gVGhvc2UgV2hvIFNlcnZlZA==').decode().lower()
 # Dom, Dec 2 2026: "A VETERANS TRIBUTE SHOULD A WEAR THE HEART TAB TOO". The tribute design's Merch card is the one
 # exception: it sits between the VETERANS TRIBUTE MERCH comments (home Merch view and .github/new-home/merch-tribute.part).
 _TRIBUTE = re.compile(r'<!-- VETERANS TRIBUTE MERCH \(Dom, Dec 2, 2026\) -->.*?<!-- /VETERANS TRIBUTE MERCH -->', re.S)
-_home = (ROOT / 'index.html').read_text(encoding='utf-8')
-# Dom, Dec 8 2026 (steel redesign): the tribute merch card moved from the old home's Merch view to the Shop page.
-_home = (ROOT / 'shop/index.html').read_text(encoding='utf-8')
-assert len(_TRIBUTE.findall(_home)) == 1
+# The curated Shop excludes legacy tribute cards. Keep the source archive exception.
+for _path in ('index.html', 'shop/index.html', '.github/redesign-dec8/pages/shop.html.src'):
+    assert not _TRIBUTE.search((ROOT / _path).read_text(encoding='utf-8')), _path
 for _f in ROOT.rglob('*'):
     if _f.is_file() and '.git' not in _f.relative_to(ROOT).parts[:1] and _f.suffix not in ('.png', '.jpg', '.webp', '.mp3', '.mp4', '.pdf', '.ico', '.woff2'):
         _low = _TRIBUTE.sub('', _f.read_bytes().decode('utf-8', 'ignore')).lower()

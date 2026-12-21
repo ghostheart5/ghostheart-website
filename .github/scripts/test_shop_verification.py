@@ -88,10 +88,10 @@ class VerificationTests(unittest.TestCase):
                 browser.close()
 
     @unittest.skipUnless(os.environ.get('SHOP_BROWSER_FIXTURE') == '1', 'Requires Chromium')
-    def test_shop_mirrors_feed(self):
+    def test_shop_curates_feed(self):
         from pathlib import Path
         from playwright.sync_api import sync_playwright
-        from verify_shop_live import FEED, SITE, check_filters
+        from verify_shop_live import FEED, SITE, check_filters, SELECTION
         html = (Path(__file__).resolve().parents[2] / 'shop/index.html').read_text()
         url = SITE + '/shop/'
         with sync_playwright() as pw:
@@ -102,9 +102,9 @@ class VerificationTests(unittest.TestCase):
                     page = browser.new_page(viewport={'width': width, 'height': 850})
                     page.route('**/*', lambda route: route.abort())
                     page.route(url, lambda route: route.fulfill(content_type='text/html', body=html))
-                    slugs = ['new-hoodie', 'trans-heart-sticker', 'freedom-belongs-to-everyone-mug-heart']
+                    slugs = SELECTION
                     feed = [dict(item(s), image=f'https://imgproxy.fourthwall.dev/{s}.jpg') for s in slugs]
-                    page.route(FEED, lambda route: route.fulfill(json=feed, headers={'Access-Control-Allow-Origin':'*'}))
+                    page.route(FEED, lambda route: route.fulfill(json=[item("new-hoodie"), *reversed(feed)], headers={'Access-Control-Allow-Origin':'*'}))
                     page.goto(url)
                     page.wait_for_selector('.cols[data-source="fourthwall"]', timeout=5000)
                     selector = 'a.pill[data-type]'

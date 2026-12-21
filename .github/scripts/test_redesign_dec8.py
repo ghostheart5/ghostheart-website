@@ -51,7 +51,7 @@ for relative, path in PAGES.items():
     assert not re.search(r'\bAI[- ](generated|made)\b|made with AI', text, re.I), relative
     # Dom, Dec 8 2026: professional copy, no swearing.
     assert not re.search(r'\b(shit|hell|damn|fuck)\b', low), relative
-    # The veterans song stays off the site, except the approved tribute merch card on Shop.
+    # The veterans song stays off the site, including the curated Shop.
     rest = TRIBUTE.sub('', raw).lower()
     assert SONG not in rest and SONG.replace(' ', '-') not in rest, relative
     for form in doc.select('form'):
@@ -62,7 +62,7 @@ for relative, path in PAGES.items():
         assert form.select_one('input[name=b_a7ab330423f3b936c48b8d8ba_880e8056a6][tabindex="-1"]'), relative
 
 shop = (ROOT / 'shop/index.html').read_text(encoding='utf-8')
-assert len(TRIBUTE.findall(shop)) == 1, 'the tribute merch card appears once, on Shop'
+assert not TRIBUTE.search(shop), 'Legacy tribute products belong only on Fourthwall'
 
 # The order form keeps the live wiring: a real request saves to the order list through help-form.js.
 start = page('start-a-project/index.html')
