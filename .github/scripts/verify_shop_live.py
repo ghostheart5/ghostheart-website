@@ -11,7 +11,8 @@ ALL = ROOT + "/collections/all"
 SITE = "https://www.myghostheart.com"
 FEED = "https://raw.githubusercontent.com/ghostheart5/ghostheart-website/shop-data/catalog.json"
 UA = "GhostHeartStudios-Catalog/1.0"
-FILTERS = {"all", "tee", "sweat", "beanie", "mug", "sticker", "poster"}
+FILTERS = {"all", "mug", "beanie"}
+SELECTION = ["freedom-belongs-to-everyone-mug-heart","freedom-belongs-to-everyone-mug-neon","freedom-belongs-to-everyone-mug-street","freedom-belongs-to-everyone-beanie-heart-2","freedom-belongs-to-everyone-beanie-street-2","freedom-belongs-to-everyone-beanie-neon-2"]
 
 
 def slug_of(href, base=ROOT):
@@ -140,17 +141,19 @@ def check_website(browser, authoritative, width):
         items = response.json()
         feed_slugs = validate(items)
         equal_sets(authoritative, feed_slugs, 'Live feed vs independent Fourthwall collection')
+        by_slug = {i['slug']: i for i in items}
+        selected = [by_slug[slug] for slug in SELECTION]
         selector = 'a.pill[data-type]'
         page.wait_for_function(
             "({root, selector, expected}) => { const current = new Set((" + VISIBLE_JS +
             ")({root, selector})); return current.size === expected.length && expected.every(s => current.has(s)); }",
-            arg={'root': ROOT, 'selector': selector, 'expected': sorted(authoritative)}, timeout=20000)
+            arg={'root': ROOT, 'selector': selector, 'expected': sorted(SELECTION)}, timeout=20000)
         page.wait_for_selector('.cols[data-source="fourthwall"]', state='attached')
         links = visible_slugs(page, selector)
         photos = page.locator('.drop img, .col img').evaluate_all('els => els.map(el => el.src)')
-        if links != [i['slug'] for i in items] or photos != [i['image'] for i in items]:
+        if links != SELECTION or photos != [i['image'] for i in selected]:
             raise ValueError('Shop order or product photos differ from the feed')
-        equal_sets(authoritative, set(links), f'GhostHeart Shop at {width}px')
+        equal_sets(set(SELECTION), set(links), f'GhostHeart Shop at {width}px')
         if len(links) != len(set(links)) or page.locator('#n').inner_text() != str(len(links)):
             raise ValueError('Duplicate product links or incorrect visible count')
         if page.locator(f'a[href="{ALL}"]:visible').count() != 2:
@@ -179,7 +182,7 @@ def check_website(browser, authoritative, width):
             img.scroll_into_view_if_needed(timeout=10000)
             if not img.evaluate('async img => { await img.decode(); return img.naturalWidth > 0; }'):
                 raise ValueError('Displayed collection image failed')
-        check_filters(page, selector, authoritative)
+        check_filters(page, selector, set(SELECTION))
         navigate(page, SITE + '/')
         if page.locator('a[href*="fourthwall.com/products/"], a.pill[data-type], img.product').count():
             raise ValueError('Merchandise product links appeared on GhostHeart homepage')

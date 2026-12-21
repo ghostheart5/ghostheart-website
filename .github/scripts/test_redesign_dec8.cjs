@@ -167,7 +167,7 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
 
   // Offline fallback, then a delayed refresh while filtering on a phone.
   page = await open('/shop/');
-  const expected = {all:27,tee:6,sweat:5,mug:7,beanie:3,sticker:4,poster:2};
+  const expected = {"all":6,"mug":3,"beanie":3};
   for (const [type,count] of Object.entries(expected)) {
     await page.click('[data-f="'+type+'"]');
     assert.equal(await page.locator('.pill[data-type]:visible').count(),count);
@@ -175,21 +175,25 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   }
   const items = await page.locator('.pill[data-type]').evaluateAll(links =>
     links.map(a => ({slug:a.href.split('/').pop(),name:a.closest('.col,.drop').querySelector('h3').textContent,image:a.closest('.col,.drop').querySelector('img').src})));
-  assert.equal(new Set(items.map(p=>p.slug)).size,27);
+  assert.equal(new Set(items.map(p=>p.slug)).size,6);
+  assert.deepEqual(items.map(i=>i.slug),["freedom-belongs-to-everyone-mug-heart","freedom-belongs-to-everyone-mug-neon","freedom-belongs-to-everyone-mug-street","freedom-belongs-to-everyone-beanie-heart-2","freedom-belongs-to-everyone-beanie-street-2","freedom-belongs-to-everyone-beanie-neon-2"]);
   let release;
   const delayed = new Promise(resolve => {release=resolve});
   await page.route('https://raw.githubusercontent.com/**', async route => {
     await delayed;
-    await route.fulfill({json:[{slug:'new-design-mug',name:'A new design',image:'https://imgproxy.fourthwall.dev/new-design.jpg'},...items,items[0]],
+    await route.fulfill({json:[{slug:'new-design-mug',name:'A new design',image:'https://imgproxy.fourthwall.dev/new-design.jpg'},...items.slice().reverse(),{...items[0],image:'https://imgproxy.fourthwall.dev/updated.jpg'}],
       headers:{'access-control-allow-origin':'*'}});
   });
   await page.reload({waitUntil:'domcontentloaded'});
   await page.click('[data-f="mug"]');
   release();
-  await page.waitForSelector('a[href$="/new-design-mug"]:visible',{timeout:5000});
-  assert.equal(await page.innerText('#n'),'8');
+  await page.waitForSelector('.cols[data-source="fourthwall"]',{state:'attached',timeout:5000});
+  assert.equal(await page.innerText('#n'),'3');
   await page.click('[data-f="all"]');
-  assert.equal(await page.innerText('#n'),'28');
+  assert.equal(await page.innerText('#n'),'6');
+  assert.equal(await page.locator('a[href$="/new-design-mug"]').count(),0);
+  assert.equal(await page.locator('.drop img').getAttribute('src'),'https://imgproxy.fourthwall.dev/updated.jpg');
+  assert.deepEqual(await page.locator('.pill[data-type]').evaluateAll(links=>links.map(a=>a.href.split('/').pop())),items.map(i=>i.slug));
   assert.equal(await page.locator('a[href="https://ghostheart-studios-shop.fourthwall.com/collections/all"]').count(),2);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.close();
