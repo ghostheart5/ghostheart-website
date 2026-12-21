@@ -212,6 +212,7 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
     const lyricPage = await open('/music/#lyrics',width);
     const cards = lyricPage.locator('#lyrics .song-story');
     assert.equal(await cards.count(),8);
+    assert.ok(!(await lyricPage.locator('#lyrics').textContent()).includes('\\n'));
     assert.ok(await lyricPage.locator('#lyrics').isVisible());
     const counts = [69,48,72,49,45,63,92,42];
     for (const [i,card] of (await cards.all()).entries()) {
