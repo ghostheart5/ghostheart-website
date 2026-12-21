@@ -279,5 +279,6 @@ document.querySelectorAll('.player[data-yt]').forEach(function(b){
   });
 });
 </script>
+<script src="/assets/shared/sunday-song.js"></script>
 </body>
 </html>

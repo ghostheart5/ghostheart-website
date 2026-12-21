@@ -285,5 +285,6 @@ document.getElementById('quote-no').textContent = String(qi+1).padStart(2,"0") +
     s += `<rect x="${x}" y="${15-h/2}" width="1.5" height="${h}" fill="#ff3b2f" opacity="${.45+mid*.55}"/>`; }
   w.innerHTML = s; })();
 </script>
+<script src="/assets/shared/sunday-song.js"></script>
 </body>
 </html>

@@ -207,6 +207,38 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   assert.ok(mailchimp.some(body => body.includes('EMAIL=reader%40example.com')), mailchimp.join(' | '));
   await page.close();
 
+  // Two Sundays, a delayed refresh, and an unrelated/future entry.
+  const weeklyFeed = 'https://raw.githubusercontent.com/ghostheart5/ghostheart-website/sunday-data/songs.json';
+  const releases = [
+    {id:'abc12345678', date:'2026-12-27', title:'Winter & Light'},
+    {id:'xyz12345678', date:'2027-01-03', title:'Second Release'},
+    {id:'future12345', date:'2027-01-10', title:'Future Release'}
+  ];
+  for (const path of ['/', '/music/', '/GhostHeart_Videos.html']) {
+    const testPage = await context.newPage();
+    await testPage.clock.setFixedTime(new Date('2027-01-03T22:30:00Z'));
+    await testPage.route(weeklyFeed, route => route.fulfill({json:releases, headers:{'access-control-allow-origin':'*'}}));
+    await testPage.goto(base + path);
+    const selector = path==='/' ? '#week' : path==='/music/' ? '#songlist a' : '.feat:visible a';
+    await testPage.waitForSelector(selector + '[href$="xyz12345678"]',{timeout:6000});
+    assert.ok((await testPage.locator(selector).first().getAttribute('href')).endsWith('xyz12345678'));
+    assert.equal(await testPage.locator('a[href$="future12345"]').count(),0);
+    if(path==='/music/') {
+      for(const list of ['#videos','#songlist']){
+        assert.equal(await testPage.locator(list+' a').count(),10);
+        assert.equal(await testPage.locator(list+' a[href$="abc12345678"]').count(),1);
+        assert.equal(await testPage.locator(list+' a[href$="xyz12345678"]').count(),1);
+      }
+    }
+    if(path==='/GhostHeart_Videos.html'){
+      assert.equal(await testPage.locator('.film:visible').count(),9);
+      assert.equal(await testPage.locator('.film:visible a[href$="xTg3u7pfwqc"]').count(),1);
+      await testPage.click('.feat:visible button');
+      assert.ok((await testPage.locator('.feat:visible iframe').getAttribute('src')).includes('xyz12345678'));
+    }
+    await testPage.close();
+  }
+
   assert.deepEqual(errors, []);
   await browser.close();
   console.log('PASS redesign browser: 20 pages at phone and laptop width, old addresses forward, Quote Vault links, How\'s Your Heart, Deal Vector fixed offers, Axiomara guided steps, Mailchimp signup.');
