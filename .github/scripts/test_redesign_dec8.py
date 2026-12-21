@@ -50,7 +50,20 @@ for relative, path in PAGES.items():
     assert 'prototype' not in low and 'bonus' not in low and 'sunday live' not in low, relative
     assert not re.search(r'\bAI[- ](generated|made)\b|made with AI', text, re.I), relative
     # Dom, Dec 8 2026: professional copy, no swearing.
-    assert not re.search(r'\b(shit|hell|damn|fuck)\b', low), relative
+    # Dec 21: preserve three exact lines from the approved full lyric sheets.
+    # The public copy rule still covers summaries, stories and every other line.
+    copy = low
+    if relative == 'music/index.html':
+        approved_lines = {
+            'story-xTg3u7pfwqc': ['And the whole damn world keeps singing along,'],
+            'story-9OXkrmGihLk': ['Tell me what the hell that makes me!', 'Then why the hell are we still deciding'],
+        }
+        for song_id, lines in approved_lines.items():
+            lyrics = doc.find('article', id=song_id).select_one('details .words')
+            for line in lines:
+                assert list(lyrics.stripped_strings).count(line) == 1, (relative, song_id)
+                copy = copy.replace(line.lower(), '', 1)
+    assert not re.search(r'\b(shit|hell|damn|fuck)\b', copy), relative
     # The veterans song stays off the site, including the curated Shop.
     rest = TRIBUTE.sub('', raw).lower()
     assert SONG not in rest and SONG.replace(' ', '-') not in rest, relative
