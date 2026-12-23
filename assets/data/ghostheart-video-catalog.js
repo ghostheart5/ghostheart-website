@@ -160,29 +160,6 @@ window.GHOSTHEART_VIDEO_CATALOG = Object.freeze([
     "thumbnail": "assets/videos/youtube/JGTwfFrej-M.jpg"
   },
   {
-    "key": "that-aint-holy",
-    "cardId": "film-that-aint-holy",
-    "title": "That Ain't Holy",
-    "videoTitle": "That Ain't Holy | GhostHeart",
-    "provider": "youtube",
-    "youtubeId": "ptYn4vh6DCQ",
-    "description": "Mercy should not check your pockets at the door. A father-and-son story about poverty, dignity, and who gets judged.",
-    "meta": [
-      "You’re Not God",
-      "Lyric video"
-    ],
-    "song": {
-      "label": "Explore the collection",
-      "accessibleLabel": "Explore the collection — That Ain't Holy",
-      "title": "That Ain't Holy",
-      "href": "albums/youre-not-god/index.html#that-aint-holy"
-    },
-    "related": [],
-    "accessibility": "Use the YouTube player CC control for available captions. An approved GhostHeart transcript is not attached here.",
-    "thumbnail": "assets/videos/youtube/pJFJXPAiPto.jpg",
-    "featured": false
-  },
-  {
     "key": "you-cant-change-us-20260906",
     "cardId": "film-you-cant-change-us-20260906",
     "title": "You Can't Change Us — September 6 Version",
@@ -203,31 +180,6 @@ window.GHOSTHEART_VIDEO_CATALOG = Object.freeze([
     "related": [],
     "accessibility": "Use the YouTube player CC control for available captions. An approved GhostHeart transcript is not attached here.",
     "thumbnail": "assets/videos/youtube/oRzkEBDVccM.jpg",
-    "featured": false
-  },
-  {
-    "key": "the-angel-who-made-ghostheart",
-    "cardId": "film-the-angel-who-made-ghostheart",
-    "title": "The Angel Who Made GhostHeart",
-    "videoTitle": "The Angel Who Made GhostHeart | GhostHeart",
-    "provider": "youtube",
-    "youtubeId": "jvHS5j00FL4",
-    "description": "The love that recognized the fire before GhostHeart knew its name.",
-    "meta": [],
-    "song": {
-      "label": "Meet the Angel",
-      "accessibleLabel": "Meet the Angel — The Angel Who Made GhostHeart",
-      "title": "The Angel Who Made GhostHeart",
-      "href": "GhostHeart_Angel.html"
-    },
-    "related": [
-      {
-        "href": "albums/ghosthearts-angel/index.html",
-        "label": "Explore the collection"
-      }
-    ],
-    "accessibility": "Use the YouTube player CC control for available captions. An approved GhostHeart transcript is not attached here.",
-    "thumbnail": "assets/videos/youtube/jvHS5j00FL4.jpg",
     "featured": false
   },
   {
@@ -544,26 +496,6 @@ window.GHOSTHEART_VIDEO_CATALOG = Object.freeze([
     "accessibility": "Use the YouTube player CC control for available captions. An approved GhostHeart transcript is not attached here.",
     "youtubeId": "QkcN_aryYOk",
     "thumbnail": "assets/videos/youtube/QkcN_aryYOk.jpg",
-    "featured": false
-  },
-  {
-    "key": "rebellion",
-    "cardId": "film-rebellion",
-    "title": "Rebellion",
-    "videoTitle": "GhostHeart - Rebellion (Official Music Video) | Love Is Not Rebellion",
-    "youtubeId": "FaT_Ibrs9Y0",
-    "provider": "youtube",
-    "description": "Love doesn’t ask permission to exist.",
-    "meta": [
-      "Official music video"
-    ],
-    "song": {
-      "label": "Explore Love is Love",
-      "href": "albums/love-is-love/index.html#rebellion"
-    },
-    "related": [],
-    "accessibility": "Use the YouTube player CC control for available captions.",
-    "thumbnail": "assets/videos/youtube/FaT_Ibrs9Y0.jpg",
     "featured": false
   },
   {

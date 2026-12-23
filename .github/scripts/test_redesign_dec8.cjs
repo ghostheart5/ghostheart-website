@@ -216,7 +216,13 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
     assert.ok(await lyricPage.locator('#lyrics').isVisible());
     const counts = [69,48,72,49,45,63,92,42];
     for (const [i,card] of (await cards.all()).entries()) {
-      assert.equal(await card.getAttribute('id'),'story-' + (await lyricPage.locator('#songlist a').nth(i).getAttribute('href')).split('v=')[1]);
+      const row = lyricPage.locator('#songlist .row').nth(i);
+      assert.equal(await row.locator('h3').textContent(), (await card.locator('h3').textContent()).toUpperCase());
+      if (await card.getAttribute('id') === 'story-z00btt9OHWg') {
+        assert.equal(await row.locator('a').count(),0);
+      } else {
+        assert.equal(await card.getAttribute('id'),'story-' + (await row.locator('a').getAttribute('href')).split('v=')[1]);
+      }
       assert.equal(await card.locator('a, video, iframe, embed, object').count(),0);
       assert.ok((await card.locator(':scope > p').textContent()).length > 60);
       await card.locator('summary').click();
@@ -225,6 +231,9 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
       assert.ok(await lyricPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await card.locator('summary').click();
     }
+    assert.equal(await lyricPage.locator('#story-z00btt9OHWg').count(),1);
+    assert.equal(await lyricPage.locator('#videos a').count(),7);
+    assert.equal(await lyricPage.locator('[href*="z00btt9OHWg"],[src*="z00btt9OHWg"]').count(),0);
     await lyricPage.locator('#tab-visual').click();
     await lyricPage.locator('#tab-lyrics').click();
     assert.ok(await cards.first().isVisible());
@@ -261,13 +270,13 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
       assert.equal(await stories.first().locator('h3').textContent(),'Second Release');
       assert.equal(await testPage.locator('#story-future12345').count(),0);
       for(const list of ['#videos','#songlist']){
-        assert.equal(await testPage.locator(list+' a').count(),10);
+        assert.equal(await testPage.locator(list+' a').count(),9);
         assert.equal(await testPage.locator(list+' a[href$="abc12345678"]').count(),1);
         assert.equal(await testPage.locator(list+' a[href$="xyz12345678"]').count(),1);
       }
     }
     if(path==='/GhostHeart_Videos.html'){
-      assert.equal(await testPage.locator('.film:visible').count(),9);
+      assert.equal(await testPage.locator('.film:visible').count(),8);
       assert.equal(await testPage.locator('.film:visible a[href$="xTg3u7pfwqc"]').count(),1);
       await testPage.click('.feat:visible button');
       assert.ok((await testPage.locator('.feat:visible iframe').getAttribute('src')).includes('xyz12345678'));

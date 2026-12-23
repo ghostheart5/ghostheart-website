@@ -397,7 +397,7 @@ const SONGS = [
   {title:"Freedom Belongs to Everyone", about:"For Human Rights Day week: the rights you claim don’t disappear when someone else claims them too.", yt:"9OXkrmGihLk"},
   {title:"Why Didn’t You Call",         about:"Released for Grief Awareness Week. For the friend who was hurting, and for everyone still carrying the question.", yt:"drIAlxNMWTo"},
   {title:"Too Small",                   about:"Told through the eyes of a little boy in a house that does not feel safe.", yt:"-ZtyZCxKBM8"},
-  {title:"When It Isn’t Your Kitchen",  about:"It follows a mother whose husband is admired all over town.", yt:"z00btt9OHWg"},
+  {title:"When It Isn’t Your Kitchen",  about:"It follows a mother whose husband is admired all over town."},
   {title:"The Man Beneath the Moon",    about:"Back as a new music video.", yt:"l_ftyUginiA"},
   {title:"The Parts You Hide",          about:"A Country and Americana song, released for Trans Awareness Week.", yt:"XfF_B-_ZNxM"},
 ];
@@ -412,11 +412,11 @@ document.getElementById('songlist').innerHTML = SHOWN.map((s,i) => `
   <div class="row n">
     <span class="num">${i+1}</span>
     <div><h3>${esc(s.title.toUpperCase())}</h3><p>${esc(s.about)}</p></div>
-    <a class="btn sm" href="${watch(s.yt)}" aria-label="Listen to ${esc(s.title)}">LISTEN</a>
+    ${s.yt ? `<a class="btn sm" href="${watch(s.yt)}" aria-label="Listen to ${esc(s.title)}">LISTEN</a>` : ''}
   </div>`).join('');
 
 /* Visual Music: the videos (pictures only) */
-document.getElementById('videos').innerHTML = SHOWN.map(s => `
+document.getElementById('videos').innerHTML = SHOWN.filter(s => s.yt).map(s => `
   <a class="video" href="${watch(s.yt)}" aria-label="Play ${esc(s.title)} on YouTube">
     <img src="https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg" alt="" loading="lazy"><i class="play"></i><span>${esc(s.title.toUpperCase())}</span>
   </a>`).join('');
