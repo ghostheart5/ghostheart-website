@@ -210,10 +210,6 @@ section{margin:0 0 24px}
 <div class="t"><h3>THE MAN BENEATH THE MOON</h3><p>Back as a new music video.</p><a href="https://www.youtube.com/watch?v=l_ftyUginiA">WATCH ON YOUTUBE</a></div>
 </div>
 <div class="film">
-<button aria-label="Play When It Isn’t Your Kitchen" class="player" data-yt="z00btt9OHWg" type="button"><img alt="" src="https://i.ytimg.com/vi/z00btt9OHWg/hqdefault.jpg"/><span class="play"></span></button>
-<div class="t"><h3>WHEN IT ISN’T YOUR KITCHEN</h3><p>It follows a mother whose husband is admired all over town.</p><a href="https://www.youtube.com/watch?v=z00btt9OHWg">WATCH ON YOUTUBE</a></div>
-</div>
-<div class="film">
 <button aria-label="Play Too Small" class="player" data-yt="-ZtyZCxKBM8" type="button"><img alt="" src="https://i.ytimg.com/vi/-ZtyZCxKBM8/hqdefault.jpg"/><span class="play"></span></button>
 <div class="t"><h3>TOO SMALL</h3><p>Told through the eyes of a little boy in a house that does not feel safe.</p><a href="https://www.youtube.com/watch?v=-ZtyZCxKBM8">WATCH ON YOUTUBE</a></div>
 </div>

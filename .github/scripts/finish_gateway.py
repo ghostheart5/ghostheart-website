@@ -68,21 +68,12 @@ def filterbar(label,placeholder):
 def searchable(contents,kind='items'):
  return f'<div data-library data-item-name="{kind}">{contents}</div>'
 
-# Keep film IDs in one source. This supplied Rebellion URL was read live and matched GhostHeart.
+# Retain the recordings and their text, but never restore these unlisted uploads from old album data.
+unlisted_keys={'still','when-it-isnt-your-kitchen','that-aint-holy','the-angel-who-made-ghostheart',
+               'one-heart-many-voices','see-the-good','the-heart-wakes','rebellion'}
 cattext=read('assets/data/ghostheart-video-catalog.js')
 films=json.loads(re.search(r'Object\.freeze\((\[.*\])\);',cattext,re.S)[1])
-if not any(f['key']=='rebellion' for f in films):
- films.append({'key':'rebellion','cardId':'film-rebellion','title':'Rebellion','videoTitle':'GhostHeart – Rebellion (Official Music Video) | Love Is Not Rebellion','youtubeId':'FaT_Ibrs9Y0','provider':'youtube','description':'Love doesn’t ask permission to exist.','meta':['Official music video'],'song':{'label':'Explore Love is Love','href':'albums/love-is-love/index.html#rebellion'},'related':[],'accessibility':'Use the YouTube player CC control for available captions.','thumbnail':'assets/videos/youtube/FaT_Ibrs9Y0.jpg','featured':False})
-thumb=ROOT/'assets/videos/youtube/FaT_Ibrs9Y0.jpg'
-if not thumb.exists():
- try:
-  req=Request('https://i.ytimg.com/vi/FaT_Ibrs9Y0/maxresdefault.jpg',headers={'User-Agent':'GhostHeart website artwork synchronization'})
-  with urlopen(req,timeout=20) as r: payload=r.read(3000000)
-  from io import BytesIO
-  im=Image.open(BytesIO(payload));im.verify();thumb.write_bytes(payload)
- except Exception:
-  # An unavailable thumbnail does not mean an unavailable film. Reuse approved brand art.
-  next(f for f in films if f['key']=='rebellion')['thumbnail']=ART.lstrip('/')
+films=[f for f in films if f['key'] not in unlisted_keys]
 for f in films:
  f['meta']=[m for m in f.get('meta',[]) if 'Versions' not in m and 'spotlight' not in m.lower()]
  if f['key']=='the-man-beneath-the-moon':f['description']='A GhostHeart film about the life behind the name.'
@@ -91,6 +82,7 @@ for f in films:
 # Verified public uploads already used by this site. Keep public titles and
 # recording versions explicit; Cruel reuses the existing approved artwork.
 for key, details in data.get('public_film_repairs', {}).items():
+ if key in unlisted_keys:continue
  existing=next((f for f in films if f['key']==key),None)
  if existing:
   assert existing['youtubeId']==details['youtubeId'], f'Unexpected video change: {key}'
@@ -134,7 +126,7 @@ if not collections['fatherhood']['tracks']:
 for slug,coll in collections.items():
  for t in coll['tracks']:
   if t['id']=='human-too':t['video']='ARCFOZSOC_o'
-  if t['id']=='rebellion':t['video']='FaT_Ibrs9Y0'
+  if t['id'] in unlisted_keys:t['video']=None
   # Retain actual recording links and links into the recording archive, not redundant old watch fragments.
   t['links']=[a for a in t['links'] if 'youtube.com/watch' not in a['url'] and '#watch-' not in a['url']]
  cards='';items=''
@@ -188,6 +180,7 @@ for r in data['recordings']:
  for el in card.select('.record-actions a'):
   el['class']=['g-button' if 'primary' in el.get('class',[]) else 'g-link']
  for related in r.get('related_films',[]):
+  if related['key'] in unlisted_keys:continue
   target=bykey[related['key']]
   href='/GhostHeart_Videos.html#'+target['cardId']
   actions=card.select_one('.record-actions')

@@ -60,11 +60,10 @@ approved_video_ids = {
     'mBAsUNX3vHQ',  # GhostHeart's Oath / Awakening
     'z-FRCpG9vfw',  # I Won't Pretend to Speak for You / You're Not God
     '2SEng4dmgUc',  # Hey Preacher Man / You're Not God
-    'ptYn4vh6DCQ',  # That Ain't Holy / You're Not God
 }
 # The Vault stays a small curated selection. The Films page also includes the
 # existing uploads verified for the October 12 recording-link repairs.
-film_page_video_ids = approved_video_ids | {entry['youtubeId'] for entry in library['public_film_repairs'].values()}
+film_page_video_ids = approved_video_ids | {entry['youtubeId'] for key, entry in library['public_film_repairs'].items() if key != 'rebellion'}
 public_video_ids = set()
 for card in films.select('.g-film[id]'):
     direct = card.select_one('a[href^="https://www.youtube.com/watch?v="]')
@@ -89,7 +88,7 @@ for card in films.select('.g-film[id]'):
     items.append(dict(kind='videos', title=title_text, description=desc_text,
                       href=f"/GhostHeart_Videos.html#{card['id']}", action='Watch the film',
                       search=f"{title_text} {desc_text}", featured=video_id == 'AOCRvtz92JM'))
-assert film_page_video_ids <= public_video_ids and len(public_video_ids) == 24
+assert film_page_video_ids <= public_video_ids and len(public_video_ids) == 21
 assert len(films.select(".g-film[id]")) == len(film_page_video_ids)
 film_intro = films.select_one('main .g-lead')
 if film_intro:
@@ -122,7 +121,7 @@ for index, quote in enumerate(library['quotes'], 1):
     items.append(dict(kind='quotes', title=f"Quote {index:02}", description=quote,
                       href=f"/GhostHeart_Quotes.html#quote-{index:02}", action='View in Quote Vault',
                       search=quote, featured=index == 1))
-assert len(library['quotes']) == 17 and len(items) == 39
+assert len(library['quotes']) == 17 and len(items) == 38
 
 
 def card(item):

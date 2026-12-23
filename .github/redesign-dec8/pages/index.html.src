@@ -241,7 +241,6 @@ const now = centralNow();
 /* ===== FEATURED WEEK: add one line per new week. The newest week whose start time has passed shows. ===== */
 const WEEKS = [
   {from:"2026-11-15 19:00", label:"Week 02 · Trans Awareness Week", title:"The Parts You Hide", link:"https://www.youtube.com/watch?v=XfF_B-_ZNxM"},
-  {from:"2026-11-22 19:00", label:"Week 03 · When It Isn’t Your Kitchen", title:"When It Isn’t Your Kitchen", link:"https://www.youtube.com/watch?v=z00btt9OHWg"},
   {from:"2026-11-29 19:00", label:"Week 04 · Grief Awareness Week", title:"Why Didn’t You Call", link:"https://www.youtube.com/watch?v=drIAlxNMWTo"},
   {from:"2026-12-06 10:00", label:"Week 05 · Human Rights Day week", title:"Freedom Belongs to Everyone", link:"https://www.youtube.com/watch?v=9OXkrmGihLk"},
   {from:"2026-12-13 16:00", label:"Week 06 · Heart Before Law", title:"Heart Before Law", link:"https://www.youtube.com/watch?v=LlNwjZnweAA"},
