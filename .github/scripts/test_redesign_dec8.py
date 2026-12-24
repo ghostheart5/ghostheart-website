@@ -125,7 +125,11 @@ dv = page('apps/deal-vector/index.html')
 demo = page('apps/deal-vector/demo/index.html')
 assert len(dv.select('#free-tool input[type="number"]')) == 6
 assert len(ax.select('#free-tool select')) == 3
+assert ax.select_one('#growth-guide').get_text(strip=True) == 'How to pick a task when your to-do list feels overwhelming'
+assert dv.select_one('#growth-guide').get_text(strip=True) == 'How to calculate resale profit before buying inventory'
 for product in (ax, dv):
+    assert len(product.select('#growth-guide')) == 1
+    assert product.select_one('section[aria-labelledby="growth-guide"] a[href="#free-tool"]')
     assert product.select_one('#free-tool output') and not product.select('#free-tool form')
     assert product.select_one('#free-tool a[href^="https://play.google.com/"]')
 assert dv.select_one('.hero a[href="/apps/deal-vector/demo/"]') and dv.select_one('#how #run')

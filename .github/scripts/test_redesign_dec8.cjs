@@ -57,14 +57,32 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   await page.waitForFunction(() => document.getElementById('answer').textContent.trim().length > 0);
   await page.close();
 
-  function verifyPlay(href, expected, surface) {
+  function verifyPlay(href, expected, surface, source = 'myghostheart') {
     const u = new URL(href), p = new URL(expected);
     assert.equal(u.origin + u.pathname, p.origin + p.pathname);
     assert.equal(u.searchParams.get('id'), p.searchParams.get('id'));
     const campaign = (expected.endsWith('flipmath') ? 'deal-vector' : 'axiomara') + '_' + surface;
     assert.equal(u.searchParams.get('utm_campaign'), campaign);
-    assert.equal(u.searchParams.get('utm_source'), 'myghostheart');
+    assert.equal(u.searchParams.get('utm_source'), source);
+    assert.equal(new URLSearchParams(u.searchParams.get('referrer')).get('utm_source'), source);
     assert.equal(new URLSearchParams(u.searchParams.get('referrer')).get('utm_campaign'), campaign);
+  }
+  // Growth outreach sources survive the public website-to-Play handoff, while unknown tags do not.
+  for (const [tag,source] of [['brownjefferson','brownjefferson'],['thriftandtell','thriftandtell'],
+    ['dpoisn','dpoisn'],['launchingnext','launchingnext'],['getindieapps','getindieapps'],
+    ['appbrain','appbrain'],['alternativeto','alternativeto'],['handdaily','handdaily'],
+    ['toolhype','toolhype'],['talmyn','talmyn'],['resaleroadmap','resaleroadmap'],
+    ['internal_qa','myghostheart'],['unknown@example.test','myghostheart']]) {
+    const isolated = await browser.newContext();
+    const tagged = await isolated.newPage();
+    await tagged.route(/^https:\/\//, route=>route.fulfill({status:200,contentType:'text/html',body:'<title>external</title>'}));
+    for (const [slug,id] of [['axiomara','com.ghostheart5.chronospark'],['deal-vector','com.ghostheart.flipmath']]) {
+      await tagged.goto(base+'/apps/'+slug+'/?utm_source='+encodeURIComponent(tag));
+      const href = await tagged.locator('a[href^="https://play.google.com/store/apps/details?"]').first().getAttribute('href');
+      const surface = new URL(href).searchParams.get('utm_campaign').split('_').at(-1);
+      verifyPlay(href,'https://play.google.com/store/apps/details?id='+id,surface,source);
+    }
+    await isolated.close();
   }
   // Apps directory: store, direct walkthrough and product details stay with the right app.
   for (const width of [320, 390, 1280]) {
@@ -319,3 +337,4 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   await browser.close();
   console.log('PASS redesign browser: 20 pages at phone and laptop width, old addresses forward, Quote Vault links, How\'s Your Heart, Deal Vector fixed offers, Axiomara guided steps, Mailchimp signup.');
 })().catch(e => { console.error(e); process.exit(1); });
+
