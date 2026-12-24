@@ -71,6 +71,7 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   for (const [tag,source] of [['brownjefferson','brownjefferson'],['thriftandtell','thriftandtell'],
     ['dpoisn','dpoisn'],['launchingnext','launchingnext'],['getindieapps','getindieapps'],
     ['appbrain','appbrain'],['alternativeto','alternativeto'],['handdaily','handdaily'],
+    ['toolhype','toolhype'],['talmyn','talmyn'],['resaleroadmap','resaleroadmap'],
     ['internal_qa','myghostheart'],['unknown@example.test','myghostheart']]) {
     const isolated = await browser.newContext();
     const tagged = await isolated.newPage();
@@ -336,3 +337,4 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   await browser.close();
   console.log('PASS redesign browser: 20 pages at phone and laptop width, old addresses forward, Quote Vault links, How\'s Your Heart, Deal Vector fixed offers, Axiomara guided steps, Mailchimp signup.');
 })().catch(e => { console.error(e); process.exit(1); });
+
