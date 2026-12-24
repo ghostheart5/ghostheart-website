@@ -120,10 +120,14 @@ assert not ax_demo.select('form, input, textarea, select, [contenteditable]')
 for loader in ('ghostheart-ga-loader', 'ghostheart-metricool-loader', 'gh-commercial-analytics'):
     assert len(ax_demo.select('#' + loader)) == 1, loader
 
-# The public demo offers a single fixed example. Custom entries belong to the app.
+# The guided demo stays fixed. The separate web calculator accepts local input.
 dv = page('apps/deal-vector/index.html')
 demo = page('apps/deal-vector/demo/index.html')
-assert not dv.select('form#calc, #dv-tool, input[type="number"], script[src*="calculator.js"]')
+assert len(dv.select('#free-tool input[type="number"]')) == 6
+assert len(ax.select('#free-tool select')) == 3
+for product in (ax, dv):
+    assert product.select_one('#free-tool output') and not product.select('#free-tool form')
+    assert product.select_one('#free-tool a[href^="https://play.google.com/"]')
 assert dv.select_one('.hero a[href="/apps/deal-vector/demo/"]') and dv.select_one('#how #run')
 assert demo.select_one('link[rel="canonical"]')['href'] == 'https://www.myghostheart.com/apps/deal-vector/demo/'
 assert demo.select_one('a[href="/apps/deal-vector/"]') and demo.select_one('a[href="/GhostHeart_Privacy.html"]')

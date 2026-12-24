@@ -161,6 +161,10 @@ h1{font-size:2.1rem;margin:8px 0 10px}
     </a>
     <span class="tag">Interactive demo</span>
   </header>
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:10px 0;font:600 14px/1.5 system-ui">
+<a style="color:inherit" href="/apps/deal-vector/#free-tool">Free resale profit calculator</a>
+<a style="color:inherit" href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">Google Play · $2.99 US ↗</a>
+</div>
   <div class="stage">
     <section>
       <nav class="progress" id="pages" aria-label="Walkthrough steps"></nav>

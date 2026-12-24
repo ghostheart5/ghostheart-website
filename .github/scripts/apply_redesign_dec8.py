@@ -103,6 +103,10 @@ def main() -> None:
                 tags.append(loader)
         if not any('name="description"' in t for t in tags):
             tags.insert(1, f'<meta name="description" content="{DESCRIPTIONS[name]}">')
+        tool_descriptions = {'axiomara.html': 'Choose a task that fits your time and energy. Get one free next step in your browser, then plan your day in Axiomara for Android.', 'deal-vector.html': 'Calculate resale profit, selling fees and break-even price in your browser. Save deals and compare offers offline with Deal Vector for Android.'}
+        if name in tool_descriptions:
+            tags = [re.sub(r'content="[^"]*"', 'content="' + tool_descriptions[name] + '"', tag)
+                    if 'name="description"' in tag or 'property="og:description"' in tag else tag for tag in tags]
         new = rewrite_links(new)
         new = re.sub(r'(<p class="legal">[^<]*GhostHeart Studios)(?=</p>)', r'\1™', new, count=1)
         # Every page links the site privacy notice from its footer (analytics are disclosed there).

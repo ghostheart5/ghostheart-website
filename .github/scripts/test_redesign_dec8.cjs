@@ -57,6 +57,15 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   await page.waitForFunction(() => document.getElementById('answer').textContent.trim().length > 0);
   await page.close();
 
+  function verifyPlay(href, expected, surface) {
+    const u = new URL(href), p = new URL(expected);
+    assert.equal(u.origin + u.pathname, p.origin + p.pathname);
+    assert.equal(u.searchParams.get('id'), p.searchParams.get('id'));
+    const campaign = (expected.endsWith('flipmath') ? 'deal-vector' : 'axiomara') + '_' + surface;
+    assert.equal(u.searchParams.get('utm_campaign'), campaign);
+    assert.equal(u.searchParams.get('utm_source'), 'myghostheart');
+    assert.equal(new URLSearchParams(u.searchParams.get('referrer')).get('utm_campaign'), campaign);
+  }
   // Apps directory: store, direct walkthrough and product details stay with the right app.
   for (const width of [320, 390, 1280]) {
     page = await open('/apps/', width);
@@ -67,7 +76,7 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
     ]) {
       const links = page.locator('section[aria-labelledby="' + slug.replace('-', '') + '"] .actions');
       const product = '/apps/' + slug + '/';
-      assert.equal(await links.locator('a').first().getAttribute('href'), 'https://play.google.com/store/apps/details?id=' + id);
+      verifyPlay(await links.locator('a').first().getAttribute('href'), 'https://play.google.com/store/apps/details?id=' + id, 'directory');
       assert.equal(await links.getByText('LEARN MORE').getAttribute('href'), product);
       const demo = links.getByRole('link', {name: 'Try demo for ' + app});
       assert.equal(await demo.getAttribute('href'), product + 'demo/');
@@ -80,12 +89,25 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
     await page.close();
   }
 
-  // Deal Vector keeps personal estimates in the Android app.
+  // Check the local estimate, then the fixed walkthrough.
   for (const width of [320, 390, 1280]) {
     page = await open('/apps/deal-vector/', width);
     const play = 'https://play.google.com/store/apps/details?id=com.ghostheart.flipmath';
-    assert.equal(await page.locator('.hero a.btn').first().getAttribute('href'), play);
-    assert.equal(await page.locator('#calc, input[type=number]').count(), 0);
+    verifyPlay(await page.locator('.hero a.btn').first().getAttribute('href'), play, 'product');
+    verifyPlay(await page.locator('#free-tool a').getAttribute('href'), play, 'tool');
+    await page.evaluate(() => { window.recorded = []; window.gtag = (...args) => window.recorded.push(args); });
+    const result = page.locator('#free-tool output');
+    assert.match(await result.innerText(), /loss \$0\.80/);
+    await page.getByLabel('Sale price ($)').fill('35');
+    assert.match(await result.innerText(), /profit \$5\.50/);
+    await page.getByLabel('Selling fee (%)').fill('100');
+    assert.match(await result.innerText(), /below 100%/);
+    await page.getByText('Reset example',{exact:true}).click();
+    assert.deepEqual(await page.evaluate(() => window.recorded.filter(a => a[1] === 'gh_dv_tool' || a[2]?.action_type === 'tool_result')), [
+      ['event','commercial_navigation',{action_type:'tool_result',app_slug:'deal-vector'}], ['event','gh_dv_tool']
+    ]);
+    assert.match(await result.innerText(), /28\.89/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await page.getByRole('link', {name: /Try the interactive demo/i}).first().click();
     await page.waitForURL(base + '/apps/deal-vector/demo/');
     await page.locator('#pages button[aria-current="step"]').waitFor();
@@ -107,7 +129,7 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
       }
       if (step === 6) {
         assert.ok(await page.locator('#purchase a').isVisible());
-        assert.equal(await page.locator('#purchase a').getAttribute('href'), play);
+        verifyPlay(await page.locator('#purchase a').getAttribute('href'), play, 'demo');
       }
       await page.click('#next');
     }
@@ -122,7 +144,16 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
   for (const [width, sample] of [[320, 0], [390, 1], [1280, 2]]) {
     page = await open('/apps/axiomara/', width);
     const store = 'https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark';
-    assert.equal(await page.locator('.hero a.btn').first().getAttribute('href'), store);
+    verifyPlay(await page.locator('.hero a.btn').first().getAttribute('href'), store, 'product');
+    await page.evaluate(() => { window.recorded = []; window.gtag = (...args) => window.recorded.push(args); });
+    await page.locator('[data-choose]').click();
+    await page.locator('[data-smaller]').click();
+    assert.deepEqual(await page.evaluate(() => window.recorded.filter(a => a[1] === 'gh_ax_tool' || a[2]?.action_type === 'tool_result')), [
+      ['event','commercial_navigation',{action_type:'tool_result',app_slug:'axiomara'}], ['event','gh_ax_tool']
+    ]);
+    assert.match(await page.locator('#free-tool output').innerText(), /One minute/);
+    verifyPlay(await page.locator('#free-tool a').getAttribute('href'), store, 'tool');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await page.locator('.hero a[href="/apps/axiomara/demo/"]').click();
     await page.waitForURL(base + '/apps/axiomara/demo/');
     await page.locator('#tasks button').first().waitFor();
@@ -157,7 +188,7 @@ const PAGES = ['/', '/music/', '/apps/', '/here-to-help/', '/shop/', '/GhostHear
     await next('Mark sample step complete');
     assert.equal(await page.locator('#title').innerText(), 'Task completed');
     assert.ok(await page.locator('#finish a').isVisible());
-    assert.equal(await page.locator('#finish a').getAttribute('href'), store);
+    verifyPlay(await page.locator('#finish a').getAttribute('href'), store, 'demo');
     await page.click('#restart');
     assert.equal(await page.locator('#next').innerText(), 'Get a suggestion');
     await page.click('.return');

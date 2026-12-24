@@ -181,6 +181,7 @@ section{margin:0 0 20px}
 <p class="meta">ANDROID · FREE PLANNING TOOLS · OPTIONAL IN-APP PURCHASES</p>
 <div class="actions">
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark">GET IT ON GOOGLE PLAY</a>
+<a class="btn ghost" href="/apps/axiomara/#free-tool">What should I do next?</a>
 <a class="btn ghost" href="/apps/axiomara/demo/" aria-label="Try demo for Axiomara">TRY DEMO</a>
 <a class="btn ghost" href="axiomara.html">LEARN MORE</a>
 </div>
@@ -206,6 +207,7 @@ section{margin:0 0 20px}
 <p class="meta">ANDROID · $2.99 IN THE US · ONE-TIME PURCHASE</p>
 <div class="actions">
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">GET IT ON GOOGLE PLAY</a>
+<a class="btn ghost" href="/apps/deal-vector/#free-tool">Free resale profit calculator</a>
 <a class="btn ghost" href="/apps/deal-vector/demo/" aria-label="Try demo for Deal Vector">TRY DEMO</a>
 <a class="btn ghost" href="deal-vector.html">LEARN MORE</a>
 </div>

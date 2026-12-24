@@ -1,0 +1,16 @@
+#free-tool{scroll-margin-top:90px;color:#f5f4f2;background:linear-gradient(120deg,#202326,#0c0e10 65%);border:1px solid #606367;border-top:3px solid #e33832;padding:clamp(15px,3vw,32px);font:16px/1.45 system-ui,sans-serif}
+#free-tool h2{font:700 clamp(22px,3vw,30px)/1.15 var(--serif);margin:0 0 10px;letter-spacing:.01em}
+#free-tool p{font:inherit;color:#d4d6da;margin:8px 0 15px}
+#free-tool .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:12px}
+#free-tool label{font:600 14px/1.5 system-ui,sans-serif;min-width:0}
+#free-tool :is(input,select,button){color:#fff;background:#101215;border:1px solid #80858a;border-radius:5px;padding:10px 11px;font:16px/1.3 system-ui,sans-serif;min-height:46px}
+#free-tool :is(input,select){display:block;width:100%;margin-top:5px}
+#free-tool :is(input,select,button,a):focus-visible{outline:3px solid #fff;outline-offset:3px}
+#free-tool button{cursor:pointer;margin:12px 6px 0 0;font-weight:600;background:#90221e}
+#free-tool button:hover{background:#af2d27}
+#free-tool output{display:block;border-left:3px solid #9aafc3;background:#0b0d10;padding:12px 15px;margin-top:16px;overflow-wrap:anywhere}
+#free-tool output strong{display:block;font-size:21px;margin-bottom:4px;color:#97edc9}
+#free-tool output[data-loss] strong{color:#ffad9f}
+#free-tool small{display:block;font-size:13px;color:#c0c4cb;margin:12px 0}
+#free-tool a{font:600 16px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;color:#fff}
+@media(max-width:450px){#free-tool .fields{grid-template-columns:1fr 1fr}#free-tool select{padding:6px 1px}#free-tool label:has(select){grid-column:1/-1}}

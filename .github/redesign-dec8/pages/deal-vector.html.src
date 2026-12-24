@@ -4,7 +4,9 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Deal Vector | GhostHeart Studios</title>
+<title>Free resale profit calculator | Deal Vector</title>
+<link rel="stylesheet" href="/assets/shared/app-tools.css">
+<script defer src="/assets/shared/app-tools.js"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&amp;display=swap" rel="stylesheet"/>
@@ -169,9 +171,10 @@ dialog button{position:absolute;top:6px;right:6px;width:36px;height:36px;border:
 <img alt="" src="https://www.myghostheart.com/assets/portfolio/deal-vector-icon.png"/>
 <div><h1 class="metal">DEAL VECTOR</h1><p class="tag">See what a resale deal could earn before you buy.</p></div>
 </div>
-<p class="intro">Standing in a thrift aisle with a price tag in your hand? Try five offers on a sample jacket, then use the Android app to check your own costs, selling fees and break-even price.</p>
+<p class="intro">Try your own numbers here. The Android app also lets you save calculations, compare offers and check deals offline.</p>
 <div class="row">
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">GET IT ON GOOGLE PLAY</a>
+<a class="btn ghost" href="#free-tool">Free resale profit calculator</a>
 <a class="btn ghost" href="/apps/deal-vector/demo/">TRY THE INTERACTIVE DEMO</a>
 </div>
 <p class="price" style="margin:10px 0 0">ANDROID · $2.99 IN THE US · ONE-TIME PURCHASE</p>
@@ -179,6 +182,23 @@ dialog button{position:absolute;top:6px;right:6px;width:36px;height:36px;border:
 <div class="hero-art"><img alt="" src="img/dv-hero.jpg"/></div>
 </div>
 <!-- INSIDE -->
+<section id="free-tool" data-app="deal-vector" aria-labelledby="tool-title">
+<h2 id="tool-title">Free resale profit calculator</h2>
+<p>Would you take $28 for a jacket you bought for $20? Change the example to check your own offer. All amounts are in US dollars.</p>
+<div class="fields">
+<label>You paid ($)<input type="number" required min="0" max="1000000" step="0.01" inputmode="decimal" value="20"></label>
+<label>Sale price ($)<input type="number" required min="0" max="1000000" step="0.01" inputmode="decimal" value="28"></label>
+<label>You pay to ship ($)<input type="number" required min="0" max="1000000" step="0.01" inputmode="decimal" value="6"></label>
+<label>Other costs ($)<input type="number" required min="0" max="1000000" step="0.01" inputmode="decimal" value="0"></label>
+<label>Selling fee (%)<input type="number" required min="0" max="99.99" step="0.01" inputmode="decimal" value="10"></label>
+<label>Fixed fee ($)<input type="number" required min="0" max="1000000" step="0.01" inputmode="decimal" value="0"></label>
+</div>
+<output aria-live="polite">After $6 shipping and a 10% selling fee, a $28 sale loses $0.80. At $35 you keep $5.50.</output>
+<button type="button">Reset example</button>
+<small>Profit equals sale price minus purchase cost, shipping, other costs and fees. The percentage applies to the sale price. Break-even rounds up to the next cent when needed. Enter your own marketplace rate. Your numbers stay in this tab.</small>
+<noscript><p>Enable JavaScript for an interactive result.</p></noscript>
+<a href="https://play.google.com/store/apps/details?id=com.ghostheart.flipmath">Save deals offline in Deal Vector · $2.99 US on Android ↗</a>
+</section>
 <section aria-labelledby="inside">
 <div class="sec-head"><h2 id="inside">INSIDE DEAL VECTOR</h2></div>
 <div class="panel inside">
