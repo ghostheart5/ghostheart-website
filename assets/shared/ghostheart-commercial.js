@@ -14,12 +14,12 @@
   const demo = appAt(location.pathname, '/demo/');
   const product = appAt(location.pathname, '/');
   // Forward only a known channel, never a visitor's query string or input.
-  const channels = ['instagram','facebook','tiktok','youtube','linkedin','reddit','pinterest','x','bluesky','producthunt','google','bing'];
+  const channels = ['instagram','facebook','tiktok','youtube','linkedin','reddit','pinterest','x','bluesky','producthunt','google','bing','launchingnext','brownjefferson','thriftandtell','dpoisn','getindieapps','appbrain','alternativeto','handdaily'];
   let channel = 'myghostheart';
   try {
     const incoming = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
     const host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
-    const known = channels.find(c => host === c+'.com' || host.endsWith('.'+c+'.com'));
+    const known = channels.find(c => host === c+'.com' || host.endsWith('.'+c+'.com') || host === c+'.net' || host.endsWith('.'+c+'.net'));
     const key = 'gh.app.channel';
     const candidate = channels.includes(incoming) ? incoming : known || (host === 't.co' ? 'x' : '');
     if (candidate) channel = candidate;
