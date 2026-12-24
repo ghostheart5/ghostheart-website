@@ -55,6 +55,6 @@ assert.deepEqual(JSON.parse(vault.match(/var Q=(\[.*?\]);/s)[1]), quotes);
 assert(fs.readFileSync('start/index.html','utf8').includes('content="0; url=/"'));
 const films=fs.readFileSync('GhostHeart_Videos.html','utf8');
 // Dom, Nov 8 2026: older songs (Cruel included) are off the site; Films points to The Heart Wakes premiere.
-// Dec 8 2026 redesign: The Heart Wakes film is the #hw section.
-assert(!films.includes('id="film-cruel"') && films.includes('id="hw"'));
-console.log('PASS: 32 timezone/boundary cases, unchanged 17 quotes, quote links, same 17 lines on the Quote Vault page; Films still has The Heart Wakes premiere.');
+// Dom, Dec 24 2026: The Heart Wakes video is unlisted, so its #hw section is off Films until the video is public again.
+assert(!films.includes('id="film-cruel"') && !films.includes('id="hw"'));
+console.log('PASS: 32 timezone/boundary cases, unchanged 17 quotes, quote links, same 17 lines on the Quote Vault page; older songs and the unlisted Heart Wakes film stay off Films.');
