@@ -4,7 +4,9 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Axiomara | GhostHeart Studios</title>
+<title>What should I do next? | Free task picker by Axiomara</title>
+<link rel="stylesheet" href="/assets/shared/app-tools.css">
+<script defer src="/assets/shared/app-tools.js"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&amp;display=swap" rel="stylesheet"/>
@@ -201,6 +203,7 @@ dialog button{position:absolute;top:6px;right:6px;width:36px;height:36px;border:
 <p class="intro">When several things need doing, tell Axiomara how much time you have and how you feel. It helps you choose one task you can start. If the task still feels too big, ask for a smaller step.</p>
 <div class="row">
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark">GET IT ON GOOGLE PLAY</a>
+<a class="btn ghost" href="#free-tool">What should I do next?</a>
 <a class="btn ghost" href="/apps/axiomara/demo/">TRY THE INTERACTIVE DEMO</a>
 </div>
 <p class="price" style="margin:10px 0 0">ANDROID · FREE PLANNING TOOLS · OPTIONAL IN-APP PURCHASES</p>
@@ -208,6 +211,20 @@ dialog button{position:absolute;top:6px;right:6px;width:36px;height:36px;border:
 <div class="hero-art"><img alt="" src="img/ax-hero.jpg"/></div>
 </div>
 <!-- INSIDE -->
+<section id="free-tool" data-app="axiomara" aria-labelledby="tool-title">
+<h2 id="tool-title">What should I do next?</h2>
+<p>Choose what needs attention. Get one manageable first step, even on a low-energy day.</p>
+<div class="fields">
+<label>What’s waiting?<select><option value="home">Housework</option><option value="work">Work or school</option><option value="messages">Messages</option><option value="errands">Errands</option></select></label>
+<label>Time available<select><option value="0">1 minute</option><option value="1" selected>5 minutes</option><option value="2">15+ minutes</option></select></label>
+<label>Energy today<select><option value="0">Low</option><option value="1" selected>Some</option><option value="2">Plenty</option></select></label>
+</div>
+<button type="button" data-choose>Pick my next step</button><button type="button" data-smaller hidden>Make it smaller</button>
+<output aria-live="polite">Choose a task above or try the example.</output>
+<small>This free picker uses preset suggestions. Your choices stay in this tab. No account or AI credits needed.</small>
+<noscript><p>Enable JavaScript for an interactive result.</p></noscript>
+<a href="https://play.google.com/store/apps/details?id=com.ghostheart5.chronospark">Plan your day in Axiomara · Free on Android ↗</a>
+</section>
 <section aria-labelledby="inside">
 <div class="sec-head"><h2 id="inside">INSIDE AXIOMARA</h2></div>
 <div class="panel inside">

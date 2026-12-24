@@ -12,6 +12,32 @@
     return '';
   }
   const demo = appAt(location.pathname, '/demo/');
+  const product = appAt(location.pathname, '/');
+  // Forward only a known channel, never a visitor's query string or input.
+  const channels = ['instagram','facebook','tiktok','youtube','linkedin','reddit','pinterest','x','bluesky','producthunt','google','bing'];
+  let channel = 'myghostheart';
+  try {
+    const incoming = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
+    const host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+    const known = channels.find(c => host === c+'.com' || host.endsWith('.'+c+'.com'));
+    const key = 'gh.app.channel';
+    const candidate = channels.includes(incoming) ? incoming : known || (host === 't.co' ? 'x' : '');
+    if (candidate) channel = candidate;
+    else if (host === 'myghostheart.com' && channels.includes(sessionStorage.getItem(key))) channel = sessionStorage.getItem(key);
+    if (channel === 'myghostheart') sessionStorage.removeItem(key);
+    else sessionStorage.setItem(key, channel);
+  } catch (_) { /* Links work without session storage. */ }
+  for (const link of document.querySelectorAll('a[href^="https://play.google.com/store/apps/details?"]')) {
+    const url = new URL(link.href);
+    const app = apps.get(url.searchParams.get('id'));
+    if (!app || url.searchParams.has('referrer')) continue;
+    const surface = link.closest('#free-tool') ? 'tool' : demo ? 'demo' : product ? 'product' : 'directory';
+    const tags = new URLSearchParams({utm_source:channel,utm_medium:'referral',utm_campaign:app+'_'+surface});
+    for (const [k,v] of tags) url.searchParams.set(k,v);
+    url.searchParams.set('referrer',tags.toString());
+    link.href = url.href;
+  }
+  const milestones = {tool_result:'tool',app_store_visit:'play',demo_engaged:'demo',demo_final_view:'finish'};
   function track(action, app) {
     try {
       if (typeof window.gtag !== 'function') return;
@@ -19,9 +45,12 @@
       if (app) fields.app_slug = app;
       if (demo) fields.from_demo = 'yes';
       window.gtag('event', 'commercial_navigation', fields);
+      // Separate event names let Work HQ use standard GA4 dimensions with no custom definitions.
+      if (app && milestones[action]) window.gtag('event','gh_'+(app === 'axiomara' ? 'ax' : 'dv')+'_'+milestones[action]);
     } catch (_) { /* tracking must never interfere with navigation */ }
   }
 
+  if (product) document.addEventListener('gh-tool-result', () => track('tool_result', product), {once:true});
   // Use existing walkthrough state, including keyboard navigation. A jump to
   // the last step is a final view, not proof that every step was completed.
   if (demo && 'MutationObserver' in window) {
