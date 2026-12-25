@@ -175,7 +175,7 @@ section{margin:0 0 24px}
 <section aria-labelledby="fp">
 <div class="sec-head"><h2 id="fp">FEATURED PROJECT</h2></div>
 <div class="panel featured">
-<img alt="" src="img/work-featured.jpg"/>
+<img alt="" src="/assets/redesign-dec8/img/work-featured.webp" srcset="/assets/redesign-dec8/img/work-featured-720.webp 720w, /assets/redesign-dec8/img/work-featured.webp 1096w" sizes="(max-width:640px) 92vw, 560px" fetchpriority="high"/>
 <div class="txt">
 <h3 class="metal">MYGHOSTHEART.COM</h3>
 <span class="chip">WEBSITE / DESIGN &amp; DEVELOPMENT</span>
@@ -190,19 +190,19 @@ section{margin:0 0 24px}
 <div class="sec-head"><h2 id="wb">WHAT I CAN BUILD</h2></div>
 <div class="services">
 <a class="svc" href="portfolio.html#website">
-<img alt="" src="img/work-web.jpg"/>
+<img alt="" src="img/work-web.jpg" loading="lazy"/>
 <div class="t"><h3>WEBSITES &amp; DIGITAL EXPERIENCES</h3><p>Give your idea a clear home online.</p><span class="go">SEE AN EXAMPLE</span></div>
 </a>
 <a class="svc" href="apps.html">
-<img alt="" src="img/work-apps.jpg"/>
+<img alt="" src="img/work-apps.jpg" loading="lazy"/>
 <div class="t"><h3>APPS &amp; PRODUCT DESIGN</h3><p>Turn a useful idea into a product people can understand.</p><span class="go">SEE THE APPS</span></div>
 </a>
 <a class="svc" href="portfolio.html#worksite">
-<img alt="" src="img/work-space.jpg"/>
+<img alt="" src="img/work-space.jpg" loading="lazy"/>
 <div class="t"><h3>CONNECTED WORKSPACES &amp; PLAYBOOKS</h3><p>Give your work a place to run, and a clear way to repeat it.</p><span class="go">INSIDE THE WORKSITE</span></div>
 </a>
 <a class="svc" href="portfolio.html#video">
-<img alt="" src="img/work-video.jpg"/>
+<img alt="" src="img/work-video.jpg" loading="lazy"/>
 <div class="t"><h3>VIDEO &amp; LAUNCH CREATIVE</h3><p>Build a visual story with a clear idea, a strong opening, and a reason to keep watching.</p><span class="go">SEE A VIDEO PROJECT</span></div>
 </a>
 </div>

@@ -11,6 +11,10 @@ from pathlib import Path
 import json
 import re
 import shutil
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from site_fonts import local_fonts
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / '.github/redesign-dec8'
@@ -129,7 +133,7 @@ def main() -> None:
         if name in tool_descriptions:
             tags = [re.sub(r'content="[^"]*"', 'content="' + tool_descriptions[name] + '"', tag)
                     if 'name="description"' in tag or 'property="og:description"' in tag else tag for tag in tags]
-        new = rewrite_links(new)
+        new = local_fonts(rewrite_links(new))
         new = re.sub(r'(<p class="legal">[^<]*GhostHeart Studios)(?=</p>)', r'\1™', new, count=1)
         # Every page links the site privacy notice from its footer (analytics are disclosed there).
         if name != 'privacy.html':

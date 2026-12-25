@@ -12,6 +12,10 @@ from pathlib import Path
 import html
 import re
 import shutil
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from site_fonts import local_fonts
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / '.github/showcase-dec9'
@@ -50,6 +54,7 @@ def main() -> None:
         slug = url.strip('/').split('/')[-1]
         picture = f'{SITE}{IMG_URL}{slug}.jpg' if slug != 'showcase' else f'{SITE}{IMG_URL}thaw-records.jpg'
         if name == 'showcase.html':
+            page = local_fonts(page)
             for src_name, public in STEEL_LINKS.items():
                 for quote in ('"', "'"):
                     page = page.replace(f'href={quote}{src_name}#', f'href={quote}{public}#')
