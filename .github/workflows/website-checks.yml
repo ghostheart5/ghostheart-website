@@ -9,15 +9,31 @@ permissions:
   contents: read
 jobs:
   validate:
+    timeout-minutes: 20
     runs-on: ubuntu-24.04  # Playwright 1.55.1 cannot install on ubuntu-latest (26.04) as of Nov 14 2026
     env:
       GHOSTHEART_JOURNAL_BUILD_NOW: ${{ (github.head_ref == 'codex/cruel-reading-release-20261010' || github.ref_name == 'codex/cruel-reading-release-20261010') && '2026-10-11T00:00:00Z' || '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - name: Install fixed generator dependencies
         run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0 beautifulsoup4==4.13.5 lxml==6.1.1
       - name: Build the single complete website pipeline
         run: python3 .github/scripts/build_site.py
+      - name: Check that the published pages match their sources
+        run: |
+          # A Journal post or Passage that just came due changes these by itself. Say so, but don't block other work.
+          if [ -n "$(git status --porcelain -- journal passages sitemap.xml)" ]; then
+            git status --short -- journal passages sitemap.xml
+            echo "::warning::A dated Journal post or Passage has come due, or these pages do not match their sources."
+          fi
+          rest=(. ':!.github' ':!journal' ':!passages' ':!sitemap.xml')
+          if [ -n "$(git status --porcelain -- "${rest[@]}")" ]; then
+            git status --short -- "${rest[@]}"
+            echo "::error::These published pages do not match the sources in .github/. Run python3 .github/scripts/build_site.py and commit the result."
+            exit 1
+          fi
       - name: Validate generated site tree
         run: python3 .github/scripts/validate_site.py
       - name: Verify reviewed content and campaign boundaries
@@ -39,7 +55,7 @@ jobs:
           node .github/scripts/test_featured_quote.cjs
       - name: Install browser for local page checks
         run: |
-          npm install --prefix /tmp/gh-browser --no-audit --no-fund playwright@1.55.1
+          npm install --prefix /tmp/gh-browser --no-audit --no-fund playwright@1.55.1 axe-core@4.14.1
           /tmp/gh-browser/node_modules/.bin/playwright install --with-deps chromium
       - name: Check key pages in a browser without external requests
         env:
@@ -51,3 +67,4 @@ jobs:
           node .github/scripts/test_redesign_dec8.cjs
           node .github/scripts/test_help_orders.cjs
           node .github/scripts/test_size_caps.cjs
+          node .github/scripts/test_site_quality.cjs

@@ -1,0 +1,58 @@
+name: Site health (weekly)
+# Every Monday: do the links to other websites still work, and is the site still fast?
+# A failed run makes GitHub email the repository owner. Read-only, and it never blocks a merge.
+on:
+  schedule:
+    - cron: "23 13 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/site-health.yml
+      - .github/scripts/lighthouse_budget.cjs
+permissions:
+  contents: read
+concurrency:
+  group: site-health-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  links:
+    # Other websites being down or changed says nothing about a pull request, so this runs weekly or by hand only.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: List the pages in the sitemap
+        id: pages
+        run: |
+          files=$(grep -o 'myghostheart.com/[^<]*' sitemap.xml | sed -E 's#^myghostheart.com/##; s#(^|/)$#\1index.html#' | tr '\n' ' ')
+          ls $files > /dev/null
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+      # 401, 403, 429 and 999 mean the site turns robots away (Instagram, LinkedIn), not that the link is broken.
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: true
+          args: >-
+            --no-progress --root-dir "${{ github.workspace }}" --scheme https --scheme http --max-retries 1 --timeout 20
+            --accept 200..=299,401,403,429,999
+            --exclude '^https://(www\.)?myghostheart\.com' --exclude 'list-manage\.com' --exclude 'supabase\.co'
+            --exclude '^https://fonts\.(googleapis|gstatic)\.com/?$'
+            ${{ steps.pages.outputs.files }}
+  speed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: npm install --prefix /tmp/lh --no-audit --no-fund lighthouse@13.9.1
+      - name: Measure key pages
+        env:
+          LIGHTHOUSE_BIN: /tmp/lh/node_modules/.bin/lighthouse
+        run: |
+          python3 -m http.server 8765 > /tmp/server.log 2>&1 &
+          trap 'kill %1' EXIT
+          sleep 1
+          node .github/scripts/lighthouse_budget.cjs

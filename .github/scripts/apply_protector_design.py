@@ -42,14 +42,14 @@ def header(route):
         if label == 'Find Support': attrs += ' class="support"'
         links.append(f'<a href="{href}"{attrs}>{label}</a>')
     return fragment(f'''<header class="top gh-top"><div class="wrap">
-      <a class="logo" href="/#home" aria-label="GhostHeart Studios home"><img src="/assets/wake-v3/img/logo.png" alt="GhostHeart Studios" width="126" height="46"></a>
+      <a class="logo" href="/#home" aria-label="GhostHeart Studios home"><img src="/assets/wake-v3/img/logo.webp" alt="GhostHeart Studios" width="126" height="46"></a>
       <button class="menu-btn" id="{button_id}" aria-controls="{nav_id}" aria-expanded="false" type="button">Menu</button>
       <nav class="{'nav' if home else 'menu'}" id="{nav_id}" aria-label="Main">{''.join(links)}</nav>
     </div></header>''')
 
 def footer():
     return fragment('''<footer class="gh-footer"><div class="gh-footer-inner">
-      <div class="gh-signature"><img src="/assets/wake-v3/img/logo.png" alt="GhostHeart Studios" width="126" height="46"><p>Real stories. Real people. Same heart.</p><small>© 2026 GhostHeart Studios</small></div>
+      <div class="gh-signature"><img src="/assets/wake-v3/img/logo.webp" alt="GhostHeart Studios" width="126" height="46"><p>Real stories. Real people. Same heart.</p><small>© 2026 GhostHeart Studios</small></div>
       <nav aria-label="Explore"><a href="/#story">GhostHeart</a><a href="/#vault">The Vault</a><a href="/here-to-help/">Work with GhostHeart</a><a href="/GhostHeart_Projects.html">Portfolio</a><a href="/#merch">Merch</a><a href="/GhostHeart_Resources.html">Find Support</a></nav>
       <nav aria-label="Stories and music"><a href="/wake-the-heart/">Wake the Heart</a><a href="/music/">Music</a><a href="/GhostHeart_Videos.html">Films</a><a href="/GhostHeart_Quotes.html">Quotes</a><a href="/GhostHeart_Version_Mission.html">The Mission</a><a href="/journal/">Behind the Songs</a></nav>
       <nav aria-label="Follow GhostHeart"><a href="https://www.youtube.com/@GhostHeart-M95RTK">YouTube</a><a href="https://www.tiktok.com/@ghosthearted1">TikTok</a><a href="https://www.instagram.com/ghostheart131517/">Instagram</a><a href="https://open.spotify.com/artist/68OskMXP10WmzJPexLzRc7">Spotify</a><a href="/follow/">Every channel</a><a href="/GhostHeart_Privacy.html">Privacy</a></nav>
@@ -81,9 +81,12 @@ def add_chrome(doc,route):
         old.getparent().replace(old,footer())
     if not doc.xpath('//body/footer'):
         body.append(footer())
-    body.append(fragment(f'<link rel="stylesheet" href="/assets/redesign/core.css?v={revision("/assets/redesign/core.css")}">'))
-    body.append(fragment(f'<link rel="stylesheet" href="/assets/redesign/pages.css?v={revision("/assets/redesign/pages.css")}">'))
-    body.append(fragment(f'<link rel="stylesheet" href="/assets/redesign/december-review.css?v={revision("/assets/redesign/december-review.css")}">'))
+    # This design brings its own fonts, and its sheets load last in the head so the page never repaints in the old look.
+    for font in doc.xpath('//link[contains(@href, "fonts.googleapis.com") or contains(@href, "fonts.gstatic.com")]'):
+        font.getparent().remove(font)
+    head.append(fragment(f'<link rel="stylesheet" href="/assets/redesign/core.css?v={revision("/assets/redesign/core.css")}">'))
+    head.append(fragment(f'<link rel="stylesheet" href="/assets/redesign/pages.css?v={revision("/assets/redesign/pages.css")}">'))
+    head.append(fragment(f'<link rel="stylesheet" href="/assets/redesign/december-review.css?v={revision("/assets/redesign/december-review.css")}">'))
     return doc
 
 def home_edits(doc):

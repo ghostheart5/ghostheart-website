@@ -45,7 +45,7 @@ footer{padding:34px 0;color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}*{transition:none!important}}
 </style></head><body>
 <div class="notice">Automation concept by <a href="https://www.myghostheart.com" target="_blank" rel="noopener">GhostHeart Studios™</a>. Thaw Records and its customers are made up. This is a simulation: no messages are sent.</div>
-<div class="wrap">
+<div class="wrap"><main>
 <header><div><div class="logo" aria-hidden="true">THAW<span>THAW</span></div><h1>A week at the counter, handled</h1>
 <p>Five small automations take the routine work off the owner. Anything that spends money, books time or speaks for the shop in public waits for the owner's approval.</p></div>
 <div class="clock"><div class="day" id="day" aria-live="polite"></div><button class="btn go" id="step" type="button">Next day</button><button class="btn" id="all" type="button">Run the week</button><button class="btn" id="reset" type="button">Start over</button></div></header>
@@ -56,7 +56,7 @@ footer{padding:34px 0;color:var(--mute);font-size:14px}
 <div class="col"><h2>Your approvals</h2><div id="appr"></div><div id="decided"></div></div>
 </div>
 <div class="log"><h2>What happened</h2><ol id="log" aria-live="polite"></ol></div>
-<footer>A business automation concept designed and built by GhostHeart Studios. The shop, customers, records and numbers are made up; minutes saved uses an example of 3 minutes per routine job. In a real build the drafts would go to the shop's own text and email tools, only after the owner turns each automation on.</footer>
+</main><footer>A business automation concept designed and built by GhostHeart Studios. The shop, customers, records and numbers are made up; minutes saved uses an example of 3 minutes per routine job. In a real build the drafts would go to the shop's own text and email tools, only after the owner turns each automation on.</footer>
 </div>
 <script>
 const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

@@ -93,8 +93,8 @@ section{margin:0 0 18px}
 .cat img{width:100%;height:128px;object-fit:cover;transition:transform .3s}
 .cat:hover img{transform:scale(1.04)}
 .cat .t{padding:10px 22px 16px;background:linear-gradient(180deg,rgba(10,11,13,.4),#0b0c0e 30%)}
-.cat h3{margin:0;font:600 22px/1 var(--serif);letter-spacing:.1em;color:var(--silver)}
-.cat h3::after{content:"";display:block;width:62px;height:2px;margin:6px 0 4px;background:var(--crimson-hi)}
+.cat h2{margin:0;font:600 22px/1 var(--serif);letter-spacing:.1em;color:var(--silver)}
+.cat h2::after{content:"";display:block;width:62px;height:2px;margin:6px 0 4px;background:var(--crimson-hi)}
 .cat p{margin:0;font-size:16px;line-height:1.25;color:var(--text)}
 .cat::after{content:"";position:absolute;right:-1px;bottom:-1px;width:26px;height:26px;border-right:2px solid var(--crimson);border-bottom:2px solid var(--crimson);filter:drop-shadow(0 0 4px var(--crimson-hi))}
 
@@ -102,7 +102,7 @@ section{margin:0 0 18px}
 button.cat{cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%}
 .cat[aria-selected="true"]{border-color:var(--crimson-hi);box-shadow:0 0 0 1px var(--crimson),0 0 22px rgba(255,59,47,.45)}
 .cat[aria-selected="false"] img{filter:grayscale(.4) brightness(.7)}
-.cat[aria-selected="true"] h3::after{width:100%;box-shadow:0 0 8px var(--crimson-hi)}
+.cat[aria-selected="true"] h2::after{width:100%;box-shadow:0 0 8px var(--crimson-hi)}
 [hidden]{display:none!important}
 .tabpanel{margin-top:18px}
 .panel-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 4px 14px}
@@ -222,15 +222,15 @@ button.cat{cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%}
 <div aria-label="Music" class="cats" role="tablist">
 <button aria-controls="original" aria-selected="true" class="cat" id="tab-original" role="tab">
 <img alt="" src="/assets/redesign-dec8/img/cat-original.jpg"/>
-<div class="t"><h3>ORIGINAL MUSIC</h3><p>Songs, albums, and releases created through GhostHeart Studios.</p></div>
+<div class="t"><h2>ORIGINAL MUSIC</h2><p>Songs, albums, and releases created through GhostHeart Studios.</p></div>
 </button>
 <button aria-controls="lyrics" aria-selected="false" class="cat" id="tab-lyrics" role="tab">
 <img alt="" src="/assets/redesign-dec8/img/cat-lyrics-heart.jpg"/>
-<div class="t"><h3>LYRICS &amp; STORIES</h3><p>The words, and the thoughts behind the songs.</p></div>
+<div class="t"><h2>LYRICS &amp; STORIES</h2><p>The words, and the thoughts behind the songs.</p></div>
 </button>
 <button aria-controls="visual" aria-selected="false" class="cat" id="tab-visual" role="tab">
 <img alt="" src="/assets/redesign-dec8/img/cat-visual.jpg"/>
-<div class="t"><h3>VISUAL MUSIC</h3><p>Music videos and cinematic films from GhostHeart Studios.</p></div>
+<div class="t"><h2>VISUAL MUSIC</h2><p>Music videos and cinematic films from GhostHeart Studios.</p></div>
 </button>
 </div>
 <!-- TAB 1: ORIGINAL MUSIC -->
