@@ -47,7 +47,7 @@ footer{background:var(--char);color:#c3c9cc;padding:36px 0;font-size:15px}footer
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);visibility:hidden;background:var(--char);color:var(--smoke);padding:10px 18px;border-radius:999px;transition:transform .25s;z-index:9}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 @media (max-width:900px){.hero,.list{grid-template-columns:1fr}.art{justify-self:center;margin-bottom:46px}.kit{grid-template-columns:1fr 1fr}
- .tl{grid-template-columns:1fr}.tl::before{left:9px;right:auto;width:2px;height:auto;top:0;bottom:0}.tl li{padding:0 0 26px 40px}.tl .pip{top:4px}
+ .list>*{min-width:0}.tl{grid-template-columns:1fr}.tl::before{left:9px;right:auto;width:2px;height:auto;top:0;bottom:0}.tl li{padding:0 0 26px 40px}.tl .pip{top:4px}
  .tour li{grid-template-columns:90px 1fr}.tour .tag{grid-column:2}.count{gap:16px}.count div{font-size:40px}}
 @media (max-width:560px){.kit{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -65,7 +65,7 @@ footer{background:var(--char);color:#c3c9cc;padding:36px 0;font-size:15px}footer
 <meta name="ghostheart-design" content="showcase-dec9">
 </head><body>
 <div class="notice">Campaign concept by <a href="/showcase/" target="_blank" rel="noopener">GhostHeart Studios™</a>. Mosswater, Cedar Smoke and the tour are made up.</div>
-<div class="wrap"><div class="hero"><div><div class="band">MOSSWATER</div><h1>Cedar Smoke</h1>
+<main><div class="wrap"><div class="hero"><div><div class="band">MOSSWATER</div><h1>Cedar Smoke</h1>
 <p class="out">The new album. Out <b>January 22, 2027</b>.</p>
 <div class="count" id="count" aria-live="off"></div>
 <div class="acts"><button class="btn fill" id="presave" type="button" aria-pressed="false">Pre-save the album</button><a class="btn" href="#tour" style="text-decoration:none">See tour dates</a></div>
@@ -80,7 +80,7 @@ footer{background:var(--char);color:#c3c9cc;padding:36px 0;font-size:15px}footer
 <section><div class="wrap list"><div><h2 style="font-size:clamp(40px,5vw,64px)">First to hear it</h2><p>Lyrics, early tickets and one letter from the band on release day. Nothing else.</p></div>
 <div><form id="sub" novalidate><label for="em" style="position:absolute;left:-9999px">Email</label><input id="em" type="email" placeholder="you@example.com" autocomplete="off"><button class="btn fill" type="submit">Sign me up</button></form>
 <p class="msg" id="submsg" role="status"></p></div></div></section>
-<footer><div class="wrap">A creative campaign concept designed and built by <a href="/showcase/" target="_blank" rel="noopener">GhostHeart Studios™</a>. Mosswater, Cedar Smoke, the venues and the tour are made up. The preview tune is generated in your browser. The sign-up form is a demo and saves nothing.</div></footer>
+</main><footer><div class="wrap">A creative campaign concept designed and built by <a href="/showcase/" target="_blank" rel="noopener">GhostHeart Studios™</a>. Mosswater, Cedar Smoke, the venues and the tour are made up. The preview tune is generated in your browser. The sign-up form is a demo and saves nothing.</div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);const REL=new Date('2027-01-22T00:00');

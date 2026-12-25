@@ -139,12 +139,14 @@ a{color:inherit} img{display:block;max-width:100%}
   .hero::before{background:linear-gradient(180deg,#060708 0%,#060708 55%,rgba(6,7,8,.4) 100%)}
   .hero-copy{padding-bottom:100px}
   .hero h1{width:auto}
-  .info{grid-template-columns:1fr}
+  .info{grid-template-columns:minmax(0,1fr)}
+  .week{grid-template-columns:auto minmax(0,1fr) 78px}
   .tiles{grid-template-columns:1fr 1fr;gap:10px}
   .tile span{font-size:15px;letter-spacing:.14em;padding:22px 0 10px}
   .tile span i{width:80px;margin-top:6px}
   .social{padding:14px 0 4px}
 }
+@media (max-width:360px){.week h2{white-space:normal}}
 .work-end{max-width:640px;margin:0 auto 34px}
 </style>
 <link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script></head>

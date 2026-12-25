@@ -8,6 +8,7 @@ and each page keeps the old page's canonical address, description, share tags an
 Runs last in build_site.py, so no earlier step rewrites these pages.
 """
 from pathlib import Path
+import json
 import re
 import shutil
 
@@ -65,6 +66,18 @@ def head_tags(old: str) -> list[str]:
     return found
 
 
+def site_data(home: str) -> str:
+    """Search-engine description of the studio. Profile links are read from the Home footer, so they cannot drift."""
+    social = re.search(r'<div class="social".*?</div>', home, re.S).group(0)
+    site = 'https://www.myghostheart.com/'
+    data = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': site + '#studio', 'name': 'GhostHeart Studios', 'url': site,
+         'logo': site + 'icon-512.png', 'sameAs': re.findall(r'href="(https://[^"]+)"', social)},
+        {'@type': 'WebSite', '@id': site + '#website', 'name': 'GhostHeart Studios', 'url': site,
+         'publisher': {'@id': site + '#studio'}}]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
+
+
 def rewrite_links(html: str) -> str:
     for name, (_, url) in PAGES.items():
         for quote in ('"', "'"):
@@ -103,6 +116,15 @@ def main() -> None:
                 tags.append(loader)
         if not any('name="description"' in t for t in tags):
             tags.insert(1, f'<meta name="description" content="{DESCRIPTIONS[name]}">')
+        if name == 'apps.html' and not any('property="og:image"' in t for t in tags):
+            tags += [f'<meta content="https://www.myghostheart.com{url}" property="og:url">',
+                     '<meta content="website" property="og:type"/>', '<meta content="GhostHeart" property="og:site_name"/>',
+                     '<meta content="Apps | GhostHeart Studios" property="og:title"/>',
+                     f'<meta content="{DESCRIPTIONS[name]}" property="og:description"/>',
+                     '<meta content="https://www.myghostheart.com/assets/story/ghostheart-share-1200x630.jpg" property="og:image"/>',
+                     '<meta content="summary_large_image" name="twitter:card"/>']
+        if name == 'index.html':
+            tags.append(site_data(new))
         tool_descriptions = {'axiomara.html': 'Choose a task that fits your time and energy. Get one free next step in your browser, then plan your day in Axiomara for Android.', 'deal-vector.html': 'Calculate resale profit, selling fees and break-even price in your browser. Save deals and compare offers offline with Deal Vector for Android.'}
         if name in tool_descriptions:
             tags = [re.sub(r'content="[^"]*"', 'content="' + tool_descriptions[name] + '"', tag)

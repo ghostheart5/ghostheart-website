@@ -127,7 +127,7 @@ a{color:inherit} img{display:block;max-width:100%}
   .hero::before{background:linear-gradient(180deg,#060708 0%,#060708 58%,rgba(6,7,8,.35) 100%)}
   .hero-copy{padding-bottom:92px}
   .rows{gap:10px}
-  .row{grid-template-columns:1fr}
+  .row{grid-template-columns:minmax(0,1fr)}
   .art{order:-1;height:170px}
   .row .txt{padding:4px 6px 6px}
   .row p.lead{font-size:16px}
@@ -136,6 +136,7 @@ a{color:inherit} img{display:block;max-width:100%}
   .next{grid-template-columns:1fr;gap:10px}
   .social{padding:14px 0 4px}
 }
+@media (max-width:360px){.row h2{gap:8px;font-size:16px;letter-spacing:.06em}}
 </style>
 <link href="/assets/shared/library-v3.css" rel="stylesheet"/><script defer="" src="/assets/shared/library-v3.js"></script><link rel="canonical" href="https://www.myghostheart.com/GhostHeart_Projects.html">
 <meta content="https://www.myghostheart.com/GhostHeart_Projects.html" property="og:url">

@@ -241,3 +241,7 @@ html body.newlook.gh-refresh[data-page="support"] .gh-support #resources .resour
   html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero:not(#_) { grid-template-columns: minmax(0,1fr); }
   html body:not(#gh-legacy-a):not(#gh-legacy-b):not(#gh-legacy-c) #gm .gm-hero-art img { aspect-ratio: 16/9; max-height: 200px !important; }
 }
+/* Readable button text and finger-sized footer links (WCAG AA, Dec 25 2026). */
+body.gh-refresh .reading-toggle{color:#fff!important}
+.gh-footer nav{gap:0}
+.gh-footer nav a{display:inline-flex;align-items:center;min-height:24px}

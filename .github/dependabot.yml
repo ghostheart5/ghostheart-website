@@ -1,0 +1,10 @@
+# Monthly pull request when a GitHub Action we use has a newer version. It never merges by itself.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
