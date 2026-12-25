@@ -14,13 +14,18 @@ for Dom's approval.
 2. Wait for the green check, then merge it. The old version is back in a few minutes.
 
 ## Go back to a known good version
-Each saved version is a tag named `production-YYYY-MM-DD`. To restore one, on a new branch:
+Save a version by making a GitHub release with a tag named `production-YYYY-MM-DD` on `main`.
+To restore one, on a new branch:
 
     git fetch origin main --tags
     git switch -c restore-site origin/main
     git restore --source production-YYYY-MM-DD --staged --worktree .
+    git restore --source origin/main --staged --worktree .github/workflows .github/scripts/test_site_quality.cjs .github/scripts/lighthouse_budget.cjs .github/DEPLOY_AND_RECOVER.md
     git commit -m "Restore the site to production-YYYY-MM-DD"
     git push -u origin restore-site
+
+The third command keeps today's safety rules. Do not skip it: versions from before December 26, 2026 have a
+Saturday job that pushes to `main` without approval.
 
 Open the pull request and merge it once the check is green. History is kept, so this can be undone too.
 

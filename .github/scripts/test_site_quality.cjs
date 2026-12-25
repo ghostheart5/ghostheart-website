@@ -45,7 +45,13 @@ pages.push('/404.html');
     page.on('pageerror', e => problems.push(`${url} at ${width}px: script error: ${e.message}`));
     page.on('response', r => { if (r.status() >= 400) problems.push(`${url}: ${r.status()} for ${r.url().replace(base, '')}`); });
     await page.goto(base + url, {waitUntil: 'load'});
-    await page.evaluate(() => document.fonts.ready.then(() => true));
+    // Ask for every picture, including the ones lower down, and undo clipping that would hide sideways overflow.
+    await page.evaluate(async () => {
+      for (const img of document.images) img.loading = 'eager';
+      await Promise.all([...document.images].map(img => img.complete || new Promise(done => { img.onload = img.onerror = done; })));
+      await document.fonts.ready;
+    });
+    await page.addStyleTag({content: 'html,body{overflow-x:visible!important}'});
     const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     if (size[0] > size[1]) problems.push(`${url} at ${width}px: scrolls sideways (${size[0]}px wide)`);
     if (width === 390) {

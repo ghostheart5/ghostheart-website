@@ -45,7 +45,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "Release Passages scheduled for $(TZ=America/Chicago date '+%a %b %-d, %Y %-I:%M %p %Z')"
-          # Already waiting for approval with the same pages: say nothing twice.
-          if git fetch --depth=1 origin passages-release && git diff --quiet FETCH_HEAD HEAD; then echo "Already waiting for approval."; exit 0; fi
-          git push --force origin HEAD:refs/heads/passages-release
-          gh issue create --title "A Passage is ready for your approval" --body "The new Passage is built and checked. Nothing is live yet. To publish it, open this link, create the pull request, and merge it when the checks pass: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...passages-release?expand=1"
+          title="A Passage is ready for your approval"
+          if git fetch --depth=1 origin passages-release && git diff --quiet FETCH_HEAD HEAD; then
+            echo "The same pages are already on passages-release."
+          else
+            git push --force origin HEAD:refs/heads/passages-release
+          fi
+          # One open notice at a time. A notice that failed to post is posted on the next run.
+          open=$(gh issue list --state open --limit 200 --json title --jq "[.[] | select(.title == \"$title\")] | length")
+          if [ "$open" != "0" ]; then echo "Already waiting for approval."; exit 0; fi
+          gh issue create --title "$title" --body "The new Passage is built and checked. Nothing is live yet. To publish it, open this link, create the pull request, and merge it when the checks pass: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...passages-release?expand=1 If the pull request shows no checks, close it and reopen it. Close this issue after merging."

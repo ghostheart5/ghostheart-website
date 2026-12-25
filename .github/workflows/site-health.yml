@@ -33,7 +33,7 @@ jobs:
         with:
           fail: true
           args: >-
-            --no-progress --scheme https --scheme http --max-retries 3 --timeout 30
+            --no-progress --root-dir "${{ github.workspace }}" --scheme https --scheme http --max-retries 1 --timeout 20
             --accept 200..=299,401,403,429,999
             --exclude '^https://(www\.)?myghostheart\.com' --exclude 'list-manage\.com' --exclude 'supabase\.co'
             --exclude '^https://fonts\.(googleapis|gstatic)\.com/?$'

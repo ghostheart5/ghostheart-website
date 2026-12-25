@@ -23,8 +23,14 @@ jobs:
         run: python3 .github/scripts/build_site.py
       - name: Check that the published pages match their sources
         run: |
-          if [ -n "$(git status --porcelain -- . ':!.github')" ]; then
-            git status --short -- . ':!.github'
+          # A Journal post or Passage that just came due changes these by itself. Say so, but don't block other work.
+          if [ -n "$(git status --porcelain -- journal passages sitemap.xml)" ]; then
+            git status --short -- journal passages sitemap.xml
+            echo "::warning::A dated Journal post or Passage has come due, or these pages do not match their sources."
+          fi
+          rest=(. ':!.github' ':!journal' ':!passages' ':!sitemap.xml')
+          if [ -n "$(git status --porcelain -- "${rest[@]}")" ]; then
+            git status --short -- "${rest[@]}"
             echo "::error::These published pages do not match the sources in .github/. Run python3 .github/scripts/build_site.py and commit the result."
             exit 1
           fi
