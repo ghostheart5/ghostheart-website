@@ -5,9 +5,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Work with GhostHeart | GhostHeart Studios</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet"/>
+<link rel="preload" href="/assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Cinzel';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/cinzel.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/cinzel.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/cinzel.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/cormorant-garamond.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url('/assets/fonts/cormorant-garamond-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 /* ===== GhostHeart design tokens (same as Home, Music, Apps) ===== */
 :root{
@@ -188,7 +192,7 @@ section{margin:0 0 24px}
 <section aria-labelledby="fp">
 <div class="sec-head"><h2 id="fp">FEATURED PROJECT</h2></div>
 <div class="panel featured">
-<img alt="" src="/assets/redesign-dec8/img/work-featured.jpg"/>
+<img alt="" src="/assets/redesign-dec8/img/work-featured.webp" srcset="/assets/redesign-dec8/img/work-featured-720.webp 720w, /assets/redesign-dec8/img/work-featured.webp 1096w" sizes="(max-width:640px) 92vw, 560px" fetchpriority="high"/>
 <div class="txt">
 <h3 class="metal">MYGHOSTHEART.COM</h3>
 <span class="chip">WEBSITE / DESIGN &amp; DEVELOPMENT</span>
@@ -203,19 +207,19 @@ section{margin:0 0 24px}
 <div class="sec-head"><h2 id="wb">WHAT I CAN BUILD</h2></div>
 <div class="services">
 <a class="svc" href="/GhostHeart_Projects.html#website">
-<img alt="" src="/assets/redesign-dec8/img/work-web.jpg"/>
+<img alt="" src="/assets/redesign-dec8/img/work-web.jpg" loading="lazy"/>
 <div class="t"><h3>WEBSITES &amp; DIGITAL EXPERIENCES</h3><p>Give your idea a clear home online.</p><span class="go">SEE AN EXAMPLE</span></div>
 </a>
 <a class="svc" href="/apps/">
-<img alt="" src="/assets/redesign-dec8/img/work-apps.jpg"/>
+<img alt="" src="/assets/redesign-dec8/img/work-apps.jpg" loading="lazy"/>
 <div class="t"><h3>APPS &amp; PRODUCT DESIGN</h3><p>Turn a useful idea into a product people can understand.</p><span class="go">SEE THE APPS</span></div>
 </a>
 <a class="svc" href="/GhostHeart_Projects.html#worksite">
-<img alt="" src="/assets/redesign-dec8/img/work-space.jpg"/>
+<img alt="" src="/assets/redesign-dec8/img/work-space.jpg" loading="lazy"/>
 <div class="t"><h3>CONNECTED WORKSPACES &amp; PLAYBOOKS</h3><p>Give your work a place to run, and a clear way to repeat it.</p><span class="go">INSIDE THE WORKSITE</span></div>
 </a>
 <a class="svc" href="/GhostHeart_Projects.html#video">
-<img alt="" src="/assets/redesign-dec8/img/work-video.jpg"/>
+<img alt="" src="/assets/redesign-dec8/img/work-video.jpg" loading="lazy"/>
 <div class="t"><h3>VIDEO &amp; LAUNCH CREATIVE</h3><p>Build a visual story with a clear idea, a strong opening, and a reason to keep watching.</p><span class="go">SEE A VIDEO PROJECT</span></div>
 </a>
 </div>
