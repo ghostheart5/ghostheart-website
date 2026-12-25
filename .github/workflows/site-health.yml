@@ -16,6 +16,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   links:
+    # Other websites being down or changed says nothing about a pull request, so this runs weekly or by hand only.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
